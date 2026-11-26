@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>כלי איסוף ראיות ודשבורד מיומנויות חי | שכבת ז'</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo & Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- FontAwesome for crisp educational & emotional icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'Rubik', 'sans-serif'],
+            display: ['Rubik', 'Heebo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f5ff',
+              100: '#e0ebff',
+              200: '#c2d6ff',
+              500: '#4f6bed',
+              600: '#3b52d4',
+              700: '#2e40ab',
+            },
+            calm: {
+              bg: '#f8fafc',
+              card: '#ffffff',
+              teal: '#0d9488',
+              tealSoft: '#ccfbf1',
+              amberSoft: '#fef3c7',
+              roseSoft: '#ffe4e6',
+              indigoSoft: '#e0e7ff',
+              emeraldSoft: '#d1fae5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #f6f8fb;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .recording-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      animation: pulseRing 1.4s infinite;
+      z-index: 0;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & ROLE SWITCHER HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i class="fa-solid fa-seedling text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-slate-800 leading-tight">מצפן ראיות ומיומנויות</h1>
+            <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">שכבת ז' • חי</span>
+          </div>
+          <p class="text-xs text-slate-500">מערכת מבוססת ראיות ופרטיות בהסכמה • ללא ממוצעים מספריים</p>
+        </div>
+      </div>
+
+      <!-- Central Role Switcher (Teacher vs Student Demo Mode) -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-inner">
+        <button id="btn-role-teacher" onclick="switchRole('teacher')"
+          class="flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>מצב מורה</span>
+          <span id="teacher-inbox-badge" class="hidden bg-rose-500 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+        <button id="btn-role-student" onclick="switchRole('student')"
+          class="flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>מצב תלמיד (דניאל כהן)</span>
+          <span id="student-shared-badge" class="hidden bg-teal-600 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- Demo Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="resetDemoData()" title="איפוס נתוני הדגמה לברירת המחדל"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span class="hidden md:inline">איפוס נתוני הדגמה</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+    <!-- Rendered dynamically via JS -->
+  </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="modal-content" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 fade-in">
+      <!-- Dynamic Modal Inner HTML -->
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. CORE PEDAGOGICAL & COMPETENCY DATA MODEL (FROM SYSTEM SPECIFICATION)
+     * ============================================================================
+     */
+    const LEVEL_META = {
+      1: {
+        num: 1,
+        label: 'רמה 1: נמוכה',
+        short: 'נמוכה (1)',
+        bg: 'bg-rose-50',
+        border: 'border-rose-200',
+        text: 'text-rose-800',
+        badge: 'bg-rose-100 text-rose-800 border-rose-300',
+        btnActive: 'bg-rose-500 text-white border-rose-600 shadow-md ring-2 ring-rose-300',
+        hex: '#ffe4e6',
+        stroke: '#e11d48'
+      },
+      2: {
+        num: 2,
+        label: 'רמה 2: בינונית',
+        short: 'בינונית (2)',
+        bg: 'bg-amber-50',
+        border: 'border-amber-200',
+        text: 'text-amber-800',
+        badge: 'bg-amber-100 text-amber-800 border-amber-300',
+        btnActive: 'bg-amber-500 text-white border-amber-600 shadow-md ring-2 ring-amber-300',
+        hex: '#fef3c7',
+        stroke: '#d97706'
+      },
+      3: {
+        num: 3,
+        label: 'רמה 3: גבוהה',
+        short: 'גבוהה (3)',
+        bg: 'bg-teal-50',
+        border: 'border-teal-200',
+        text: 'text-teal-800',
+        badge: 'bg-teal-100 text-teal-800 border-teal-300',
+        btnActive: 'bg-teal-600 text-white border-teal-700 shadow-md ring-2 ring-teal-300',
+        hex: '#ccfbf1',
+        stroke: '#0d9488'
+      },
+      4: {
+        num: 4,
+        label: 'רמה 4: גבוהה מאוד',
+        short: 'גבוהה מאוד (4)',
+        bg: 'bg-indigo-50',
+        border: 'border-indigo-200',
+        text: 'text-indigo-800',
+        badge: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+        btnActive: 'bg-indigo-600 text-white border-indigo-700 shadow-md ring-2 ring-indigo-300',
+        hex: '#e0e7ff',
+        stroke: '#4f46e5'
+      }
+    };
+
+    const STRANDS = [
+      { id: 'STEM', name: 'STEM: מדעים ומתמטיקה', icon: 'fa-flask', primaryComp: 'C2', color: 'teal', defaultTags: ['ניסוי מעבדה', 'אתגר גשר מנייר', 'חקר מתמטי', 'בניית אב-טיפוס'] },
+      { id: 'MORNING', name: 'מפגש בוקר (SEL)', icon: 'fa-sun', primaryComp: 'C1', color: 'amber', defaultTags: ['מעגל בוקר', 'שיחת מנטורינג', 'הגדרת יעד שבועי', 'רפלקציה אישית'] },
+      { id: 'HUMANITIES', name: 'אדם בעולם / הומניסטיקה', icon: 'fa-book-open', primaryComp: 'C3', color: 'indigo', defaultTags: ['פיצוח שאלה (קצפ"ת)', 'איתור מידע במקור', 'דיון דילמה', 'מארגן השוואה'] },
+      { id: 'SELF_MGMT', name: 'ניהול עצמי', icon: 'fa-list-check', primaryComp: 'C5', color: 'purple', defaultTags: ['לוח ספרינט שבועי', 'פירוק פרויקט', 'תיאום תפקידים בצוות', 'מעקב זמנים'] }
+    ];
+
+    const COMPETENCIES = [
+      {
+        id: 'C1',
+        code: '1',
+        name: 'מודעות עצמית',
+        strand: 'MORNING',
+        strandLabel: 'מפגש בוקר (SEL / רגשי)',
+        semA: 'הכרת עצמי: זיהוי חוזקות, קשיים ורגשות ומתן דוגמאות למצבי הופעתם.',
+        semB: 'הצבת מטרות: תרגום הכרת העצמי להגדרת יעדים אישיים ובחינת דרכי השגתם.',
+        bars: {
+          1: 'מזהה רגש או קושי כללי רק בתיווך ישיר של מבוגר ("קשה לי") ללא חיבור למצב מסוים.',
+          2: 'מציין חוזקה או קושי כללי בעזרת שאלות מנחות, ומתחיל לקשר אותם למקצוע או שיעור.',
+          3: 'מזהה ומנסח בעצמו חוזקות, קשיים ורגשות ומביא דוגמה קונקרטית מההתנסות בכיתה.',
+          4: 'מנתח לעומק דפוסי תגובה ורגש, מקשר ביניהם לבין הצלחות/אתגרים ומגדיר צעד פעולה מותאם.'
+        },
+        voiceSamples: [
+          'שיתף במעגל הבוקר ברגש התסכול שחווה אתמול ונתן דוגמה מדויקת מהשיעור.',
+          'זיהה בעצמו שהוא מתרכז טוב יותר בעבודה בזוגות והגדיר יעד בהתאם.'
+        ]
+      },
+      {
+        id: 'C2',
+        code: '2',
+        name: 'למידה עצמאית',
+        strand: 'STEM',
+        strandLabel: 'STEM: מדעים ומתמטיקה (תהליכי)',
+        semA: 'פתרון בעיות ותסכול: התמודדות עם תקיעה, ניסוי דרכים חלופיות ובקשת עזרה ממוקדת.',
+        semB: 'רפלקציה וזהות לומד: כיול הערכה עצמית, זיהוי חוזקות למידה וייחוס סיבתי נשלט.',
+        bars: {
+          1: 'נעצר לחלוטין מול תקיעה, מוותר או מבקש עזרה כללית ("אני לא מבין כלום") ללא ניסיון עצמאי.',
+          2: 'מנסה דרך פתרון אחת; כאשר נתקל בקושי פונה מיד לעזרה אך מסוגל להצביע היכן נעצר.',
+          3: 'עוצר, בוחן את נקודת התקיעה, מנסה לפחות חלופה אחת בעצמו ומנסח שאלת עזרה ממוקדת.',
+          4: 'שומר על ויסות רגשי מול אתגר מורכב, בודק מספר אסטרטגיות באופן שיטתי ומסביר מה למד מהטעות.'
+        },
+        voiceSamples: [
+          'זיהה בעצמו את נקודת השבר בקורה, תכנן קיפול משולש והמשיך ברוגע ללא תסכול.',
+          'נתקע בנוסחה, בדק שוב את נתוני הניסוי וניסח שאלה ממוקדת לפני שפנה לעזרה.'
+        ]
+      },
+      {
+        id: 'C3',
+        code: '3',
+        name: 'הבנת הנקרא',
+        strand: 'HUMANITIES',
+        strandLabel: 'אדם בעולם / הומניסטיקה (קוגניטיבי)',
+        semA: 'איתור מידע: איתור פרטים מפורשים ומפוזרים, הבחנה בין עיקר לטפל ומקורות.',
+        semB: 'פיצוח שאלה (קצפ"ת / 5 שלבים): פירוק שאלות מורכבות, זיהוי מילות הוראה ובניית שלד.',
+        bars: {
+          1: 'מאתר פרט גלוי בודד רק כשהוא מופיע באותן מילים כמו בשאלה; מתקשה לזהות מילת הוראה.',
+          2: 'מאתר מידע מפורש בטקסט קצר, אך זקוק לתיווך בהבחנה בין עיקר לטפל או בפירוק שאלה דו-שלבית.',
+          3: 'מאתר בעצמו מידע מפורש ומפוזר, מסמן מילות הוראה ובונה שלד תשובה מסודר.',
+          4: 'ממזג מידע ממספר מקורות, מפצח שאלות מורכבות על כל רכיביהן ומנמק תוך הפניה מדויקת למקור.'
+        },
+        voiceSamples: [
+          'סימן בצבעים נפרדים את מילות ההוראה והתבחינים בטקסט ההיסטורי ובנה שלד תשובה מלא.',
+          'הבחין היטב בין טענה מרכזית לדוגמה תומכת במקור הראשוני.'
+        ]
+      },
+      {
+        id: 'C4',
+        code: '4',
+        name: 'מודעות חברתית',
+        strand: 'HUMANITIES',
+        strandLabel: 'אדם בעולם (SEL / בין-אישי)',
+        semA: 'עבודת צוות – קריאת שדה: הקשבה, שיקוף עמדות, מתן מקום לקולות שקטים בצוות.',
+        semB: 'עבודת צוות מתקדמת: סינתוז נקודות מבט מנוגדות וביסוס קונצנזוס בדילמות תוכן.',
+        bars: {
+          1: 'מתמקד ברעיון שלו בלבד, קוטע דוברים או מתנתק מהשיח הקבוצתי.',
+          2: 'מקשיב לדוברים המרכזיים בצוות ומגיב לדבריהם, אך אינו שם לב לחברים שקטים.',
+          3: 'מקשיב באופן פעיל, משקף את דברי חבריו ומזמין חבר שקט בצוות להביע את דעתו.',
+          4: 'קורא את הדינמיקה הקבוצתית, מחבר בין נקודות מבט שונות ומוביל להסכמה מכבדת בדילמה.'
+        },
+        voiceSamples: [
+          'שם לב שחבר צוות לא דיבר ופנה אליו בשאלה פתוחה שהכניסה אותו לדיון.',
+          'שיקף שני רעיונות מנוגדים בצוות והציע חיבור ביניהם.'
+        ]
+      },
+      {
+        id: 'C5',
+        code: '5',
+        name: 'תכנון וניהול משימות',
+        strand: 'SELF_MGMT',
+        strandLabel: 'ניהול עצמי (SRL / מטה-קוגניטיבי)',
+        semA: 'פירוק משימות מורכבות: חלוקת פרויקט לתתי-משימות מדורגות בסדר הגיוני.',
+        semB: 'עמידה בזמנים והערכת זמן: תעדוף משימות, ניהול יומן ובדיקת פער תכנון מול ביצוע.',
+        bars: {
+          1: 'ניגש למשימה גדולה ללא תכנון מקדים, מתפזר או מסיים חלקים אקראיים ללא סדר.',
+          2: 'ממלא רשימת תיוג מוכנה מראש בעזרת המורה, אך מתקשה להעריך כמה זמן ייקח כל שלב.',
+          3: 'מפרק בעצמו פרויקט לתתי-משימות מדורגות בלוח הספרינט ועומד ביעדי הביניים.',
+          4: 'מתעדף משימות באופן עצמאי, מעריך זמנים בדיוק גבוה ומבצע התאמות יזומות כשנוצר עיכוב.'
+        },
+        voiceSamples: [
+          'חילק את עבודת החקר ל-4 אבני דרך ברורות בלוח הספרינט ועמד בלוח הזמנים.',
+          'זיהה מראש שהכנת הדגם תיקח יותר זמן והקדים את שלב איסוף החומרים.'
+        ]
+      },
+      {
+        id: 'C6',
+        code: '6',
+        name: 'התנהלות חברתית',
+        strand: 'SELF_MGMT',
+        strandLabel: 'ניהול עצמי ו-STEM (SEL / בין-אישי)',
+        semA: 'ניהול קונפליקטים בצוות: הצגת עמדה מכבדת במסרי "אני", הקשבה והצעת פשרה.',
+        semB: 'חלוקת תפקידים ותיאום: לקיחת אחריות הדדית, תיאום לוחות זמנים ובקרת עמיתים.',
+        bars: {
+          1: 'מגיב למחלוקת בצוות בהאשמות ("אתה הרסת"), התבצרות או פרישה מהעבודה המשותפת.',
+          2: 'נמנע מהסלמה אך זקוק לתיווך מורה כדי להגיע להסכמה או לחלק מחדש תפקידים.',
+          3: 'מביע אי-הסכמה בשפה מכבדת ("אני מרגיש/חושב ש..."), מקשיב ומציע פתרון פשרה.',
+          4: 'מתווך מחלוקת בצוות ביוזמתו, מוודא חלוקת אחריות הוגנת ומקדם תיאום שוטף בין החברים.'
+        },
+        voiceSamples: [
+          'בזמן מחלוקת על עיצוב הגשר השתמש במסרי "אני" והציע לבדוק את שתי ההצעות בניסוי קצר.',
+          'תיאם חלוקת תפקידים ברורה בצוות ווידא שכל אחד יודע מה תפקידו.'
+        ]
+      }
+    ];
+
+    const STUDENTS = [
+      { id: 'S1', name: 'דניאל כהן', team: 'צוות אלפא (שולחן 1)', avatar: 'דכ', color: 'bg-indigo-100 text-indigo-700', isDemoStudent: true },
+      { id: 'S2', name: 'מאיה לוי', team: 'צוות אלפא (שולחן 1)', avatar: 'מל', color: 'bg-teal-100 text-teal-700' },
+      { id: 'S3', name: 'נועם אברהם', team: 'צוות אלפא (שולחן 1)', avatar: 'נא', color: 'bg-amber-100 text-amber-700' },
+      { id: 'S4', name: 'יעל מזרחי', team: 'צוות בטא (שולחן 2)', avatar: 'ימ', color: 'bg-rose-100 text-rose-700' },
+      { id: 'S5', name: 'אורי גולן', team: 'צוות בטא (שולחן 2)', avatar: 'אג', color: 'bg-sky-100 text-sky-700' },
+      { id: 'S6', name: 'תמר ברק', team: 'צוות בטא (שולחן 2)', avatar: 'תב', color: 'bg-purple-100 text-purple-700' },
+      { id: 'S7', name: 'עידו שפירא', team: 'צוות גמא (שולחן 3)', avatar: 'עש', color: 'bg-emerald-100 text-emerald-700' },
+      { id: 'S8', name: 'שירה כץ', team: 'צוות גמא (שולחן 3)', avatar: 'שכ', color: 'bg-orange-100 text-orange-700' }
+    ];
+
+    const EMOTIONS = [
+      { id: 'frustrated', label: 'מתוסכל/ת', icon: '😤', desc: 'ניסיתי וזה עדיין לא עובד' },
+      { id: 'confused', label: 'מבולבל/ת', icon: '🤔', desc: 'לא ברור לי מה הצעד הבא' },
+      { id: 'angry', label: 'כועס/ת', icon: '😠', desc: 'משהו בעבודה או בצוות מעצבן' },
+      { id: 'giveup', label: 'רוצה לוותר', icon: '😮‍💨', desc: 'מרגיש שזה גדול עליי כרגע' },
+      { id: 'curious', label: 'סקרנ/ית לפתור', icon: '🧐', desc: 'נתקלתי באתגר מעניין לפיצוח' }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. SEED DATA GENERATOR (RICH REALISTIC 7TH GRADE SCENARIOS)
+     * ============================================================================
+     */
+    function daysAgoISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      return d.toISOString();
+    }
+
+    function getDefaultState() {
+      return {
+        currentRole: 'teacher', // 'teacher' | 'student'
+        teacherTab: 'quicklog', // 'quicklog' | 'dashboard' | 'profile'
+        studentTab: 'goals',    // 'goals' | 'stuck' | 'calibration'
+        selectedStudentId: 'S1', // Daniel Cohen
+        semester: 'A', // 'A' | 'B'
+        strandFilter: 'ALL',
+        quickLogState: {
+          studentId: 'S1',
+          strand: 'STEM',
+          compId: 'C2',
+          level: null,
+          contextTag: 'אתגר גשר מנייר',
+          noteText: '',
+          shareNow: false
+        },
+        evidences: [
+          // Daniel Cohen (S1) - Growth progression in C2 (STEM)
+          {
+            id: 'EV-101',
+            studentId: 'S1',
+            strand: 'STEM',
+            compId: 'C2',
+            level: 2,
+            contextTag: 'ניסוי מעבדה',
+            note: 'נעצר כשהמדידה לא התאימה, פנה לעזרה והצביע בדיוק על השלב שבו נתקע.',
+            timestamp: daysAgoISO(24),
+            source: 'teacher_quick',
+            visibility: 'Shared_with_Student',
+            agencyFeedback: 'כל הכבוד שידעת להצביע בדיוק על השלב שבו נעצרת! בפעם הבאה נסה לבדוק חלופה אחת לפני הקריאה לעזרה.'
+          },
+          {
+            id: 'EV-102',
+            studentId: 'S1',
+            strand: 'STEM',
+            compId: 'C2',
+            level: 3,
+            contextTag: 'חקר מתמטי',
+            note: 'בדק שתי דרכי הצבה שונות במשוואה לפני שביקש הכוונה ממוקדת.',
+            timestamp: daysAgoISO(11),
+            source: 'teacher_quick',
+            visibility: 'Shared_with_Student',
+            agencyFeedback: 'איזה שינוי! העצירה והבדיקה של שתי חלופות קידמו אותך משמעותית.'
+          },
+          {
+            id: 'EV-103',
+            studentId: 'S1',
+            strand: 'STEM',
+            compId: 'C2',
+            level: 4,
+            contextTag: 'אתגר גשר מנייר',
+            note: 'זיהה בעצמו את נקודת השבר בקורה, תכנן קיפול משולש והמשיך ברוגע ללא תסכול.',
+            timestamp: daysAgoISO(2),
+            source: 'teacher_quick',
+            visibility: 'Teacher_Private', // Private draft ready for teacher to share in demo!
+            agencyFeedback: ''
+          },
+          // Daniel Cohen (S1) - Humanities C3
+          {
+            id: 'EV-104',
+            studentId: 'S1',
+            strand: 'HUMANITIES',
+            compId: 'C3',
+            level: 3,
+            contextTag: 'פיצוח שאלה (קצפ"ת)',
+            note: 'סימן מילות הוראה והפריד בין הסבר לדוגמה בדף העבודה על המשטר הפאודלי.',
+            timestamp: daysAgoISO(6),
+            source: 'teacher_deep',
+            visibility: 'Shared_with_Student',
+            hasArtifact: true,
+            artifactTitle: 'דף פיצוח שאלה - היסטוריה (מסומן)',
+            agencyFeedback: 'הסימון הכפול של מילות ההוראה עזר לך לבנות שלד תשובה מדויק מאוד.'
+          },
+          {
+            id: 'EV-105',
+            studentId: 'S1',
+            strand: 'MORNING',
+            compId: 'C1',
+            level: 3,
+            contextTag: 'מעגל בוקר',
+            note: 'שיתף בדוגמה כנה על הדרך שבה התמודד עם לחץ לפני מבחן.',
+            timestamp: daysAgoISO(4),
+            source: 'teacher_quick',
+            visibility: 'Shared_with_Student',
+            agencyFeedback: 'היכולת שלך לזהות מה מרגיע אותך היא חוזקה משמעותית.'
+          },
+          {
+            id: 'EV-106',
+            studentId: 'S1',
+            strand: 'SELF_MGMT',
+            compId: 'C5',
+            level: 2,
+            contextTag: 'לוח ספרינט שבועי',
+            note: 'מילא רשימת משימות לפרויקט אך העריך בחסר את הזמן הנדרש לבניית הדגם.',
+            timestamp: daysAgoISO(9),
+            source: 'teacher_quick',
+            visibility: 'Teacher_Private',
+            agencyFeedback: ''
+          },
+
+          // Maya Levi (S2) - Strong across competencies
+          { id: 'EV-201', studentId: 'S2', strand: 'STEM', compId: 'C2', level: 4, contextTag: 'אתגר גשר מנייר', note: 'הובילה בדיקת עומסים שיטתית ותיעדה כל ניסיון.', timestamp: daysAgoISO(3), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+          { id: 'EV-202', studentId: 'S2', strand: 'HUMANITIES', compId: 'C4', level: 4, contextTag: 'דיון דילמה', note: 'הזמינה חברים שקטים בצוות להביע עמדה וסיכמה את ההסכמות.', timestamp: daysAgoISO(5), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+          { id: 'EV-203', studentId: 'S2', strand: 'SELF_MGMT', compId: 'C5', level: 3, contextTag: 'פירוק פרויקט', note: 'חלקה את המשימות בלוח הספרינט בצורה מאוזנת.', timestamp: daysAgoISO(7), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+
+          // Noam Avraham (S3) - Quiet Student Alert (16 days without evidence!)
+          { id: 'EV-301', studentId: 'S3', strand: 'HUMANITIES', compId: 'C3', level: 2, contextTag: 'איתור מידע במקור', note: 'איתר פרטים מפורשים בטקסט קצר.', timestamp: daysAgoISO(17), source: 'teacher_quick', visibility: 'Teacher_Private', agencyFeedback: '' },
+
+          // Yael Mizrahi (S4) - Persistent Difficulty Alert (3 consecutive Level 1 in C3)
+          { id: 'EV-401', studentId: 'S4', strand: 'HUMANITIES', compId: 'C3', level: 1, contextTag: 'איתור מידע במקור', note: 'התקשתה לזהות את מילת ההוראה ונזקקה לתיווך צמוד.', timestamp: daysAgoISO(14), source: 'teacher_quick', visibility: 'Teacher_Private', agencyFeedback: '' },
+          { id: 'EV-402', studentId: 'S4', strand: 'HUMANITIES', compId: 'C3', level: 1, contextTag: 'פיצוח שאלה (קצפ"ת)', note: 'העתיקה קטע שלם במקום לבודד את התשובה.', timestamp: daysAgoISO(8), source: 'teacher_quick', visibility: 'Teacher_Private', agencyFeedback: '' },
+          { id: 'EV-403', studentId: 'S4', strand: 'HUMANITIES', compId: 'C3', level: 1, contextTag: 'מארגן השוואה', note: 'נדרש פיגום מובנה להבחנה בין עיקר לטפל.', timestamp: daysAgoISO(2), source: 'teacher_quick', visibility: 'Teacher_Private', agencyFeedback: '' },
+          { id: 'EV-404', studentId: 'S4', strand: 'MORNING', compId: 'C1', level: 3, contextTag: 'מעגל בוקר', note: 'מבטאת רגשות בפתיחות ובכנות רבה.', timestamp: daysAgoISO(4), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+
+          // Ori Golan (S5)
+          { id: 'EV-501', studentId: 'S5', strand: 'SELF_MGMT', compId: 'C6', level: 3, contextTag: 'תיאום תפקידים בצוות', note: 'הציע פשרה הוגנת בזמן ויכוח על חלוקת העבודה.', timestamp: daysAgoISO(3), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+          { id: 'EV-502', studentId: 'S5', strand: 'STEM', compId: 'C2', level: 2, contextTag: 'ניסוי מעבדה', note: 'ניסה פעם אחת וביקש אישור להמשיך.', timestamp: daysAgoISO(6), source: 'teacher_quick', visibility: 'Teacher_Private', agencyFeedback: '' },
+
+          // Tamar Barak (S6)
+          { id: 'EV-601', studentId: 'S6', strand: 'SELF_MGMT', compId: 'C5', level: 4, contextTag: 'מעקב זמנים', note: 'ניהלה יומן מעקב זמנים מדויק לאורך כל השבוע.', timestamp: daysAgoISO(1), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+          { id: 'EV-602', studentId: 'S6', strand: 'HUMANITIES', compId: 'C4', level: 3, contextTag: 'דיון דילמה', note: 'הקשיבה ושיקפה את עמדות הצוות.', timestamp: daysAgoISO(5), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' },
+
+          // Ido Shapira (S7) - Calibration Divergence Alert (Teacher rated 2, Student rated 4)
+          { id: 'EV-701', studentId: 'S7', strand: 'SELF_MGMT', compId: 'C5', level: 2, contextTag: 'פירוק פרויקט', note: 'הגיש תוצר חלקי ללא פירוק שלבים מסודר מראש.', timestamp: daysAgoISO(2), source: 'teacher_deep', visibility: 'Shared_with_Student', agencyFeedback: 'כדאי שנשב יחד להשוות בין התכנון המקורי לביצוע בפועל.' },
+
+          // Shira Katz (S8)
+          { id: 'EV-801', studentId: 'S8', strand: 'MORNING', compId: 'C1', level: 4, contextTag: 'שיחת מנטורינג', note: 'מציבה יעדים מדויקים ובודקת התקדמות בעקביות.', timestamp: daysAgoISO(2), source: 'teacher_quick', visibility: 'Shared_with_Student', agencyFeedback: '' }
+        ],
+        goals: [
+          {
+            id: 'G-1',
+            studentId: 'S1',
+            compId: 'C3',
+            description: 'לתרגל פירוק שאלות מורכבות בהיסטוריה לשלד תשובה לפני הכתיבה (סימון מילות הוראה).',
+            status: 'in_progress', // 'not_started' | 'in_progress' | 'achieved' | 'stuck'
+            isShared: true,
+            createdAt: daysAgoISO(5),
+            reflectionNote: 'הצלחתי ליישם בשתי שאלות בדף העבודה השבוע.'
+          },
+          {
+            id: 'G-2',
+            studentId: 'S1',
+            compId: 'C5',
+            description: 'לחלק את פרויקט המדעים לשלושה שלבים בלוח הספרינט ולסיים את השלב הראשון עד יום שלישי.',
+            status: 'not_started',
+            isShared: false,
+            createdAt: daysAgoISO(1),
+            reflectionNote: ''
+          }
+        ],
+        stuckLogs: [
+          {
+            id: 'ST-1',
+            studentId: 'S1',
+            strand: 'HUMANITIES',
+            compId: 'C3',
+            emotion: 'confused',
+            triedAction: 'קראתי את השאלה פעמיים וסימנתי את המילים סניור וואסל, אבל לא ברור לי מה להשוות ביניהם.',
+            helpQuestion: 'איך למצוא את תבחיני ההשוואה בתוך השאלה על המשטר הפאודלי?',
+            hasPhoto: true,
+            photoLabel: 'צילום דף עבודה - שאלה 3 בהיסטוריה',
+            isShared: true,
+            teacherVerified: false, // Pending in Teacher Inbox!
+            timestamp: daysAgoISO(1)
+          },
+          {
+            id: 'ST-2',
+            studentId: 'S1',
+            strand: 'STEM',
+            compId: 'C2',
+            emotion: 'frustrated',
+            triedAction: 'ניסיתי להדביק את בסיס הגשר פעמיים והוא נטה הצידה.',
+            helpQuestion: 'האם כדאי לחזק את הבסיס במשולשים לפני שממשיכים לגובה?',
+            hasPhoto: false,
+            photoLabel: '',
+            isShared: false, // Private to Daniel!
+            teacherVerified: false,
+            timestamp: daysAgoISO(3)
+          }
+        ],
+        calibrations: [
+          {
+            id: 'CAL-1',
+            studentId: 'S1',
+            compId: 'C3',
+            taskName: 'מטלת פיצוח שאלה - המשטר הפאודלי',
+            studentLevel: 3,
+            teacherLevel: 3,
+            studentNote: 'סימנתי את מילות ההוראה ובניתי שלד לפני שכתבתי את התשובה.',
+            timestamp: daysAgoISO(5)
+          },
+          {
+            id: 'CAL-2',
+            studentId: 'S7',
+            compId: 'C5',
+            taskName: 'תכנון ספרינט שבועי בפרויקט',
+            studentLevel: 4,
+            teacherLevel: 2, // 2-level gap triggers Calibration Divergence Alert!
+            studentNote: 'סיימתי הכול מהר ברגע האחרון.',
+            timestamp: daysAgoISO(2)
+          }
+        ]
+      };
+    }
+
+    const STORAGE_KEY = 'skills_evidence_engine_v1';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return JSON.parse(raw);
+        }
+      } catch (e) {
+        console.warn('Could not load state from localStorage:', e);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state to localStorage:', e);
+      }
+      updateHeaderBadges();
+    }
+
+    function resetDemoData() {
+      state = getDefaultState();
+      saveState();
+      renderApp();
+      showToast('נתוני ההדגמה אופסו למצב ההתחלתי', 'info');
+    }
+
+    /**
+     * ============================================================================
+     * 3. ANALYTICS & PEDAGOGICAL RULES ENGINE (NO NUMERIC AVERAGES!)
+     * ============================================================================
+     */
+    function daysSince(isoStr) {
+      if (!isoStr) return 999;
+      const diff = Date.now() - new Date(isoStr).getTime();
+      return Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+    }
+
+    function formatRelativeHebrewDate(isoStr) {
+      const days = daysSince(isoStr);
+      if (days === 0) return 'היום';
+      if (days === 1) return 'אתמול';
+      if (days < 7) return `לפני ${days} ימים`;
+      const weeks = Math.floor(days / 7);
+      return weeks === 1 ? 'לפני שבוע' : `לפני ${weeks} שבועות`;
+    }
+
+    /**
+     * Computes ordinal current level based on median/mode of the last 3 evidences
+     * (Strictly no mathematical average!)
+     */
+    function computeCompetencySummary(studentId, compId) {
+      const items = state.evidences
+        .filter(e => e.studentId === studentId && e.compId === compId)
+        .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+      if (items.length === 0) {
+        return {
+          count: 0,
+          currentLevel: null,
+          trend: 'none',
+          trendLabel: 'טרם נאספו ראיות',
+          latestDays: 999,
+          items: []
+        };
+      }
+
+      const recent3 = items.slice(-3);
+      const sortedLevels = recent3.map(i => i.level).sort((a, b) => a - b);
+      // Median of last 3 (or higher middle if 2)
+      const currentLevel = sortedLevels[Math.floor(sortedLevels.length / 2)];
+
+      let trend = 'stable';
+      let trendLabel = 'יציבות';
+      if (items.length >= 2) {
+        const first = items[0].level;
+        const last = items[items.length - 1].level;
+        const prev = items[items.length - 2].level;
+        if (last > first && last >= prev) {
+          trend = 'up';
+          trendLabel = 'מגמת שיפור';
+        } else if (Math.abs(last - prev) >= 2) {
+          trend = 'volatile';
+          trendLabel = 'תנודתיות תלוית הקשר';
+        }
+      }
+
+      const latestDays = daysSince(items[items.length - 1].timestamp);
+
+      return {
+        count: items.length,
+        currentLevel,
+        trend,
+        trendLabel,
+        latestDays,
+        items
+      };
+    }
+
+    /**
+     * Evidence Freshness Indicator (Section 6.2 of spec):
+     * Green: 3+ evidences & at least one within 14 days
+     * Yellow: 1-2 evidences OR >14 days since last
+     * Red: 0 evidences OR >21 days since last
+     */
+    function getStudentFreshness(studentId) {
+      const all = state.evidences
+        .filter(e => e.studentId === studentId)
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      if (all.length === 0) {
+        return { status: 'red', label: 'חסר כיסוי (0 ראיות)', dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 border-rose-200', days: 999, count: 0 };
+      }
+
+      const latestDays = daysSince(all[0].timestamp);
+      if (latestDays > 21) {
+        return { status: 'red', label: `ללא תיעוד ${latestDays} ימים`, dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 border-rose-200', days: latestDays, count: all.length };
+      }
+      if (all.length >= 3 && latestDays <= 14) {
+        return { status: 'green', label: `רענן (${all.length} ראיות)`, dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', days: latestDays, count: all.length };
+      }
+      return { status: 'yellow', label: `כיסוי חלקי (${all.length} ראיות)`, dot: 'bg-amber-400', badge: 'bg-amber-50 text-amber-800 border-amber-200', days: latestDays, count: all.length };
+    }
+
+    /**
+     * Proactive Pedagogical Alerts Engine (Section 6.4 of spec)
+     */
+    function computePedagogicalAlerts() {
+      const alerts = [];
+
+      // 1. Quiet Student Alert (14+ days without evidence)
+      STUDENTS.forEach(st => {
+        const fresh = getStudentFreshness(st.id);
+        if (fresh.days >= 14) {
+          alerts.push({
+            type: 'coverage',
+            severity: 'amber',
+            icon: 'fa-user-clock',
+            title: `התראת "תלמיד שקט": ${st.name}`,
+            desc: `חלפו ${fresh.days} ימים ללא תיעוד ראיה. מומלץ לתצפת באופן יזום בשיעור הקרוב.`,
+            studentId: st.id,
+            actionLabel: 'תעד ראיית בזק עכשיו',
+            actionType: 'quicklog'
+          });
+        }
+      });
+
+      // 2. Calibration Divergence Alert (2+ level gap)
+      state.calibrations.forEach(cal => {
+        if (cal.teacherLevel && Math.abs(cal.studentLevel - cal.teacherLevel) >= 2) {
+          const st = STUDENTS.find(s => s.id === cal.studentId);
+          const comp = COMPETENCIES.find(c => c.id === cal.compId);
+          alerts.push({
+            type: 'calibration',
+            severity: 'indigo',
+            icon: 'fa-scale-unbalanced',
+            title: `פער כיול מטה-קוגניטיבי: ${st ? st.name : ''}`,
+            desc: `במיומנות "${comp ? comp.name : ''}" התלמיד דירג ${cal.studentLevel} והמורה דירג ${cal.teacherLevel}. מומלצת שיחת בירור קצרה.`,
+            studentId: cal.studentId,
+            actionLabel: 'פתח פרופיל תלמיד',
+            actionType: 'profile'
+          });
+        }
+      });
+
+      // 3. Persistent Difficulty Alert (3 consecutive Level 1s in same competency)
+      STUDENTS.forEach(st => {
+        COMPETENCIES.forEach(comp => {
+          const summary = computeCompetencySummary(st.id, comp.id);
+          if (summary.items.length >= 3) {
+            const last3 = summary.items.slice(-3);
+            if (last3.every(i => i.level === 1)) {
+              alerts.push({
+                type: 'scaffolding',
+                severity: 'rose',
+                icon: 'fa-life-ring',
+                title: `התראת קושי מתמשך: ${st.name}`,
+                desc: `דורג ברמה 1 ב-3 משימות רצופות ב"${comp.name}". נדרש פיגום לימודי מובנה יותר.`,
+                studentId: st.id,
+                actionLabel: 'צפה בציר הזמן',
+                actionType: 'profile'
+              });
+            }
+          }
+        });
+      });
+
+      return alerts;
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI UTILITIES: TOASTS, MODALS & NAVIGATION
+     * ============================================================================
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-teal-700 text-white border-teal-800',
+        info: 'bg-brand-600 text-white border-brand-700',
+        warning: 'bg-amber-600 text-white border-amber-700'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        info: 'fa-circle-info',
+        warning: 'fa-triangle-exclamation'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium fade-in ${colors[type] || colors.success}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    function switchRole(role) {
+      state.currentRole = role;
+      saveState();
+      renderApp();
+    }
+
+    function updateHeaderBadges() {
+      const btnT = document.getElementById('btn-role-teacher');
+      const btnS = document.getElementById('btn-role-student');
+
+      if (state.currentRole === 'teacher') {
+        btnT.className = 'flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition-all';
+        btnS.className = 'flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      } else {
+        btnS.className = 'flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl text-sm font-bold bg-teal-600 text-white shadow-sm transition-all';
+        btnT.className = 'flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      }
+
+      // Count pending shared items in Teacher Inbox
+      const pendingStuck = state.stuckLogs.filter(s => s.isShared && !s.teacherVerified).length;
+      const tBadge = document.getElementById('teacher-inbox-badge');
+      if (pendingStuck > 0) {
+        tBadge.textContent = pendingStuck;
+        tBadge.classList.remove('hidden');
+      } else {
+        tBadge.classList.add('hidden');
+      }
+
+      // Count shared evidences for Daniel Cohen (S1)
+      const sharedEvCount = state.evidences.filter(e => e.studentId === 'S1' && e.visibility === 'Shared_with_Student').length;
+      const sBadge = document.getElementById('student-shared-badge');
+      sBadge.textContent = sharedEvCount;
+      sBadge.classList.remove('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 5. MAIN RENDER CONTROLLER
+     * ============================================================================
+     */
+    function renderApp() {
+      updateHeaderBadges();
+      const root = document.getElementById('app-root');
+      if (state.currentRole === 'teacher') {
+        root.innerHTML = renderTeacherShell();
+      } else {
+        root.innerHTML = renderStudentShell();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. TEACHER MODE VIEWS (QUICK-LOG, LIVE HEATMAP & INBOX, STUDENT DEEP-DIVE)
+     * ============================================================================
+     */
+    function setTeacherTab(tab) {
+      state.teacherTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function renderTeacherShell() {
+      const pendingInboxCount = state.stuckLogs.filter(s => s.isShared && !s.teacherVerified).length;
+      const alertsCount = computePedagogicalAlerts().length;
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Teacher Sub-Navigation Bar -->
+          <div class="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="setTeacherTab('quicklog')"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.teacherTab === 'quicklog' ? 'bg-brand-50 text-brand-700 border border-brand-200 shadow-2xs' : 'text-slate-600 hover:bg-slate-50'}">
+                <i class="fa-solid fa-bolt text-amber-500"></i>
+                <span>איסוף בזק (Quick-Log)</span>
+                <span class="text-[11px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-md hidden sm:inline">15 שנ'</span>
+              </button>
+
+              <button onclick="setTeacherTab('dashboard')"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.teacherTab === 'dashboard' ? 'bg-brand-50 text-brand-700 border border-brand-200 shadow-2xs' : 'text-slate-600 hover:bg-slate-50'}">
+                <i class="fa-solid fa-table-cells text-teal-600"></i>
+                <span>דשבורד כיתתי ותיבת שיתופים</span>
+                ${(pendingInboxCount + alertsCount) > 0 ? `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">${pendingInboxCount + alertsCount}</span>` : ''}
+              </button>
+
+              <button onclick="setTeacherTab('profile')"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.teacherTab === 'profile' ? 'bg-brand-50 text-brand-700 border border-brand-200 shadow-2xs' : 'text-slate-600 hover:bg-slate-50'}">
+                <i class="fa-solid fa-chart-line text-indigo-600"></i>
+                <span>פרופיל עומק תלמיד ו-Snapshot</span>
+              </button>
+            </div>
+
+            <!-- Semester Switcher -->
+            <div class="flex items-center gap-2 px-2">
+              <span class="text-xs text-slate-500 font-medium">מיקוד מחצית:</span>
+              <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs">
+                <button onclick="state.semester='A'; saveState(); renderApp();"
+                  class="px-2.5 py-1 rounded-lg font-semibold transition ${state.semester === 'A' ? 'bg-white text-brand-700 shadow-2xs' : 'text-slate-600'}">מחצית א'</button>
+                <button onclick="state.semester='B'; saveState(); renderApp();"
+                  class="px-2.5 py-1 rounded-lg font-semibold transition ${state.semester === 'B' ? 'bg-white text-brand-700 shadow-2xs' : 'text-slate-600'}">מחצית ב'</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content -->
+          ${state.teacherTab === 'quicklog' ? renderTeacherQuickLog() : ''}
+          ${state.teacherTab === 'dashboard' ? renderTeacherDashboard() : ''}
+          ${state.teacherTab === 'profile' ? renderTeacherStudentProfile() : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * TAB 1: QUICK-LOG (15 SECONDS MOBILE-FIRST EVIDENCE CAPTURE)
+     */
+    function renderTeacherQuickLog() {
+      const ql = state.quickLogState;
+      const activeStrand = STRANDS.find(s => s.id === ql.strand) || STRANDS[0];
+      const activeComp = COMPETENCIES.find(c => c.id === ql.compId) || COMPETENCIES[1];
+      const selectedStudent = STUDENTS.find(s => s.id === ql.studentId) || STUDENTS[0];
+
+      // Group students by work teams
+      const teams = {};
+      STUDENTS.forEach(st => {
+        if (!teams[st.team]) teams[st.team] = [];
+        teams[st.team].push(st);
+      });
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- RIGHT COLUMN (7 cols): Step 1 - Visual Student Grid by Teams -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">שלב 1 מתוך 3</span>
+                <h2 class="text-lg font-bold text-slate-800">בחירת תלמיד/ה (לפי צוותי עבודה בכיתה ז'2)</h2>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>רענן</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>חלקי</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>חסר כיסוי</span>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${Object.entries(teams).map(([teamName, members]) => `
+                <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-200/80">
+                  <div class="text-xs font-semibold text-slate-500 mb-2.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-users text-slate-400"></i>
+                    <span>${teamName}</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    ${members.map(st => {
+                      const fresh = getStudentFreshness(st.id);
+                      const isSelected = ql.studentId === st.id;
+                      return `
+                        <button onclick="selectQuickLogStudent('${st.id}')"
+                          class="relative flex items-center gap-3 p-3 rounded-2xl border text-right transition-all ${isSelected
+                            ? 'bg-brand-50 border-brand-500 ring-2 ring-brand-200 shadow-xs'
+                            : 'bg-white border-slate-200 hover:border-brand-300 hover:bg-slate-50'}">
+                          <div class="relative shrink-0">
+                            <div class="w-10 h-10 rounded-full ${st.color} font-bold text-sm flex items-center justify-center">
+                              ${st.avatar}
+                            </div>
+                            <span title="${fresh.label}" class="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${fresh.dot}"></span>
+                          </div>
+                          <div class="min-w-0">
+                            <div class="font-bold text-sm text-slate-800 truncate">${st.name}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${fresh.count} ראיות</div>
+                          </div>
+                          ${isSelected ? '<i class="fa-solid fa-circle-check text-brand-600 mr-auto"></i>' : ''}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- LEFT COLUMN (5 cols): Steps 2 & 3 - Competency, 1-Tap BARS Level, Voice Note & Save -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <!-- Active Student Header -->
+              <div class="flex items-center justify-between bg-brand-50/70 border border-brand-100 rounded-2xl p-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full ${selectedStudent.color} font-bold flex items-center justify-center">${selectedStudent.avatar}</div>
+                  <div>
+                    <div class="text-xs text-brand-700 font-medium">תיעוד בזק עבור:</div>
+                    <div class="font-bold text-slate-900">${selectedStudent.name}</div>
+                  </div>
+                </div>
+                <button onclick="viewStudentDeepDive('${selectedStudent.id}')" class="text-xs font-semibold text-brand-700 hover:underline">
+                  פרופיל מלא <i class="fa-solid fa-arrow-left mr-1"></i>
+                </button>
+              </div>
+
+              <!-- Step 2: Auto-detected Strand & Competency -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                  <span class="text-brand-600">שלב 2:</span> רצועת שיעור נוכחית ומיומנות מוקד
+                </label>
+                <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                  ${STRANDS.map(str => `
+                    <button onclick="selectQuickLogStrand('${str.id}')"
+                      class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition ${ql.strand === str.id
+                        ? 'bg-slate-800 text-white border-slate-900'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                      <i class="fa-solid ${str.icon}"></i>
+                      <span class="truncate">${str.name.split(':')[0]}</span>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <select onchange="selectQuickLogCompetency(this.value)"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  ${COMPETENCIES.map(c => `
+                    <option value="${c.id}" ${c.id === ql.compId ? 'selected' : ''}>
+                      ${c.code}. ${c.name} (${c.strandLabel.split('(')[0].trim()})
+                    </option>
+                  `).join('')}
+                </select>
+                <p class="mt-1.5 text-xs text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                  <strong>מיקוד מחצית ${state.semester === 'A' ? "א'" : "ב'"}:</strong>
+                  ${state.semester === 'A' ? activeComp.semA : activeComp.semB}
+                </p>
+              </div>
+
+              <!-- Step 3: 1-Tap 4-Level Developmental Rubric (BARS) -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-slate-600">
+                    <span class="text-brand-600">שלב 3:</span> רמת ביצוע נצפית (סרגל עוגנים 1–4)
+                  </label>
+                  <button onclick="showRubricModal('${activeComp.id}')" class="text-xs text-brand-600 hover:underline font-medium">
+                    <i class="fa-solid fa-circle-question"></i> הצג מחוון מלא
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${[1, 2, 3, 4].map(lvl => {
+                    const meta = LEVEL_META[lvl];
+                    const isSel = ql.level === lvl;
+                    return `
+                      <button onclick="selectQuickLogLevel(${lvl})"
+                        class="p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${isSel
+                          ? meta.btnActive
+                          : `${meta.bg} ${meta.border} ${meta.text} hover:brightness-95`}">
+                        <span class="text-base font-extrabold">${lvl}</span>
+                        <span class="text-[11px] font-semibold leading-tight">${meta.label.split(':')[1].trim()}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <!-- Dynamic BARS Behavioral Anchor Preview -->
+                <div class="mt-2 p-2.5 rounded-xl border text-xs transition-all ${ql.level ? `${LEVEL_META[ql.level].bg} ${LEVEL_META[ql.level].border} ${LEVEL_META[ql.level].text}` : 'bg-slate-50 border-slate-200 text-slate-500'}">
+                  ${ql.level
+                    ? `<strong>עוגן התנהגותי (${LEVEL_META[ql.level].label}):</strong> ${activeComp.bars[ql.level]}`
+                    : 'בחר/י רמה למעלה לצפייה בסימנים ההתנהגותיים הנצפים (BARS).'}
+                </div>
+              </div>
+
+              <!-- Context Tag Pills -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">הקשר משימה מהיר:</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${activeStrand.defaultTags.map(tag => `
+                    <button onclick="state.quickLogState.contextTag='${tag}'; renderApp();"
+                      class="px-3 py-1 rounded-full text-xs font-medium border transition ${ql.contextTag === tag
+                        ? 'bg-teal-600 text-white border-teal-700'
+                        : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">
+                      ${tag}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Speech-to-Text Simulated Voice Note -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-slate-600">תיאור נצפה קצר / הקלטה קולית:</label>
+                  <button id="btn-voice-sim" onclick="simulateVoiceToText()"
+                    class="relative flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                    <i class="fa-solid fa-microphone"></i>
+                    <span>הקלטה ותמלול מהיר</span>
+                  </button>
+                </div>
+                <textarea rows="2" oninput="state.quickLogState.noteText = this.value"
+                  placeholder="תאר/י בקצרה מה התלמיד/ה עשה בפועל (ללא שיפוט אופי)..."
+                  class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${ql.noteText}</textarea>
+              </div>
+            </div>
+
+            <!-- Privacy Toggle & Save Action -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <label class="flex items-center justify-between cursor-pointer bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                <span class="text-xs font-medium text-slate-700 flex items-center gap-2">
+                  <i class="fa-solid ${ql.shareNow ? 'fa-eye text-teal-600' : 'fa-lock text-slate-500'}"></i>
+                  <span>${ql.shareNow ? 'שתף מיידית בפורטל התלמיד' : 'שמור כטיוטת תצפית פרטית (ברירת מחדל)'}</span>
+                </span>
+                <input type="checkbox" ${ql.shareNow ? 'checked' : ''} onchange="state.quickLogState.shareNow = this.checked; renderApp();"
+                  class="w-4 h-4 accent-teal-600 rounded" />
+              </label>
+
+              <button onclick="submitQuickLog()"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white font-bold text-base shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i>
+                <span>שמור ראיית בזק</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuickLogStudent(id) {
+      state.quickLogState.studentId = id;
+      renderApp();
+    }
+
+    function selectQuickLogStrand(strandId) {
+      const str = STRANDS.find(s => s.id === strandId);
+      state.quickLogState.strand = strandId;
+      if (str) {
+        state.quickLogState.compId = str.primaryComp;
+        state.quickLogState.contextTag = str.defaultTags[0];
+      }
+      renderApp();
+    }
+
+    function selectQuickLogCompetency(compId) {
+      state.quickLogState.compId = compId;
+      renderApp();
+    }
+
+    function selectQuickLogLevel(lvl) {
+      state.quickLogState.level = lvl;
+      renderApp();
+    }
+
+    function simulateVoiceToText() {
+      const btn = document.getElementById('btn-voice-sim');
+      if (!btn) return;
+      btn.classList.add('recording-pulse', 'bg-rose-600', 'text-white');
+      btn.innerHTML = '<i class="fa-solid fa-wave-square"></i><span>מקליט ומתמלל...</span>';
+
+      setTimeout(() => {
+        const comp = COMPETENCIES.find(c => c.id === state.quickLogState.compId) || COMPETENCIES[1];
+        const sample = comp.voiceSamples[Math.floor(Math.random() * comp.voiceSamples.length)];
+        state.quickLogState.noteText = sample;
+        if (!state.quickLogState.level) {
+          state.quickLogState.level = 3;
+        }
+        renderApp();
+        showToast('ההקלטה תומללה בהצלחה לטקסט', 'info');
+      }, 950);
+    }
+
+    function submitQuickLog() {
+      const ql = state.quickLogState;
+      if (!ql.level) {
+        showToast('נא לבחור רמת ביצוע בסרגל (1–4) לפני השמירה', 'warning');
+        return;
+      }
+      const st = STUDENTS.find(s => s.id === ql.studentId);
+      const comp = COMPETENCIES.find(c => c.id === ql.compId);
+      const newEv = {
+        id: 'EV-' + Date.now(),
+        studentId: ql.studentId,
+        strand: ql.strand,
+        compId: ql.compId,
+        level: ql.level,
+        contextTag: ql.contextTag || 'תצפית כיתתית',
+        note: ql.noteText.trim() || `נצפתה התנהגות תואמת ${LEVEL_META[ql.level].label} במהלך ${ql.contextTag}.`,
+        timestamp: new Date().toISOString(),
+        source: 'teacher_quick',
+        visibility: ql.shareNow ? 'Shared_with_Student' : 'Teacher_Private',
+        agencyFeedback: ql.shareNow ? 'כל הכבוד! תיעדתי את ההתקדמות שלך בשיעור.' : ''
+      };
+
+      state.evidences.push(newEv);
+      state.quickLogState.level = null;
+      state.quickLogState.noteText = '';
+      saveState();
+      renderApp();
+      showToast(`נשמרה ראיה עבור ${st.name} (${comp.name} - רמה ${newEv.level})`, 'success');
+    }
+
+    function showRubricModal(compId) {
+      const comp = COMPETENCIES.find(c => c.id === compId);
+      if (!comp) return;
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold text-brand-600">${comp.strandLabel}</span>
+              <h3 class="text-xl font-bold text-slate-900">מחוון עוגנים התנהגותיים (BARS): ${comp.name}</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <div><strong class="text-slate-800">מחצית א':</strong> ${comp.semA}</div>
+            <div><strong class="text-slate-800">מחצית ב':</strong> ${comp.semB}</div>
+          </div>
+          <div class="space-y-2.5">
+            ${[1, 2, 3, 4].map(lvl => {
+              const m = LEVEL_META[lvl];
+              return `
+                <div class="p-3.5 rounded-2xl border ${m.bg} ${m.border}">
+                  <div class="font-bold text-sm ${m.text} mb-1">${m.label}</div>
+                  <p class="text-sm text-slate-800 leading-relaxed">${comp.bars[lvl]}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    /**
+     * TAB 2: LIVE CLASS DASHBOARD, HEATMAP & STUDENT SHARED INBOX
+     */
+    function renderTeacherDashboard() {
+      const alerts = computePedagogicalAlerts();
+      const sharedStuckLogs = state.stuckLogs.filter(s => s.isShared);
+      const sharedGoals = state.goals.filter(g => g.isShared);
+
+      const visibleCompetencies = state.strandFilter === 'ALL'
+        ? COMPETENCIES
+        : COMPETENCIES.filter(c => c.strand === state.strandFilter);
+
+      return `
+        <div class="space-y-6">
+          <!-- Proactive Pedagogical Alerts Section -->
+          ${alerts.length > 0 ? `
+            <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-bell text-amber-500"></i>
+                  <span>התראות פדגוגיות יזומות (ללא ממוצעים)</span>
+                </h2>
+                <span class="text-xs text-slate-500">${alerts.length} תובנות פעילות</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${alerts.map(al => {
+                  const bgMap = {
+                    amber: 'bg-amber-50/80 border-amber-200 text-amber-950',
+                    indigo: 'bg-indigo-50/80 border-indigo-200 text-indigo-950',
+                    rose: 'bg-rose-50/80 border-rose-200 text-rose-950'
+                  };
+                  const iconColor = {
+                    amber: 'text-amber-600',
+                    indigo: 'text-indigo-600',
+                    rose: 'text-rose-600'
+                  };
+                  return `
+                    <div class="p-3.5 rounded-2xl border flex flex-col justify-between gap-3 ${bgMap[al.severity]}">
+                      <div class="space-y-1">
+                        <div class="flex items-center gap-2 font-bold text-sm">
+                          <i class="fa-solid ${al.icon} ${iconColor[al.severity]}"></i>
+                          <span>${al.title}</span>
+                        </div>
+                        <p class="text-xs leading-relaxed opacity-90">${al.desc}</p>
+                      </div>
+                      <button onclick="${al.actionType === 'quicklog'
+                        ? `state.quickLogState.studentId='${al.studentId}'; setTeacherTab('quicklog');`
+                        : `viewStudentDeepDive('${al.studentId}');`}"
+                        class="self-start text-xs font-bold underline hover:opacity-80">
+                        ${al.actionLabel} <i class="fa-solid fa-arrow-left mr-1"></i>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Student Consent-Shared Inbox (Stuck Logs & Goals) -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-inbox text-teal-600"></i>
+                  <span>תיבת שיתופים ביוזמת תלמידים (Consent-Driven Inbox)</span>
+                </h2>
+                <p class="text-xs text-slate-500">מציג אך ורק יומני תקיעות ויעדים שהתלמידים בחרו לשתף עמך באופן יזום</p>
+              </div>
+            </div>
+
+            ${(sharedStuckLogs.length === 0 && sharedGoals.length === 0) ? `
+              <p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-2xl text-center">אין כרגע פריטים ששותפו על ידי תלמידים.</p>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${sharedStuckLogs.map(stLog => {
+                  const st = STUDENTS.find(s => s.id === stLog.studentId);
+                  const comp = COMPETENCIES.find(c => c.id === stLog.compId);
+                  const emo = EMOTIONS.find(e => e.id === stLog.emotion) || EMOTIONS[0];
+                  return `
+                    <div class="p-4 rounded-2xl border ${stLog.teacherVerified ? 'bg-slate-50 border-slate-200' : 'bg-teal-50/50 border-teal-200'} space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <span class="font-bold text-sm text-slate-900">${st ? st.name : ''}</span>
+                          <span class="text-xs px-2 py-0.5 rounded-full bg-white border border-slate-200">${emo.icon} ${emo.label}</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500">${formatRelativeHebrewDate(stLog.timestamp)}</span>
+                      </div>
+                      <div class="text-xs text-slate-700 space-y-1">
+                        <div><strong>מיומנות:</strong> ${comp ? comp.name : ''}</div>
+                        <div><strong>מה כבר ניסיתי:</strong> "${stLog.triedAction}"</div>
+                        <div class="text-teal-900 font-medium bg-white/80 p-2 rounded-xl border border-teal-100">
+                          <strong>שאלת העזרה:</strong> "${stLog.helpQuestion}"
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-between pt-1">
+                        ${stLog.teacherVerified
+                          ? `<span class="text-xs font-bold text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> אומת כראיה בתיק התלמיד</span>`
+                          : `<button onclick="openVerifyStuckModal('${stLog.id}')" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shadow-2xs">
+                              <i class="fa-solid fa-award ml-1"></i> אמת כראיה ושלח משוב סוכנותי
+                            </button>`
+                        }
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+
+                ${sharedGoals.map(goal => {
+                  const st = STUDENTS.find(s => s.id === goal.studentId);
+                  const comp = COMPETENCIES.find(c => c.id === goal.compId);
+                  return `
+                    <div class="p-4 rounded-2xl border bg-indigo-50/40 border-indigo-200 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-sm text-slate-900"><i class="fa-solid fa-bullseye text-indigo-600 ml-1"></i> יעד אישי: ${st ? st.name : ''}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-semibold">${comp ? comp.name : ''}</span>
+                      </div>
+                      <p class="text-xs text-slate-800 bg-white p-2.5 rounded-xl border border-indigo-100">"${goal.description}"</p>
+                      <div class="text-[11px] text-slate-500 flex items-center justify-between">
+                        <span>סטטוס תלמיד: <strong>${goal.status === 'achieved' ? 'הושג בהצלחה' : goal.status === 'in_progress' ? 'בתהליך' : 'טרם התחיל'}</strong></span>
+                        <button onclick="viewStudentDeepDive('${goal.studentId}')" class="text-indigo-700 font-bold hover:underline">לפרופיל התלמיד</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Class Competency Matrix Heatmap -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-800">מפת חום כיתתית חיה (Competency Matrix Heatmap)</h2>
+                <p class="text-xs text-slate-500">הרמה הנוכחית מחושבת לפי חציון 3 הראיות האחרונות • לחץ/י על תלמיד לצלילת עומק</p>
+              </div>
+
+              <!-- Strand Filter -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="state.strandFilter='ALL'; renderApp();"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${state.strandFilter === 'ALL' ? 'bg-slate-800 text-white border-slate-900' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                  כל הרצועות (6)
+                </button>
+                ${STRANDS.map(str => `
+                  <button onclick="state.strandFilter='${str.id}'; renderApp();"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${state.strandFilter === str.id ? 'bg-brand-600 text-white border-brand-700' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                    ${str.name.split(':')[0]}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse min-w-[760px]">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs text-slate-500">
+                    <th class="py-3 px-3 font-bold w-48">תלמיד/ה ורעננות כיסוי</th>
+                    ${visibleCompetencies.map(c => `
+                      <th class="py-3 px-2 font-bold text-center">
+                        <div class="text-slate-800">${c.name}</div>
+                        <div class="text-[10px] font-normal text-slate-400">${c.strandLabel.split('(')[0].trim()}</div>
+                      </th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${STUDENTS.map(st => {
+                    const fresh = getStudentFreshness(st.id);
+                    return `
+                      <tr class="hover:bg-slate-50/90 transition">
+                        <td class="py-3 px-3">
+                          <button onclick="viewStudentDeepDive('${st.id}')" class="flex items-center gap-2.5 text-right group w-full">
+                            <div class="relative shrink-0">
+                              <div class="w-9 h-9 rounded-full ${st.color} font-bold text-xs flex items-center justify-center">${st.avatar}</div>
+                              <span title="${fresh.label}" class="absolute -bottom-0.5 -left-0.5 w-3 h-3 rounded-full border-2 border-white ${fresh.dot}"></span>
+                            </div>
+                            <div>
+                              <div class="font-bold text-slate-800 group-hover:text-brand-600 transition">${st.name}</div>
+                              <div class="text-[11px] text-slate-400">${fresh.label}</div>
+                            </div>
+                          </button>
+                        </td>
+                        ${visibleCompetencies.map(comp => {
+                          const sum = computeCompetencySummary(st.id, comp.id);
+                          if (!sum.currentLevel) {
+                            return `
+                              <td class="py-2.5 px-2 text-center">
+                                <button onclick="state.quickLogState.studentId='${st.id}'; state.quickLogState.compId='${comp.id}'; setTeacherTab('quicklog');"
+                                  title="לחץ לתיעוד ראיה ראשונה"
+                                  class="w-full py-2 px-2 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:border-brand-300 hover:text-brand-600 text-xs transition">
+                                  + תעד (0)
+                                </button>
+                              </td>
+                            `;
+                          }
+                          const m = LEVEL_META[sum.currentLevel];
+                          const trendIcon = sum.trend === 'up'
+                            ? '<i class="fa-solid fa-arrow-trend-up text-emerald-600 mr-1" title="מגמת שיפור"></i>'
+                            : sum.trend === 'volatile'
+                              ? '<i class="fa-solid fa-wave-square text-amber-600 mr-1" title="תנודתיות"></i>'
+                              : '';
+                          return `
+                            <td class="py-2.5 px-2 text-center">
+                              <button onclick="viewStudentDeepDive('${st.id}')"
+                                class="w-full py-2 px-2 rounded-xl border ${m.bg} ${m.border} ${m.text} hover:brightness-95 transition flex flex-col items-center">
+                                <span class="text-xs font-bold">${m.short}${trendIcon}</span>
+                                <span class="text-[10px] opacity-80">${sum.count} ראיות</span>
+                              </button>
+                            </td>
+                          `;
+                        }).join('')}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openVerifyStuckModal(stuckId) {
+      const stLog = state.stuckLogs.find(s => s.id === stuckId);
+      if (!stLog) return;
+      const st = STUDENTS.find(s => s.id === stLog.studentId);
+      const comp = COMPETENCIES.find(c => c.id === stLog.compId);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold text-teal-600">אימות ראיית תלמיד (Deep-Log)</span>
+              <h3 class="text-lg font-bold text-slate-900">הפיכת יומן תקיעות של ${st.name} לראיה מאומתת</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs space-y-1.5">
+            <div><strong>מיומנות מקושרת:</strong> ${comp.name}</div>
+            <div><strong>ניסיון עצמאי של התלמיד:</strong> "${stLog.triedAction}"</div>
+            <div><strong>שאלת העזרה הממוקדת:</strong> "${stLog.helpQuestion}"</div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">שיוך רמת סרגל (1–4) לפי איכות הפנייה לעזרה וההתמודדות:</label>
+            <select id="verify-level-select" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm font-semibold">
+              <option value="3" selected>רמה 3: גבוהה (מנסה חלופה ומנסח שאלת עזרה ממוקדת)</option>
+              <option value="4">רמה 4: גבוהה מאוד (ויסות מלא, בדיקה שיטתית וניסוח מדויק)</option>
+              <option value="2">רמה 2: בינונית (מצביע היכן נעצר בתיווך)</option>
+              <option value="1">רמה 1: נמוכה</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">משוב סוכנותי לתלמיד (ממוקד בתהליך ובאסטרטגיה):</label>
+            <textarea id="verify-feedback-text" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm">יוזמה מעולה! עצרת, בדקת מה כבר ניסית, וניסחת שאלה מדויקת שאפשרה לי לעזור לך להתקדם בעצמך.</textarea>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">ביטול</button>
+            <button onclick="confirmVerifyStuck('${stLog.id}')" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm">
+              אמת ראיה ושתף עם התלמיד
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmVerifyStuck(stuckId) {
+      const stLog = state.stuckLogs.find(s => s.id === stuckId);
+      if (!stLog) return;
+      const lvl = parseInt(document.getElementById('verify-level-select').value, 10) || 3;
+      const fb = document.getElementById('verify-feedback-text').value.trim();
+
+      stLog.teacherVerified = true;
+      state.evidences.push({
+        id: 'EV-' + Date.now(),
+        studentId: stLog.studentId,
+        strand: stLog.strand,
+        compId: stLog.compId,
+        level: lvl,
+        contextTag: 'יומן תקיעות מאומת',
+        note: `פנייה יזומה לעזרה: "${stLog.helpQuestion}" (לאחר ניסיון: ${stLog.triedAction})`,
+        timestamp: new Date().toISOString(),
+        source: 'student_verified',
+        visibility: 'Shared_with_Student',
+        agencyFeedback: fb
+      });
+
+      saveState();
+      closeModal();
+      renderApp();
+      showToast('יומן התקיעות אומת כראיה ושותף במרכז המשוב של התלמיד!', 'success');
+    }
+
+    /**
+     * TAB 3: STUDENT DEEP-DIVE PROFILE (TIMELINE SVG, RADAR SVG, GALLERY & SNAPSHOT)
+     */
+    function viewStudentDeepDive(studentId) {
+      state.selectedStudentId = studentId;
+      state.teacherTab = 'profile';
+      saveState();
+      renderApp();
+    }
+
+    function renderTeacherStudentProfile() {
+      const st = STUDENTS.find(s => s.id === state.selectedStudentId) || STUDENTS[0];
+      const studentEvidences = state.evidences
+        .filter(e => e.studentId === st.id)
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      return `
+        <div class="space-y-6">
+          <!-- Top Student Selector & Snapshot Generator Bar -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl ${st.color} font-extrabold text-lg flex items-center justify-center">${st.avatar}</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <select onchange="viewStudentDeepDive(this.value)"
+                    class="text-lg font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    ${STUDENTS.map(s => `<option value="${s.id}" ${s.id === st.id ? 'selected' : ''}>${s.name} — ${s.team}</option>`).join('')}
+                  </select>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">סה"כ ${studentEvidences.length} ראיות מתועדות במחצית • הצגה מילולית התפתחותית ללא ממוצע</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="openSnapshotModal('${st.id}')"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+                <i class="fa-solid fa-camera-retro"></i>
+                <span>הפק Snapshot תקופתי (להורים / תעודה)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Charts Row: Growth Timeline SVG + Hexagon Radar SVG -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Chronological Growth Timeline (7 cols) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-800">ציר זמן התפתחותי (Growth Timeline)</h3>
+                <p class="text-xs text-slate-500">מעקב מדרגות כרונולוגי בין רמות הסרגל (1–4) • לחץ/י על נקודה לצפייה בראיה</p>
+              </div>
+              <div class="w-full overflow-x-auto">
+                ${renderGrowthTimelineSVG(studentEvidences)}
+              </div>
+            </div>
+
+            <!-- 6-Axis Competency Radar Chart (5 cols) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-800">פרופיל רדאר מיומנויות (6 מיומנויות ליבה)</h3>
+                <p class="text-xs text-slate-500">פריסת הרמה העדכנית (חציון 3 ראיות אחרונות) לזיהוי חוזקות ומוקדי פיתוח</p>
+              </div>
+              <div class="flex items-center justify-center">
+                ${renderRadarHexagonSVG(st.id)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence & Artifact Gallery with Consent Sharing Controls -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-800">גלריית ראיות, תוצרים ושליטה בשיתוף לתלמיד</h3>
+                <p class="text-xs text-slate-500">ראיות המסומנות כ"טיוטת מורה פרטית" אינן גלויות לתלמיד עד שתאשר/י את שיתופן</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${studentEvidences.map(ev => {
+                const comp = COMPETENCIES.find(c => c.id === ev.compId);
+                const m = LEVEL_META[ev.level];
+                const isShared = ev.visibility === 'Shared_with_Student';
+                return `
+                  <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${m.badge}">${m.label}</span>
+                        <span class="text-xs text-slate-500">${formatRelativeHebrewDate(ev.timestamp)} • ${ev.contextTag}</span>
+                      </div>
+                      <div class="text-sm font-bold text-slate-800">${comp ? comp.name : ''}</div>
+                      <p class="text-sm text-slate-700 leading-relaxed">"${ev.note}"</p>
+                      ${ev.hasArtifact ? `
+                        <div class="flex items-center gap-2 text-xs bg-white p-2 rounded-xl border border-slate-200 text-indigo-700 font-medium">
+                          <i class="fa-solid fa-file-image"></i>
+                          <span>תוצר מצורף: ${ev.artifactTitle}</span>
+                        </div>
+                      ` : ''}
+                      ${ev.agencyFeedback ? `
+                        <div class="text-xs bg-teal-50/80 border border-teal-100 text-teal-900 p-2.5 rounded-xl">
+                          <strong>משוב סוכנותי ששותף:</strong> ${ev.agencyFeedback}
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between">
+                      <span class="text-xs font-semibold flex items-center gap-1.5 ${isShared ? 'text-teal-700' : 'text-slate-500'}">
+                        <i class="fa-solid ${isShared ? 'fa-eye' : 'fa-lock'}"></i>
+                        <span>${isShared ? 'גלוי בפורטל התלמיד' : 'טיוטת מורה פרטית'}</span>
+                      </span>
+
+                      <button onclick="toggleEvidenceVisibility('${ev.id}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isShared
+                          ? 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100'
+                          : 'bg-teal-600 border-teal-700 text-white hover:bg-teal-700 shadow-2xs'}">
+                        ${isShared ? 'החזר לפרטי' : 'אשר ושתף עם התלמיד'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleEvidenceVisibility(evId) {
+      const ev = state.evidences.find(e => e.id === evId);
+      if (!ev) return;
+      if (ev.visibility === 'Teacher_Private') {
+        ev.visibility = 'Shared_with_Student';
+        if (!ev.agencyFeedback) {
+          ev.agencyFeedback = 'תיעדתי את ההתקדמות היפה שלך בשיעור — המשך/י כך!';
+        }
+        showToast('הראיה אושרה ושותפה כעת בפורטל התלמיד!', 'success');
+      } else {
+        ev.visibility = 'Teacher_Private';
+        showToast('הראיה הוחזרה למרחב הפרטי של המורה', 'info');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function renderGrowthTimelineSVG(evidences) {
+      const sorted = [...evidences].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+      if (sorted.length === 0) {
+        return `<div class="h-48 flex items-center justify-center text-sm text-slate-400">אין עדיין נתונים להצגה בציר הזמן</div>`;
+      }
+      const width = 540;
+      const height = 220;
+      const padL = 75;
+      const padR = 25;
+      const padT = 25;
+      const padB = 35;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const yForLevel = lvl => padT + plotH - ((lvl - 1) / 3) * plotH;
+      const xForIdx = idx => sorted.length === 1 ? padL + plotW / 2 : padL + (idx / (sorted.length - 1)) * plotW;
+
+      let pathD = '';
+      sorted.forEach((ev, idx) => {
+        const x = xForIdx(idx);
+        const y = yForLevel(ev.level);
+        pathD += idx === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
+      });
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto select-none">
+          <!-- Horizontal Level Gridlines -->
+          ${[1, 2, 3, 4].map(lvl => {
+            const y = yForLevel(lvl);
+            return `
+              <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" />
+              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">
+                ${LEVEL_META[lvl].short}
+              </text>
+            `;
+          }).join('')}
+
+          <!-- Trend Path -->
+          <path d="${pathD}" fill="none" stroke="#4f6bed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Data Points -->
+          ${sorted.map((ev, idx) => {
+            const x = xForIdx(idx);
+            const y = yForLevel(ev.level);
+            const m = LEVEL_META[ev.level];
+            const comp = COMPETENCIES.find(c => c.id === ev.compId);
+            return `
+              <g class="cursor-pointer" onclick="showEvidenceDetailModal('${ev.id}')">
+                <circle cx="${x}" cy="${y}" r="8" fill="${m.stroke}" stroke="#ffffff" stroke-width="2.5" />
+                <text x="${x}" y="${height - 10}" text-anchor="middle" font-size="10" fill="#64748b">
+                  ${comp ? comp.name.split(' ')[0] : ''}
+                </text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderRadarHexagonSVG(studentId) {
+      const size = 250;
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxR = 82;
+
+      const levels = COMPETENCIES.map(c => {
+        const s = computeCompetencySummary(studentId, c.id);
+        return s.currentLevel || 0;
+      });
+
+      const angleFor = idx => (Math.PI * 2 * idx) / 6 - Math.PI / 2;
+
+      const polygonPoints = levels.map((lvl, idx) => {
+        const r = (lvl / 4) * maxR;
+        const a = angleFor(idx);
+        return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+      }).join(' ');
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" class="w-64 h-64 select-none">
+          <!-- Concentric Level Rings (1 to 4) -->
+          ${[1, 2, 3, 4].map(ring => {
+            const r = (ring / 4) * maxR;
+            const pts = [0, 1, 2, 3, 4, 5].map(idx => {
+              const a = angleFor(idx);
+              return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+            }).join(' ');
+            return `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1" />`;
+          }).join('')}
+
+          <!-- Axis Lines & Labels -->
+          ${COMPETENCIES.map((c, idx) => {
+            const a = angleFor(idx);
+            const x2 = cx + maxR * Math.cos(a);
+            const y2 = cy + maxR * Math.sin(a);
+            const lx = cx + (maxR + 24) * Math.cos(a);
+            const ly = cy + (maxR + 18) * Math.sin(a);
+            return `
+              <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1" />
+              <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#334155">
+                ${c.name.split(' ')[0]}
+              </text>
+            `;
+          }).join('')}
+
+          <!-- Student Polygon -->
+          <polygon points="${polygonPoints}" fill="rgba(79, 107, 237, 0.22)" stroke="#4f6bed" stroke-width="2.5" />
+          ${levels.map((lvl, idx) => {
+            if (!lvl) return '';
+            const r = (lvl / 4) * maxR;
+            const a = angleFor(idx);
+            return `<circle cx="${cx + r * Math.cos(a)}" cy="${cy + r * Math.sin(a)}" r="4" fill="#4f6bed" />`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function showEvidenceDetailModal(evId) {
+      const ev = state.evidences.find(e => e.id === evId);
+      if (!ev) return;
+      const comp = COMPETENCIES.find(c => c.id === ev.compId);
+      const m = LEVEL_META[ev.level];
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${m.badge}">${m.label}</span>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">${formatRelativeHebrewDate(ev.timestamp)} • ${ev.contextTag}</div>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">${comp ? comp.name : ''}</h3>
+          </div>
+          <p class="text-sm text-slate-800 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">"${ev.note}"</p>
+          <div class="text-xs text-slate-600">
+            <strong>עוגן מחוון תואם:</strong> ${comp ? comp.bars[ev.level] : ''}
+          </div>
+        </div>
+      `);
+    }
+
+    function openSnapshotModal(studentId) {
+      const st = STUDENTS.find(s => s.id === studentId);
+      const today = new Date().toLocaleDateString('he-IL');
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-bold text-indigo-600">מחולל שיקוף תקופתי מוקפא (Snapshot Generator)</span>
+              <h3 class="text-xl font-bold text-slate-900">תמונת מצב מיומנויות: ${st.name} (כיתה ז')</h3>
+              <p class="text-xs text-slate-500">הופק בתאריך ${today} • הערכה מילולית מבוססת ראיות ללא ציון מספרי</p>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <div class="space-y-2.5 max-h-[55vh] overflow-y-auto pl-1">
+            ${COMPETENCIES.map(comp => {
+              const sum = computeCompetencySummary(st.id, comp.id);
+              const lvl = sum.currentLevel;
+              const m = lvl ? LEVEL_META[lvl] : null;
+              return `
+                <div class="p-3.5 rounded-2xl border ${m ? `${m.bg} ${m.border}` : 'bg-slate-50 border-slate-200'}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-sm text-slate-900">${comp.code}. ${comp.name}</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 border border-slate-200">
+                      ${m ? `${m.label} (${sum.count} ראיות)` : 'טרם נאספו ראיות'}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">
+                    ${lvl ? comp.bars[lvl] : 'בתהליך איסוף ראיות ראשוני ברצועה.'}
+                  </p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+            <span class="text-[11px] text-slate-500"><i class="fa-solid fa-shield-halved text-teal-600 ml-1"></i>רפלקציות פרטיות של התלמיד אינן נכללות בדוח זה</span>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> הדפס / ייצא לתעודה מילולית
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    /**
+     * ============================================================================
+     * 7. STUDENT MODE VIEWS (DANIEL COHEN - AGENCY, STUCK LOG & CALIBRATION)
+     * ============================================================================
+     */
+    function setStudentTab(tab) {
+      state.studentTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function renderStudentShell() {
+      const studentId = 'S1'; // Daniel Cohen
+      const myGoals = state.goals.filter(g => g.studentId === studentId);
+      const myStuckLogs = state.stuckLogs.filter(s => s.studentId === studentId);
+      // STRICT PRIVACY RULE: Only show teacher evidences explicitly marked Shared_with_Student!
+      const sharedEvidences = state.evidences
+        .filter(e => e.studentId === studentId && e.visibility === 'Shared_with_Student')
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Student Welcome Banner + Prominent "נתקעתי!" Button -->
+          <div class="bg-gradient-to-l from-teal-600 via-teal-700 to-brand-700 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 text-teal-100 text-xs font-semibold">
+                <i class="fa-solid fa-shield-heart"></i>
+                <span>המרחב האישי של דניאל כהן (כיתה ז'2) • פרטי כברירת מחדל</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold">שלום דניאל! איך הלמידה שלך מתקדמת השבוע?</h2>
+              <p class="text-xs sm:text-sm text-teal-50/90">רק מה שתבחר לשתף יעבור למורה. כאן מותר להתנסות, להיתקע ולצמוח.</p>
+            </div>
+
+            <button onclick="openStuckLogWizard()"
+              class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2.5 shrink-0">
+              <i class="fa-solid fa-life-ring text-lg"></i>
+              <span>נתקעתי! (פתיחת יומן תקיעות)</span>
+            </button>
+          </div>
+
+          <!-- Student Sub-Navigation (Zimmerman SRL Cycle: Forethought -> Performance -> Reflection) -->
+          <div class="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs flex flex-wrap items-center gap-2">
+            <button onclick="setStudentTab('goals')"
+              class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.studentTab === 'goals' ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'text-slate-600 hover:bg-slate-50'}">
+              <i class="fa-solid fa-bullseye text-teal-600"></i>
+              <span>1. היעדים שלי (חשיבה מקדימה)</span>
+              <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-full">${myGoals.length}</span>
+            </button>
+
+            <button onclick="setStudentTab('stuck')"
+              class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.studentTab === 'stuck' ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'text-slate-600 hover:bg-slate-50'}">
+              <i class="fa-solid fa-compass text-amber-500"></i>
+              <span>2. יומן התקיעות שלי (ביצוע)</span>
+              <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-full">${myStuckLogs.length}</span>
+            </button>
+
+            <button onclick="setStudentTab('calibration')"
+              class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${state.studentTab === 'calibration' ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'text-slate-600 hover:bg-slate-50'}">
+              <i class="fa-solid fa-comments text-brand-600"></i>
+              <span>3. כיול ומשוב סוכנותי (רפלקציה)</span>
+              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2 py-0.5 rounded-full">${sharedEvidences.length}</span>
+            </button>
+          </div>
+
+          <!-- Student Tab Content -->
+          ${state.studentTab === 'goals' ? renderStudentGoalsTab(myGoals) : ''}
+          ${state.studentTab === 'stuck' ? renderStudentStuckTab(myStuckLogs) : ''}
+          ${state.studentTab === 'calibration' ? renderStudentCalibrationTab(sharedEvidences) : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * STUDENT TAB 1: PERSONAL GOALS & CONSENT PRIVACY SANDBOX
+     */
+    function renderStudentGoalsTab(goals) {
+      const goalTemplates = [
+        { compId: 'C2', text: 'כשאתקע בבעיה במדעים, אנסה שתי דרכים שונות לפני שאבקש עזרה.' },
+        { compId: 'C3', text: 'אסמן מילות הוראה בכל שאלה בהיסטוריה ואבנה שלד תשובה.' },
+        { compId: 'C5', text: 'אחלק את הפרויקט השבועי ל-3 משימות קטנות ביומן.' },
+        { compId: 'C4', text: 'אזמין חבר שקט בצוות להביע את דעתו במהלך הדיון.' }
+      ];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Add New Goal Form (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">הצבת יעד אישי חדש לשבוע</h3>
+              <p class="text-xs text-slate-500">היעד נשמר במרחב הפרטי שלך — תוכל לבחור אם לשתף אותו עם המורה</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">בחר/י מיומנות לקידום:</label>
+              <select id="new-goal-comp" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm font-medium">
+                ${COMPETENCIES.map(c => `<option value="${c.id}">${c.name} (${c.strandLabel.split('(')[0].trim()})</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">ניסוח היעד האישי שלי:</label>
+              <textarea id="new-goal-desc" rows="2" placeholder="לדוגמה: לתרגל פירוק שאלות לפני הכתיבה..."
+                class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+            </div>
+
+            <!-- Goal Bank Suggestions -->
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">או בחר/י רעיון מבנק היעדים:</div>
+              <div class="space-y-1.5">
+                ${goalTemplates.map(tpl => `
+                  <button onclick="document.getElementById('new-goal-comp').value='${tpl.compId}'; document.getElementById('new-goal-desc').value='${tpl.text}';"
+                    class="w-full text-right text-xs p-2 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 text-slate-700 transition">
+                    + ${tpl.text}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between cursor-pointer bg-teal-50/60 p-3 rounded-xl border border-teal-100">
+              <span class="text-xs font-semibold text-teal-900">שתף יעד זה עם המורה כבר עכשיו</span>
+              <input id="new-goal-share" type="checkbox" class="w-4 h-4 accent-teal-600 rounded" />
+            </label>
+
+            <button onclick="addStudentGoal()"
+              class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+              שמור יעד אישי
+            </button>
+          </div>
+
+          <!-- My Active Goals List (7 cols) -->
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="text-base font-bold text-slate-800 px-1">היעדים שלי השבוע</h3>
+            ${goals.map(g => {
+              const comp = COMPETENCIES.find(c => c.id === g.compId);
+              return `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
+                      ${comp ? comp.name : ''}
+                    </span>
+
+                    <!-- Consent Privacy Pill Toggle -->
+                    <button onclick="toggleGoalShare('${g.id}')"
+                      class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition ${g.isShared
+                        ? 'bg-teal-50 text-teal-800 border-teal-300'
+                        : 'bg-slate-100 text-slate-600 border-slate-300'}">
+                      <i class="fa-solid ${g.isShared ? 'fa-eye text-teal-600' : 'fa-lock text-slate-500'}"></i>
+                      <span>${g.isShared ? 'משותף עם המורה (לחץ להסתרה)' : 'פרטי שלי בלבד (לחץ לשיתוף)'}</span>
+                    </button>
+                  </div>
+
+                  <p class="text-base font-semibold text-slate-800">"${g.description}"</p>
+
+                  <!-- Weekly Progress Status Pills -->
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span class="text-xs text-slate-500 ml-1">סטטוס:</span>
+                    ${[
+                      { id: 'not_started', label: 'טרם התחיל' },
+                      { id: 'in_progress', label: 'בתהליך' },
+                      { id: 'achieved', label: 'הושג בהצלחה 🎉' },
+                      { id: 'stuck', label: 'נתקלתי בקושי' }
+                    ].map(st => `
+                      <button onclick="updateGoalStatus('${g.id}', '${st.id}')"
+                        class="px-3 py-1 rounded-xl text-xs font-semibold border transition ${g.status === st.id
+                          ? 'bg-slate-800 text-white border-slate-900'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                        ${st.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addStudentGoal() {
+      const compId = document.getElementById('new-goal-comp').value;
+      const desc = document.getElementById('new-goal-desc').value.trim();
+      const isShared = document.getElementById('new-goal-share').checked;
+
+      if (!desc) {
+        showToast('נא לכתוב את תיאור היעד האישי', 'warning');
+        return;
+      }
+
+      state.goals.unshift({
+        id: 'G-' + Date.now(),
+        studentId: 'S1',
+        compId,
+        description: desc,
+        status: 'in_progress',
+        isShared,
+        createdAt: new Date().toISOString(),
+        reflectionNote: ''
+      });
+
+      saveState();
+      renderApp();
+      showToast(isShared ? 'היעד נשמר ושותף עם המורה!' : 'היעד נשמר במרחב הפרטי שלך', 'success');
+    }
+
+    function toggleGoalShare(goalId) {
+      const g = state.goals.find(item => item.id === goalId);
+      if (!g) return;
+      g.isShared = !g.isShared;
+      saveState();
+      renderApp();
+      showToast(g.isShared ? 'היעד שותף כעת עם המורה' : 'היעד הוחזר למצב פרטי', 'info');
+    }
+
+    function updateGoalStatus(goalId, status) {
+      const g = state.goals.find(item => item.id === goalId);
+      if (!g) return;
+      g.status = status;
+      saveState();
+      renderApp();
+    }
+
+    /**
+     * STUDENT TAB 2: THE STUCK LOG (יומן תקיעות בזמן אמת)
+     */
+    function renderStudentStuckTab(logs) {
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">יומן התקיעות שלי (The Stuck Log)</h3>
+              <p class="text-xs text-slate-500">להיתקע זה חלק טבעי מלמידה. כאן מתעדים מה ניסית ומנסחים שאלת עזרה מדויקת.</p>
+            </div>
+            <button onclick="openStuckLogWizard()"
+              class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i>
+              <span>תיעוד תקיעה חדשה</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${logs.map(log => {
+              const emo = EMOTIONS.find(e => e.id === log.emotion) || EMOTIONS[0];
+              const comp = COMPETENCIES.find(c => c.id === log.compId);
+              return `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xl">${emo.icon}</span>
+                      <div>
+                        <div class="font-bold text-sm text-slate-800">הרגשתי: ${emo.label}</div>
+                        <div class="text-[11px] text-slate-500">${comp ? comp.name : ''} • ${formatRelativeHebrewDate(log.timestamp)}</div>
+                      </div>
+                    </div>
+
+                    <button onclick="toggleStuckShare('${log.id}')"
+                      class="px-3 py-1 rounded-full text-xs font-bold border transition ${log.isShared
+                        ? 'bg-teal-50 text-teal-800 border-teal-300'
+                        : 'bg-slate-100 text-slate-600 border-slate-300'}">
+                      <i class="fa-solid ${log.isShared ? 'fa-eye text-teal-600' : 'fa-lock text-slate-500'} ml-1"></i>
+                      ${log.isShared ? 'משותף עם המורה' : 'פרטי שלי'}
+                    </button>
+                  </div>
+
+                  <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs space-y-1.5">
+                    <div><strong class="text-slate-700">מה כבר ניסיתי לעשות:</strong> ${log.triedAction}</div>
+                    <div class="text-brand-800 font-semibold"><strong class="text-slate-700">שאלת העזרה הממוקדת שלי:</strong> "${log.helpQuestion}"</div>
+                  </div>
+
+                  ${log.teacherVerified ? `
+                    <div class="text-xs text-emerald-700 font-bold flex items-center gap-1.5">
+                      <i class="fa-solid fa-circle-check"></i>
+                      <span>המורה אימת את ההתמודדות שלך כראיה חיובית!</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleStuckShare(logId) {
+      const log = state.stuckLogs.find(l => l.id === logId);
+      if (!log) return;
+      log.isShared = !log.isShared;
+      saveState();
+      renderApp();
+      showToast(log.isShared ? 'יומן התקיעות נשלח למורה לקבלת עזרה ממוקדת!' : 'יומן התקיעות הוחזר למצב פרטי', 'info');
+    }
+
+    function openStuckLogWizard() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold text-amber-600">ויסות רגשי ולמידה עצמאית</span>
+              <h3 class="text-xl font-bold text-slate-900">נתקעתי! בוא נפרק את הקושי יחד</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Step 1: Emotion Selector -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-2">שלב א' — זיהוי ושיום הרגש כרגע:</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="stuck-emo-grid">
+              ${EMOTIONS.map((e, idx) => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="stuck-emotion" value="${e.id}" ${idx === 1 ? 'checked' : ''} class="peer sr-only" />
+                  <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50 peer-checked:bg-amber-50 peer-checked:border-amber-400 peer-checked:ring-2 peer-checked:ring-amber-200 text-center transition">
+                    <div class="text-2xl mb-1">${e.icon}</div>
+                    <div class="text-xs font-bold text-slate-800">${e.label}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Competency / Lesson Selector -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">באיזה שיעור / מיומנות זה קרה?</label>
+            <select id="stuck-comp-select" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm font-medium">
+              ${COMPETENCIES.map(c => `<option value="${c.id}">${c.name} (${c.strandLabel.split('(')[0].trim()})</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Step 2: What did I try? -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">שלב ב' — מה כבר ניסיתי לעשות בעצמי?</label>
+            <textarea id="stuck-tried" rows="2" placeholder="לדוגמה: קראתי שוב את ההוראות, בדקתי את החישוב מהתחלה..."
+              class="w-full rounded-xl border border-slate-300 p-2.5 text-sm"></textarea>
+          </div>
+
+          <!-- Step 3: Focused Help Question -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">שלב ג' — ניסוח שאלת עזרה ממוקדת (במקום "אני לא מבין כלום"):</label>
+            <input id="stuck-question" type="text" placeholder="לדוגמה: אני צריך עזרה להבין את שלב 2 בניסוי..."
+              class="w-full rounded-xl border border-slate-300 p-2.5 text-sm" />
+          </div>
+
+          <!-- Consent Share Toggle -->
+          <label class="flex items-center justify-between cursor-pointer bg-teal-50 p-3 rounded-2xl border border-teal-200">
+            <div class="text-xs">
+              <div class="font-bold text-teal-950">שתף עם המורה לקבלת עזרה ממוקדת</div>
+              <div class="text-teal-700">אם לא תסמן, היומן יישמר לעיניך בלבד במרחב הפרטי</div>
+            </div>
+            <input id="stuck-share-check" type="checkbox" checked class="w-5 h-5 accent-teal-600 rounded" />
+          </label>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">ביטול</button>
+            <button onclick="submitStuckLogWizard()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm">
+              שמור ביומן התקיעות
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitStuckLogWizard() {
+      const emotionEl = document.querySelector('input[name="stuck-emotion"]:checked');
+      const emotion = emotionEl ? emotionEl.value : 'confused';
+      const compId = document.getElementById('stuck-comp-select').value;
+      const triedAction = document.getElementById('stuck-tried').value.trim();
+      const helpQuestion = document.getElementById('stuck-question').value.trim();
+      const isShared = document.getElementById('stuck-share-check').checked;
+      const comp = COMPETENCIES.find(c => c.id === compId);
+
+      if (!triedAction || !helpQuestion) {
+        showToast('נא למלא מה ניסית לעשות ומהי שאלת העזרה הממוקדת', 'warning');
+        return;
+      }
+
+      state.stuckLogs.unshift({
+        id: 'ST-' + Date.now(),
+        studentId: 'S1',
+        strand: comp ? comp.strand : 'STEM',
+        compId,
+        emotion,
+        triedAction,
+        helpQuestion,
+        hasPhoto: false,
+        photoLabel: '',
+        isShared,
+        teacherVerified: false,
+        timestamp: new Date().toISOString()
+      });
+
+      saveState();
+      closeModal();
+      state.studentTab = 'stuck';
+      renderApp();
+      showToast(isShared ? 'יומן התקיעות נשמר והוקפץ למורה!' : 'יומן התקיעות נשמר במרחב הפרטי שלך', 'success');
+    }
+
+    /**
+     * STUDENT TAB 3: METACOGNITIVE CALIBRATION & AGENCY FEEDBACK CENTER
+     */
+    function renderStudentCalibrationTab(sharedEvidences) {
+      const myCalibrations = state.calibrations.filter(c => c.studentId === 'S1');
+      const privateCount = state.evidences.filter(e => e.studentId === 'S1' && e.visibility === 'Teacher_Private').length;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Self-Calibration Task & Comparison (5 cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">
+              <div>
+                <span class="text-xs font-bold text-indigo-600">כיול מטה-קוגניטיבי (Calibration)</span>
+                <h3 class="text-base font-bold text-slate-800">הערכה עצמית מול הערכת המורה</h3>
+                <p class="text-xs text-slate-500">המטרה אינה ציון, אלא לדייק את היכולת שלך להעריך את עצמך</p>
+              </div>
+
+              <!-- Submit new self-calibration -->
+              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+                <div class="text-xs font-bold text-slate-700">בצע הערכה עצמית למשימה חדשה:</div>
+                <select id="cal-comp-select" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-semibold">
+                  ${COMPETENCIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                </select>
+                <input id="cal-task-name" type="text" value="אתגר גשר מנייר (STEM)"
+                  class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs" />
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${[1, 2, 3, 4].map(lvl => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="cal-level" value="${lvl}" ${lvl === 3 ? 'checked' : ''} class="peer sr-only" />
+                      <div class="py-2 rounded-xl border border-slate-200 bg-white peer-checked:bg-indigo-600 peer-checked:text-white text-center text-xs font-bold transition">
+                        רמה ${lvl}
+                      </div>
+                    </label>
+                  `).join('')}
+                </div>
+                <button onclick="submitStudentCalibration()"
+                  class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                  שלח הערכה עצמית להשוואת כיול
+                </button>
+              </div>
+
+              <!-- Existing Calibration Comparisons -->
+              <div class="space-y-2.5">
+                ${myCalibrations.map(cal => {
+                  const comp = COMPETENCIES.find(c => c.id === cal.compId);
+                  const gap = cal.teacherLevel ? Math.abs(cal.studentLevel - cal.teacherLevel) : null;
+                  return `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800">${cal.taskName}</span>
+                        <span class="text-[11px] text-slate-500">${comp ? comp.name : ''}</span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                        <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-100">
+                          <div class="text-slate-500 text-[10px]">הדירוג שלי</div>
+                          <div class="font-extrabold text-indigo-800">רמה ${cal.studentLevel}</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-teal-50 border border-teal-100">
+                          <div class="text-slate-500 text-[10px]">הערכת המורה</div>
+                          <div class="font-extrabold text-teal-800">${cal.teacherLevel ? `רמה ${cal.teacherLevel}` : 'ממתין לשיתוף'}</div>
+                        </div>
+                      </div>
+                      ${gap !== null ? `
+                        <div class="text-[11px] font-medium ${gap === 0 ? 'text-emerald-700' : 'text-amber-700'}">
+                          ${gap === 0
+                            ? '🎯 כיול מדויק! ההערכה העצמית שלך תואמת בדיוק להערכת המורה.'
+                            : `💡 פער של ${gap} רמות — הזדמנות מצוינת לשיחה קצרה על הקריטריונים.`}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Agency Feedback Center (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-800">מרכז משוב סוכנותי (ראיות ששותפו איתי)</h3>
+                <p class="text-xs text-slate-500">מציג רק תצפיות שהמורה אישר לשתף עמך • ממוקד בצמיחה ובאסטרטגיות</p>
+              </div>
+              ${privateCount > 0 ? `
+                <span class="text-[11px] bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full border border-slate-200" title="הדגמת מודל פרטיות: למורה יש טיוטות שטרם שותפו">
+                  <i class="fa-solid fa-shield-halved ml-1"></i>הפרדת פרטיות פעילה
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="space-y-3">
+              ${sharedEvidences.map(ev => {
+                const comp = COMPETENCIES.find(c => c.id === ev.compId);
+                const m = LEVEL_META[ev.level];
+                return `
+                  <div class="p-4 rounded-2xl border ${m.border} ${m.bg} space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-sm text-slate-900">${comp ? comp.name : ''}</span>
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/90 border border-slate-200 ${m.text}">${m.label}</span>
+                    </div>
+                    <div class="text-xs text-slate-600">${formatRelativeHebrewDate(ev.timestamp)} • הקשר: ${ev.contextTag}</div>
+                    <p class="text-sm text-slate-800 bg-white/80 p-3 rounded-xl border border-white">"${ev.note}"</p>
+                    ${ev.agencyFeedback ? `
+                      <div class="text-xs text-teal-950 bg-teal-100/70 p-3 rounded-xl border border-teal-200 flex items-start gap-2">
+                        <i class="fa-solid fa-comment-dots text-teal-700 mt-0.5"></i>
+                        <div><strong>הודעה מהמורה:</strong> ${ev.agencyFeedback}</div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitStudentCalibration() {
+      const compId = document.getElementById('cal-comp-select').value;
+      const taskName = document.getElementById('cal-task-name').value.trim() || 'משימה כיתתית';
+      const lvlEl = document.querySelector('input[name="cal-level"]:checked');
+      const studentLevel = lvlEl ? parseInt(lvlEl.value, 10) : 3;
+
+      // Check if teacher already logged an evidence for S1 in this competency to compare
+      const matchingTeacherEv = [...state.evidences]
+        .filter(e => e.studentId === 'S1' && e.compId === compId)
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
+
+      state.calibrations.unshift({
+        id: 'CAL-' + Date.now(),
+        studentId: 'S1',
+        compId,
+        taskName,
+        studentLevel,
+        teacherLevel: matchingTeacherEv ? matchingTeacherEv.level : null,
+        studentNote: '',
+        timestamp: new Date().toISOString()
+      });
+
+      saveState();
+      renderApp();
+      showToast('ההערכה העצמית נשמרה ומושווית מול נתוני המורה!', 'success');
+    }
+
+    // Boot Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
