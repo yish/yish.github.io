@@ -58,15 +58,85 @@
       --q-gain-border: #93c5fd;
       --q-gain-accent: #1d4ed8;
 
+      /* Classic Canvas Line & Sticky-Note Tokens */
+      --canvas-bg: #ffffff;
+      --canvas-border: #334155;
+      --canvas-diagonal: #94a3b8;
+      --sticky-bg: #fef9c3;
+      --sticky-border: #fde047;
+      --sticky-text: #1e293b;
+
       /* Density Variables (Spacious Default) */
       --space-page: 1.25rem;
-      --space-card: 1.25rem;
-      --space-gap: 1.15rem;
+      --space-card: 1.15rem;
+      --space-gap: 1rem;
       --font-base: 1rem;
-      --font-card-title: 1.125rem;
-      --font-card-body: 0.95rem;
-      --quadrant-min-h: 230px;
-      --persona-size: 210px;
+      --font-card-title: 1.1rem;
+      --font-card-body: 0.92rem;
+      --x-canvas-min-h: 640px;
+      --persona-size: 215px;
+    }
+
+    /* Dark Theme Overrides */
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-subtle: #162032;
+      --bg-elevated: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --border-subtle: #273549;
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
+
+      --q-think-bg: rgba(109, 40, 217, 0.14);
+      --q-think-border: rgba(167, 139, 250, 0.35);
+      --q-think-accent: #c4b5fd;
+
+      --q-see-bg: rgba(14, 116, 144, 0.14);
+      --q-see-border: rgba(103, 232, 249, 0.35);
+      --q-see-accent: #67e8f9;
+
+      --q-say-bg: rgba(21, 128, 61, 0.14);
+      --q-say-border: rgba(134, 239, 172, 0.35);
+      --q-say-accent: #86efac;
+
+      --q-hear-bg: rgba(180, 83, 9, 0.16);
+      --q-hear-border: rgba(252, 211, 77, 0.35);
+      --q-hear-accent: #fcd34d;
+
+      --q-pain-bg: rgba(185, 28, 28, 0.16);
+      --q-pain-border: rgba(252, 165, 165, 0.35);
+      --q-pain-accent: #fca5a5;
+
+      --q-gain-bg: rgba(29, 78, 216, 0.16);
+      --q-gain-border: rgba(147, 197, 253, 0.35);
+      --q-gain-accent: #93c5fd;
+
+      --canvas-bg: #162032;
+      --canvas-border: #64748b;
+      --canvas-diagonal: #475569;
+      --sticky-bg: rgba(250, 204, 21, 0.14);
+      --sticky-border: rgba(250, 204, 21, 0.35);
+      --sticky-text: #f8fafc;
+    }
+
+    /* Compact Density Overrides */
+    [data-density="compact"] {
+      --space-page: 0.75rem;
+      --space-card: 0.75rem;
+      --space-gap: 0.65rem;
+      --font-base: 0.9rem;
+      --font-card-title: 0.96rem;
+      --font-card-body: 0.83rem;
+      --x-canvas-min-h: 490px;
+      --persona-size: 168px;
     }
 
     /* Dark Theme Overrides */
@@ -349,7 +419,7 @@
     }
 
     /* ==========================================================================
-       Main Workspace & Classic Empathy Map Board Layout
+       Main Workspace & Classic Dave Gray X-Canvas Empathy Map Layout
        ========================================================================== */
     .workspace {
       max-width: 1440px;
@@ -362,7 +432,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
       margin-bottom: var(--space-gap);
       display: flex;
       flex-wrap: wrap;
@@ -376,8 +446,15 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1rem;
+      gap: 1.15rem;
       flex: 1;
+    }
+
+    .context-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .meta-pill {
@@ -392,78 +469,107 @@
       color: var(--text-primary);
     }
 
-    /* Empathy Map Classic Layout Container */
-    .empathy-board {
+    /* Outer Poster Frame (Classic Empathy Map Canvas Poster) */
+    .empathy-poster {
+      background: var(--canvas-bg);
+      border: 2.5px solid var(--canvas-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: var(--space-gap);
     }
 
-    /* Upper Cross Grid (Think&Feel, See, Say&Do, Hear + Center Persona) */
-    .upper-cross {
+    /* Upper X-Divided Square Diagram */
+    .x-canvas-stage {
       position: relative;
+      width: 100%;
+      min-height: var(--x-canvas-min-h);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: var(--space-gap);
+      grid-template-columns: 1fr 1.15fr 1fr;
+      grid-template-rows: 1fr auto 1fr;
+      grid-template-areas:
+        "top-start    top-center    top-end"
+        "mid-start    center-hub    mid-end"
+        "bottom-start bottom-center bottom-end";
+      padding: var(--space-card);
+      gap: 0.5rem;
     }
 
-    /* Center Persona Hub (Overlays the intersection of the 4 upper quadrants on desktop) */
-    .persona-hub {
+    /* Crisp Diagonal X Lines SVG Overlay */
+    .x-diagonals-svg {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .x-diagonals-svg line {
+      stroke: var(--canvas-diagonal);
+      stroke-width: 2;
+      stroke-dasharray: 6 4;
+      opacity: 0.75;
+    }
+
+    /* Central Persona Circle (Positioned at exact intersection of X) */
+    .persona-hub {
+      grid-area: center-hub;
+      justify-self: center;
+      align-self: center;
       width: var(--persona-size);
       height: var(--persona-size);
       border-radius: 50%;
       background: var(--bg-surface);
-      border: 4px solid var(--accent-primary);
+      border: 4px solid var(--canvas-border);
       box-shadow: var(--shadow-lg);
-      z-index: 10;
+      z-index: 12;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1rem;
+      padding: 0.85rem;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .persona-hub:hover {
-      transform: translate(-50%, -50%) scale(1.04);
+      transform: scale(1.04);
+      border-color: var(--accent-primary);
       box-shadow: 0 20px 44px rgba(29, 78, 216, 0.24);
     }
 
     .persona-avatar {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
+      flex-shrink: 0;
     }
 
     [data-density="compact"] .persona-avatar {
-      width: 36px;
-      height: 36px;
-      margin-bottom: 0.2rem;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 0.15rem;
     }
 
     .persona-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent-primary);
     }
 
     .persona-name {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text-primary);
       margin: 0.1rem 0;
@@ -477,11 +583,11 @@
     }
 
     [data-density="compact"] .persona-name {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .persona-role {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       max-width: 100%;
       overflow: hidden;
@@ -490,54 +596,243 @@
     }
 
     .persona-edit-hint {
-      margin-top: 0.35rem;
-      font-size: 0.72rem;
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
       color: var(--accent-primary);
-      font-weight: 600;
+      font-weight: 700;
       background: var(--accent-soft);
-      padding: 0.12rem 0.5rem;
+      padding: 0.1rem 0.55rem;
       border-radius: 999px;
     }
 
-    /* Quadrant Card Styling */
+    /* Radial Quadrant Cards inside the X-Canvas */
     .quadrant-card {
+      position: relative;
+      z-index: 5;
       background: var(--bg-surface);
       border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       padding: var(--space-card);
-      min-height: var(--quadrant-min-h);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
       box-shadow: var(--shadow-sm);
-      position: relative;
     }
 
     .quadrant-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
+      z-index: 8;
     }
 
-    /* Quadrant Directional Padding for Center Circle Clearance on Desktop */
-    @media (min-width: 900px) {
-      /* In RTL: first column is right, second is left. Using logical properties handles both LTR & RTL seamlessly! */
-      .q-top-start {
-        padding-inline-end: calc(var(--persona-size) * 0.52);
-        padding-bottom: calc(var(--persona-size) * 0.35);
+    /* Radial Placement Matching Classic Dave Gray X-Diagram:
+       - Top Triangle: Think & Feel
+       - Start (Right in RTL / Left in LTR) Triangle: See
+       - End (Left in RTL / Right in LTR) Triangle: Hear
+       - Bottom Triangle: Say & Do */
+    .q-pos-top {
+      grid-column: 1 / 4;
+      grid-row: 1;
+      max-width: 680px;
+      width: 100%;
+      justify-self: center;
+      align-self: start;
+    }
+
+    .q-pos-start {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: center;
+    }
+
+    .q-pos-end {
+      grid-column: 3;
+      grid-row: 2;
+      align-self: center;
+    }
+
+    .q-pos-bottom {
+      grid-column: 1 / 4;
+      grid-row: 3;
+      max-width: 680px;
+      width: 100%;
+      justify-self: center;
+      align-self: end;
+    }
+
+    /* Quadrant Color Accents */
+    .q-think { background: var(--q-think-bg); border-color: var(--q-think-border); }
+    .q-think .q-header-icon, .q-think .q-title { color: var(--q-think-accent); }
+
+    .q-see { background: var(--q-see-bg); border-color: var(--q-see-border); }
+    .q-see .q-header-icon, .q-see .q-title { color: var(--q-see-accent); }
+
+    .q-say { background: var(--q-say-bg); border-color: var(--q-say-border); }
+    .q-say .q-header-icon, .q-say .q-title { color: var(--q-say-accent); }
+
+    .q-hear { background: var(--q-hear-bg); border-color: var(--q-hear-border); }
+    .q-hear .q-header-icon, .q-hear .q-title { color: var(--q-hear-accent); }
+
+    .q-pain { background: var(--q-pain-bg); border-color: var(--q-pain-border); }
+    .q-pain .q-header-icon, .q-pain .q-title { color: var(--q-pain-accent); }
+
+    .q-gain { background: var(--q-gain-bg); border-color: var(--q-gain-border); }
+    .q-gain .q-header-icon, .q-gain .q-title { color: var(--q-gain-accent); }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .q-header-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: var(--font-card-title);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .q-prompt {
+      margin: 0.12rem 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .q-edit-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .quadrant-card:hover .q-edit-badge {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .q-content {
+      flex: 1;
+      font-size: var(--font-card-body);
+      color: var(--text-primary);
+    }
+
+    /* Sticky-Note Styled Bullets Inside Quadrants */
+    .q-notes-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .q-notes-list li {
+      background: var(--sticky-bg);
+      border: 1px solid var(--sticky-border);
+      color: var(--sticky-text);
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      line-height: 1.4;
+      font-size: 0.88em;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      flex: 1 1 210px;
+    }
+
+    .q-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.86rem;
+      padding: 0.35rem 0;
+    }
+
+    /* Lower Foundation Row: PAINS & GAINS (Separated by solid classic canvas line) */
+    .lower-foundation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 2.5px solid var(--canvas-border);
+      background: var(--canvas-bg);
+    }
+
+    .lower-foundation .quadrant-card {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      min-height: 175px;
+    }
+
+    [data-density="compact"] .lower-foundation .quadrant-card {
+      min-height: 130px;
+    }
+
+    .lower-foundation .quadrant-card:first-child {
+      border-inline-end: 2.5px solid var(--canvas-border);
+    }
+
+    .lower-foundation .quadrant-card:hover {
+      transform: none;
+      filter: brightness(0.985);
+    }
+
+    /* Responsive Adjustments for Tablet & Mobile */
+    @media (max-width: 960px) {
+      .x-diagonals-svg {
+        display: none;
       }
-      .q-top-end {
-        padding-inline-start: calc(var(--persona-size) * 0.52);
-        padding-bottom: calc(var(--persona-size) * 0.35);
+      .x-canvas-stage {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+        gap: var(--space-gap);
       }
-      .q-bottom-start {
-        padding-inline-end: calc(var(--persona-size) * 0.52);
-        padding-top: calc(var(--persona-size) * 0.35);
+      .persona-hub {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-md);
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: start;
+        gap: 1rem;
+        padding: 0.9rem 1rem;
+        order: -1;
       }
-      .q-bottom-end {
-        padding-inline-start: calc(var(--persona-size) * 0.52);
-        padding-top: calc(var(--persona-size) * 0.35);
+      .persona-hub:hover {
+        transform: translateY(-2px);
+      }
+      .persona-info-wrap {
+        flex: 1;
+      }
+      .q-pos-top, .q-pos-start, .q-pos-end, .q-pos-bottom {
+        max-width: 100%;
+        width: 100%;
+      }
+      .lower-foundation {
+        grid-template-columns: 1fr;
+      }
+      .lower-foundation .quadrant-card:first-child {
+        border-inline-end: none;
+        border-bottom: 2.5px solid var(--canvas-border);
       }
     }
 
@@ -886,17 +1181,17 @@
     }
 
     /* ==========================================================================
-       Print / PDF Export Rules
+       Print / PDF Export Rules (Preserves Classic X-Diagram Poster)
        ========================================================================== */
     @media print {
       @page {
         size: landscape;
-        margin: 10mm;
+        margin: 8mm;
       }
       body {
         background: #ffffff !important;
         color: #000000 !important;
-        font-size: 11pt;
+        font-size: 10pt;
       }
       .app-header, .q-edit-badge, .persona-edit-hint, .no-print {
         display: none !important;
@@ -906,38 +1201,37 @@
         padding: 0;
       }
       .context-banner {
-        border: 1px solid #94a3b8;
+        border: 1.5px solid #334155;
         box-shadow: none;
-        margin-bottom: 8mm;
+        margin-bottom: 5mm;
+        padding: 4mm 6mm;
       }
-      .upper-cross {
+      .empathy-poster {
+        box-shadow: none !important;
+        border: 2px solid #0f172a !important;
+      }
+      .x-diagonals-svg {
+        display: block !important;
+      }
+      .x-canvas-stage {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 6mm !important;
+        grid-template-columns: 1fr 1.1fr 1fr !important;
+        grid-template-rows: 1fr auto 1fr !important;
+        min-height: 125mm !important;
+        padding: 4mm !important;
       }
       .persona-hub {
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        width: 170px !important;
-        height: 170px !important;
+        width: 155px !important;
+        height: 155px !important;
         background: #ffffff !important;
-        border: 3px solid #1d4ed8 !important;
+        border: 3px solid #0f172a !important;
         box-shadow: none !important;
       }
-      .q-top-start { padding-inline-end: 95px !important; padding-bottom: 60px !important; }
-      .q-top-end { padding-inline-start: 95px !important; padding-bottom: 60px !important; }
-      .q-bottom-start { padding-inline-end: 95px !important; padding-top: 60px !important; }
-      .q-bottom-end { padding-inline-start: 95px !important; padding-top: 60px !important; }
-      .lower-row {
+      .lower-foundation {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
-        gap: 6mm !important;
-        margin-top: 6mm;
       }
       .quadrant-card {
-        min-height: 140px !important;
         box-shadow: none !important;
         break-inside: avoid;
       }
@@ -1043,17 +1337,26 @@
           <span id="displayEvaluator">—</span>
         </span>
       </div>
-      <button type="button" class="btn no-print" id="btnEditPersonaTop" data-i18n="editProfileBtn">✏️ עריכת פרטי משתמש ומיזם</button>
+      <div class="context-actions no-print">
+        <button type="button" class="btn" id="btnLoadDemo" data-i18n="loadDemoBtn">✨ טעינת דוגמה מלאה</button>
+        <button type="button" class="btn" id="btnEditPersonaTop" data-i18n="editProfileBtn">✏️ עריכת פרטי משתמש ומיזם</button>
+      </div>
     </section>
 
-    <!-- Classic Empathy Map Board -->
-    <div class="empathy-board" id="empathyBoard">
-      <!-- Upper 4 Quadrants + Center Persona Circle -->
-      <div class="upper-cross">
-        <!-- Central Persona Circle -->
+    <!-- Classic Dave Gray Empathy Map Poster -->
+    <div class="empathy-poster" id="empathyBoard">
+      <!-- Upper X-Divided Square Canvas -->
+      <div class="x-canvas-stage">
+        <!-- SVG Diagonal X Lines -->
+        <svg class="x-diagonals-svg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="0" x2="1000" y2="600" />
+          <line x1="1000" y1="0" x2="0" y2="600" />
+        </svg>
+
+        <!-- Central Persona Circle (Head Silhouette & Profile) -->
         <div class="persona-hub" id="personaHub" role="button" tabindex="0" aria-label="Edit Persona Profile">
           <div class="persona-avatar" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4"/>
               <path d="M20 21a8 8 0 0 0-16 0"/>
             </svg>
@@ -1066,8 +1369,8 @@
           </div>
         </div>
 
-        <!-- Quadrant 1: Think & Feel -->
-        <article class="quadrant-card q-think q-top-start" data-quadrant="think" role="button" tabindex="0">
+        <!-- TOP Radial Section: Think & Feel -->
+        <article class="quadrant-card q-think q-pos-top" data-quadrant="think" role="button" tabindex="0">
           <div>
             <div class="q-header">
               <div class="q-title-wrap">
@@ -1085,8 +1388,8 @@
           </div>
         </article>
 
-        <!-- Quadrant 2: See -->
-        <article class="quadrant-card q-see q-top-end" data-quadrant="see" role="button" tabindex="0">
+        <!-- START Side Radial Section: See -->
+        <article class="quadrant-card q-see q-pos-start" data-quadrant="see" role="button" tabindex="0">
           <div>
             <div class="q-header">
               <div class="q-title-wrap">
@@ -1104,27 +1407,8 @@
           </div>
         </article>
 
-        <!-- Quadrant 3: Say & Do -->
-        <article class="quadrant-card q-say q-bottom-start" data-quadrant="say" role="button" tabindex="0">
-          <div>
-            <div class="q-header">
-              <div class="q-title-wrap">
-                <span class="q-header-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </span>
-                <div>
-                  <h2 class="q-title" data-i18n="q_say_title">אומר/ת ועושה</h2>
-                  <p class="q-prompt" data-i18n="q_say_prompt">התנהגות בפועל, התבטאויות ויחס כלפי אחרים</p>
-                </div>
-              </div>
-              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
-            </div>
-            <div class="q-content" id="content-say"></div>
-          </div>
-        </article>
-
-        <!-- Quadrant 4: Hear -->
-        <article class="quadrant-card q-hear q-bottom-end" data-quadrant="hear" role="button" tabindex="0">
+        <!-- END Side Radial Section: Hear -->
+        <article class="quadrant-card q-hear q-pos-end" data-quadrant="hear" role="button" tabindex="0">
           <div>
             <div class="q-header">
               <div class="q-title-wrap">
@@ -1141,11 +1425,30 @@
             <div class="q-content" id="content-hear"></div>
           </div>
         </article>
+
+        <!-- BOTTOM Radial Section: Say & Do -->
+        <article class="quadrant-card q-say q-pos-bottom" data-quadrant="say" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_say_title">אומר/ת ועושה</h2>
+                  <p class="q-prompt" data-i18n="q_say_prompt">התנהגות בפועל, התבטאויות ויחס כלפי אחרים</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-say"></div>
+          </div>
+        </article>
       </div>
 
-      <!-- Lower Row: Pain & Gain -->
-      <div class="lower-row">
-        <!-- Quadrant 5: Pain -->
+      <!-- Lower Foundation Bar: PAINS & GAINS -->
+      <div class="lower-foundation">
+        <!-- Foundation Left/Start: Pain -->
         <article class="quadrant-card q-pain" data-quadrant="pain" role="button" tabindex="0">
           <div>
             <div class="q-header">
@@ -1164,7 +1467,7 @@
           </div>
         </article>
 
-        <!-- Quadrant 6: Gain -->
+        <!-- Foundation Right/End: Gain -->
         <article class="quadrant-card q-gain" data-quadrant="gain" role="button" tabindex="0">
           <div>
             <div class="q-header">
@@ -1357,6 +1660,7 @@
         labelEvaluator: 'מעריך/ה (סטודנט/ית):',
         labelPersonaName: 'שם המשתמש/ת (פרסונה מייצגת):',
         labelPersonaRole: 'תפקיד, גיל ומאפייני רקע:',
+        loadDemoBtn: '✨ טעינת דוגמה מלאה',
         editProfileBtn: '✏️ עריכת פרטי משתמש ומיזם',
         personaBadge: 'המשתמש/ת (פרסונה)',
         clickToEdit: 'לחצו לעריכה',
@@ -1434,29 +1738,29 @@
             example: '• עומס בירוקרטי וחוסר בשעות שבועיות ייעודיות לתכנון והערכה.\n• חשש מתקלות טכנולוגיות בזמן אמת מול 34 תלמידים.\n• היעדר כלי הערכה ברורים למדידת עבודת צוות של תלמידים.'
           },
           gain: {
-            title: 'רווחים / שאיפות (Gain)',
-            prompt: 'צרכים, רצונות, מדדי הצלחה וערך מצופה מהמיזם',
-            questions: [
-              'מה ייחשב בעיני המשתמש/ת להצלחה אמיתית ומשמעותית של המיזם?',
-              'אילו כלים, תמיכה או הכרה יקלו על עבודתו/ה ויעצימו אותו/ה?',
-              'איזה ערך מוסף המשתמש/ת מקווה לראות אצל התלמידים או בעצמו/ה?'
-            ],
-            explanation: 'הגדרת ה"רווחים" מסייעת לגבש מטרות מותאמות הקשר ומדדי הצלחה רלוונטיים להמשך תהליך ההערכה (Input, Process, Product).',
-            example: '• לראות תלמידים שקטים מעורבים ויוזמים בכיתה.\n• לקבל מאגר מוכן של מחוונים ותבניות עבודה שחוסכות זמן הכנה.\n• תחושת התחדשות מקצועית והערכה מצד ההנהלה והקהילה.'
-          }
-        },
-        helpModalTitle: 'מדריך שימוש: מפת אמפתיה בהערכת הקשר (CIPP)',
+        helpModalTitle: 'רקע תיאורטי ומדריך שימוש: מפת אמפתיה בהערכת הקשר (CIPP)',
         helpHtml: `
-          <p><strong>מהי מפת אמפתיה ומה תפקידה במודל CIPP?</strong><br/>
-          מודל <strong>CIPP</strong> (Context, Input, Process, Product) שפותח על ידי דניאל סטאפלבים (Stufflebeam) נועד לסייע בקבלת החלטות מושכלת לשיפור מיזמים חינוכיים. השלב הראשון במודל — <strong>הערכת הקשר (Context Evaluation)</strong> — בוחן את הסביבה, הצרכים, הבעיות, ההזדמנויות והמאפיינים של אוכלוסיית היעד לפני ובמהלך הפעלת המיזם.</p>
-          <p><strong>מפת האמפתיה</strong> מאפשרת לכם, כמעריכים, להיכנס לנעליהם של המשתמשים המרכזיים (תלמידים, מורים, מנהלים או הורים) ולמפות בצורה שיטתית את החוויה, החסמים והצרכים שלהם.</p>
-          <p><strong>איך עובדים עם האפליקציה?</strong></p>
-          <ol style="padding-inline-start: 1.25rem; margin: 0.4rem 0;">
-            <li><strong>הגדרת פרסונה ומיזם:</strong> לחצו על העיגול המרכזי ("המשתמש/ת") והזינו את שם המיזם ופרטי הדמות המייצגת.</li>
-            <li><strong>מילוי ששת הרבעים:</strong> לחצו על כל אחד מששת האזורים במפה. בכל חלון תמצאו שאלות מנחות, הסבר מתודולוגי ודוגמה חינוכית.</li>
-            <li><strong>שמירה וייצוא להגשה:</strong> דרך תפריט <em>"שמירה / ייצוא"</em> תוכלו להוריד את המפה כ-PDF להדפסה, כקובץ JSON לעריכה עתידית, או כמסמך Markdown / HTML / TXT.</li>
-            <li><strong>ייבוא עבודה קודמת:</strong> ניתן לטעון מחדש קובץ <code>.json</code> או <code>.md</code> שייצאתם בעבר.</li>
-          </ol>
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="pedagogy-card">
+              <h4 class="pedagogy-card-title"><span>🏛️</span> מקורות הכלי והרעיון המרכזי</h4>
+              <p><strong>מפת האמפתיה (Empathy Map)</strong> פותחה במקור על ידי <strong>דייב גריי (Dave Gray)</strong>, מייסד חברת הייעוץ החזותי XPLANE ומחבר הספר <em>Gamestorming</em> (2010), וזכתה לתפוצה עולמית בזכות שילובה בספר <em>Business Model Generation</em> של אלכסנדר אוסטרוולדר ואיב פינייה (2010).</p>
+              <p style="margin-top:0.4rem;">הרעיון המרכזי שמאחורי המפה הוא מעבר מתכנון והערכה המבוססים על הנחות מופשטות או ממוצעים דמוגרפיים, אל <strong>הבנה פנומנולוגית עמוקה</strong> של החוויה האנושית: כניסה ממשית לנקודת המבט החושית, הקוגניטיבית והרגשית של בעלי העניין. בשנת 2017 פרסם גריי גרסה מעודכנת של הקנבס (<a href="https://medium.com/@davegray/updated-empathy-map-canvas-46df22df3c8a" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); font-weight:600;">Updated Empathy Map Canvas</a>), המדגישה גם את הגדרת המשתמש הספציפי ואת הפעולות שהוא נדרש לבצע.</p>
+            </div>
+
+            <div class="pedagogy-card example-card">
+              <h4 class="pedagogy-card-title"><span>🧭</span> החיבור למודל CIPP — הערכת הקשר (Context Evaluation)</h4>
+              <p>במודל ההערכה <strong>CIPP</strong> (Context, Input, Process, Product) של דניאל סטאפלבים, שלב <strong>הערכת ההקשר</strong> בוחן את הסביבה, הצרכים הבלתי מסופקים, החסמים וההזדמנויות בשדה החינוכי. מפת האמפתיה משמשת ככלי מחקרי-יישומי שמאפשר למעריכים לחשוף פערים קריטיים — למשל, הפער בין מה שמורים או תלמידים <em>אומרים</em> בפורומים רשמיים לבין מה שהם <em>מרגישים וחווים</em> בפועל בכיתה.</p>
+            </div>
+
+            <div>
+              <h4 style="margin:0 0 0.35rem; font-size:0.95rem;">🛠️ איך עובדים עם האפליקציה?</h4>
+              <ol style="padding-inline-start: 1.25rem; margin: 0;">
+                <li><strong>הגדרת פרסונה ומיזם:</strong> לחצו על העיגול במרכז הצטלבות האלכסונים ("המשתמש/ת") והגדירו את המיזם ואת הדמות המייצגת (תלמיד/ה, מורה, מנהל/ת או הורה).</li>
+                <li><strong>מילוי ששת האזורים:</strong> לחצו על כל אחד מששת חלקי המפה. בכל חלון תמצאו שאלות מנחות, הסבר מתודולוגי ודוגמה מתחום החינוך.</li>
+                <li><strong>טעינת דוגמה / שמירה / ייצוא:</strong> ניתן ללחוץ על <em>"טעינת דוגמה מלאה"</em> להתרשמות, ולשמור את עבודתכם כ-<code>JSON</code>, <code>Markdown</code>, <code>TXT</code>, <code>HTML</code> או <code>PDF</code> להדפסה.</li>
+              </ol>
+            </div>
+          </div>
         `,
         aboutModalTitle: 'אודות האפליקציה',
         aboutHtml: `
@@ -1474,7 +1778,8 @@
         toastExported: 'הקובץ יוצא בהצלחה',
         toastImported: 'המפה יובאה בהצלחה',
         toastImportError: 'שגיאה בקריאת הקובץ. ודאו שהפורמט תקין (JSON או MD).',
-        toastReset: 'המפה אופסה'
+        toastReset: 'המפה אופסה',
+        toastDemoLoaded: 'נטענה דוגמה מלאה להמחשה'
       },
 
       en: {
@@ -1499,6 +1804,7 @@
         labelEvaluator: 'Evaluator (Student):',
         labelPersonaName: 'User / Persona Name:',
         labelPersonaRole: 'Role, Age & Background:',
+        loadDemoBtn: '✨ Load Full Example',
         editProfileBtn: '✏️ Edit User & Initiative Profile',
         personaBadge: 'User / Persona',
         clickToEdit: 'Click to edit',
@@ -1576,29 +1882,29 @@
             example: '• Bureaucratic overload and lack of dedicated weekly hours for planning and assessment.\n• Fear of live technical failures in front of 34 students.\n• Lack of clear rubrics for assessing student teamwork.'
           },
           gain: {
-            title: 'Gain (Needs & Aspirations)',
-            prompt: 'Wants, needs, measures of success & expected value',
-            questions: [
-              'What would constitute genuine, meaningful success of the initiative for the user?',
-              'What tools, support, or recognition would ease their work and empower them?',
-              'What added value does the user hope to see for students or themselves?'
-            ],
-            explanation: 'Defining "Gains" helps formulate context-responsive goals and relevant success criteria for subsequent evaluation stages (Input, Process, and Product).',
-            example: '• Seeing quiet students become actively engaged and take initiative in class.\n• Receiving ready-to-use rubric templates that save preparation time.\n• Feeling professional renewal and recognition from leadership and the community.'
-          }
-        },
-        helpModalTitle: 'User Guide: Empathy Mapping in CIPP Context Evaluation',
+        helpModalTitle: 'Theoretical Background & Guide: Empathy Mapping in CIPP',
         helpHtml: `
-          <p><strong>What is an Empathy Map and its role in the CIPP Model?</strong><br/>
-          Daniel Stufflebeam’s <strong>CIPP Model</strong> (Context, Input, Process, Product) guides systematic decision-making for educational improvement. Its first stage — <strong>Context Evaluation</strong> — assesses the environment, needs, problems, opportunities, and target population characteristics.</p>
-          <p><strong>Empathy Mapping</strong> helps evaluators step into the shoes of key stakeholders (students, teachers, principals, or parents) to systematically capture their lived experience, barriers, and aspirations.</p>
-          <p><strong>How to use this tool:</strong></p>
-          <ol style="padding-inline-start: 1.25rem; margin: 0.4rem 0;">
-            <li><strong>Define Persona & Initiative:</strong> Click the center circle ("User / Persona") to enter your initiative and representative stakeholder details.</li>
-            <li><strong>Complete the 6 Quadrants:</strong> Click any quadrant to open a pop-up with guiding questions, methodological notes, and an educational example.</li>
-            <li><strong>Save & Export:</strong> Use <em>"Save / Export"</em> to download a printable PDF, an editable JSON file, or Markdown / HTML / TXT reports.</li>
-            <li><strong>Import Previous Work:</strong> Reload previously exported <code>.json</code> or <code>.md</code> files anytime.</li>
-          </ol>
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="pedagogy-card">
+              <h4 class="pedagogy-card-title"><span>🏛️</span> Origins & Core Philosophy</h4>
+              <p>The <strong>Empathy Map</strong> was created by <strong>Dave Gray</strong>, founder of visual thinking consultancy XPLANE and co-author of <em>Gamestorming</em> (2010), and gained global adoption through Alexander Osterwalder & Yves Pigneur’s <em>Business Model Generation</em> (2010).</p>
+              <p style="margin-top:0.4rem;">Its core premise is shifting from designing or evaluating programs based on abstract assumptions or demographic averages toward <strong>deep phenomenological empathy</strong>—stepping into the sensory, cognitive, and emotional lived experience of real stakeholders. In 2017, Gray published the <a href="https://medium.com/@davegray/updated-empathy-map-canvas-46df22df3c8a" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); font-weight:600;">Updated Empathy Map Canvas</a>, sharpening the focus on identifying who we are empathizing with and what they need to do.</p>
+            </div>
+
+            <div class="pedagogy-card example-card">
+              <h4 class="pedagogy-card-title"><span>🧭</span> Connection to Stufflebeam’s CIPP Context Evaluation</h4>
+              <p>In Daniel Stufflebeam’s <strong>CIPP Model</strong> (Context, Input, Process, Product), <strong>Context Evaluation</strong> diagnoses the environment, unmet needs, systemic barriers, and opportunities of an educational setting. Empathy Mapping operationalizes Context Evaluation by surfacing implicit tensions—such as discrepancies between what teachers or students <em>say</em> publicly versus what they <em>think, feel, and do</em> in daily classroom life.</p>
+            </div>
+
+            <div>
+              <h4 style="margin:0 0 0.35rem; font-size:0.95rem;">🛠️ How to Use This Tool</h4>
+              <ol style="padding-inline-start: 1.25rem; margin: 0;">
+                <li><strong>Define Persona & Initiative:</strong> Click the central circle at the X-intersection ("User / Persona") to specify your educational initiative and representative stakeholder.</li>
+                <li><strong>Populate the 6 Sections:</strong> Click any radial quadrant or bottom foundation box (Pains / Gains) to open guiding questions, methodological notes, and an educational example.</li>
+                <li><strong>Demo, Save & Export:</strong> Click <em>"Load Full Example"</em> to explore a complete sample, and export your map as <code>JSON</code>, <code>Markdown</code>, <code>TXT</code>, <code>HTML</code>, or printable <code>PDF</code>.</li>
+              </ol>
+            </div>
+          </div>
         `,
         aboutModalTitle: 'About This Application',
         aboutHtml: `
@@ -1616,7 +1922,8 @@
         toastExported: 'File exported successfully',
         toastImported: 'Empathy map imported successfully',
         toastImportError: 'Error reading file. Please ensure valid JSON or Markdown format.',
-        toastReset: 'Empathy map has been reset'
+        toastReset: 'Empathy map has been reset',
+        toastDemoLoaded: 'Full educational example loaded'
       },
 
       ar: {
@@ -1641,6 +1948,7 @@
         labelEvaluator: 'المُقيِّم/ة (الطالب/ة):',
         labelPersonaName: 'اسم المستخدم/ة (الشخصية التمثيلية):',
         labelPersonaRole: 'الدور، العمر والخلفية:',
+        loadDemoBtn: '✨ تحميل مثال كامل',
         editProfileBtn: '✏️ تعديل بيانات المستخدم والمشروع',
         personaBadge: 'المستخدم/ة (الشخصية)',
         clickToEdit: 'انقر للتعديل',
@@ -1718,29 +2026,29 @@
             example: '• العبء البيروقراطي ونقص الساعات الأسبوعية المخصصة للتخطيط والتقييم.\n• الخوف من الأعطال التقنية المباشرة أمام 34 طالباً.\n• غياب أدوات تقييم واضحة لقياس العمل الجماعي للطلاب.'
           },
           gain: {
-            title: 'المكاسب / الطموحات (Gain)',
-            prompt: 'الاحتياجات، الرغبات، مؤشرات النجاح والقيمة المتوقعة',
-            questions: [
-              'ما الذي يُعد في نظر المستخدم نجاحاً حقيقياً وملموساً للمشروع؟',
-              'ما الأدوات أو الدعم أو التقدير الذي سيسهّل عمله ويمكّنه؟',
-              'ما القيمة المضافة التي يأمل المستخدم رؤيتها لدى الطلاب أو لدى نفسه؟'
-            ],
-            explanation: 'تحديد "المكاسب" يساعد في صياغة أهداف ملائمة للسياق ومؤشرات نجاح ذات صلة لمراحل التقييم اللاحقة (المدخلات، العمليات، والمخرجات).',
-            example: '• رؤية الطلاب الهادئين يشاركون ويبادرون في الصف.\n• الحصول على نماذج تقييم جاهزة توفر وقت التحضير.\n• الشعور بالتجدد المهني والتقدير من الإدارة والمجتمع.'
-          }
-        },
-        helpModalTitle: 'دليل الاستخدام: خريطة التعاطف في تقييم السياق (CIPP)',
+        helpModalTitle: 'الخلفية النظرية ودليل الاستخدام: خريطة التعاطف في CIPP',
         helpHtml: `
-          <p><strong>ما هي خريطة التعاطف وما دورها في نموذج CIPP؟</strong><br/>
-          يهدف نموذج <strong>CIPP</strong> (السياق، المدخلات، العمليات، المخرجات) الذي طوره دانيال ستافلبيم إلى المساعدة في اتخاذ قرارات مدروسة لتحسين المشاريع التعليمية. المرحلة الأولى — <strong>تقييم السياق (Context Evaluation)</strong> — تفحص البيئة والاحتياجات والمشكلات والفرص وخصائص الفئة المستهدفة.</p>
-          <p>تتيح لكم <strong>خريطة التعاطف</strong> كمقيّمين تقمّص دور المستخدمين الرئيسيين (طلاب، معلمين، مديرين أو أهالي) ورسم تجربتهم وعوائقهم واحتياجاتهم بشكل منهجي.</p>
-          <p><strong>كيفية العمل مع التطبيق:</strong></p>
-          <ol style="padding-inline-start: 1.25rem; margin: 0.4rem 0;">
-            <li><strong>تحديد الشخصية والمشروع:</strong> انقر على الدائرة المركزية ("المستخدم/ة") وأدخل اسم المشروع وتفاصيل الشخصية التمثيلية.</li>
-            <li><strong>تعبئة الأبعاد الستة:</strong> انقر على أي قسم في الخريطة لفتح نافذة تتضمن أسئلة توجيهية وشرحاً منهجياً ومثالاً تعليمياً.</li>
-            <li><strong>الحفظ والتصدير:</strong> عبر قائمة <em>"حفظ / تصدير"</em> يمكن تنزيل الخريطة كملف PDF للطباعة، أو JSON للتعديل المستقبلي، أو Markdown / HTML / TXT.</li>
-            <li><strong>استيراد عمل سابق:</strong> يمكن إعادة تحميل ملف <code>.json</code> أو <code>.md</code> تم تصديره سابقاً.</li>
-          </ol>
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="pedagogy-card">
+              <h4 class="pedagogy-card-title"><span>🏛️</span> نشأة الأداة والفكرة الجوهرية</h4>
+              <p>طُوّرت <strong>خريطة التعاطف (Empathy Map)</strong> في الأصل على يد <strong>ديف غراي (Dave Gray)</strong>، مؤسس شركة XPLANE ومؤلف كتاب <em>Gamestorming</em> (2010)، وانتشرت عالمياً بعد دمجها في كتاب <em>Business Model Generation</em> لألكسندر أوستروالدر وإيف بينيور (2010).</p>
+              <p style="margin-top:0.4rem;">تقوم الفكرة الأساسية على الانتقال من التقييم المبني على افتراضات مجردة إلى <strong>فهم ظاهراتي عميق</strong> للتجربة الإنسانية: تقمّص المنظور الحسي والمعرفي والعاطفي لأصحاب المصلحة الفعليين. في عام 2017 نشر غراي النسخة المحدّثة (<a href="https://medium.com/@davegray/updated-empathy-map-canvas-46df22df3c8a" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); font-weight:600;">Updated Empathy Map Canvas</a>) التي تركز بوضوح على تحديد الشخصية المستهدفة والأفعال المطلوبة منها.</p>
+            </div>
+
+            <div class="pedagogy-card example-card">
+              <h4 class="pedagogy-card-title"><span>🧭</span> الارتباط بنموذج CIPP — تقييم السياق (Context Evaluation)</h4>
+              <p>في نموذج التقييم <strong>CIPP</strong> (السياق، المدخلات، العمليات، المخرجات) لدانيال ستافلبيم، يفحص <strong>تقييم السياق</strong> البيئة والاحتياجات غير الملباة والعوائق والفرص في الميدان التربوي. تتيح خريطة التعاطف للمقيّمين كشف التناقضات الجوهرية — مثل الفجوة بين ما <em>يقوله</em> المعلمون أو الطلاب علناً وبين ما <em>يشعرون به ويمارسونه</em> فعلياً في الصف.</p>
+            </div>
+
+            <div>
+              <h4 style="margin:0 0 0.35rem; font-size:0.95rem;">🛠️ كيفية العمل مع التطبيق</h4>
+              <ol style="padding-inline-start: 1.25rem; margin: 0;">
+                <li><strong>تحديد الشخصية والمشروع:</strong> انقر على الدائرة المركزية عند تقاطع الأقطار ("المستخدم/ة") وأدخل اسم المشروع والشخصية التمثيلية.</li>
+                <li><strong>تعبئة الأقسام الستة:</strong> انقر على أي قسم في الخريطة لفتح نافذة تتضمن أسئلة توجيهية وشرحاً منهجياً ومثالاً تعليمياً.</li>
+                <li><strong>تحميل مثال / حفظ / تصدير:</strong> يمكنك النقر على <em>"تحميل مثال كامل"</em> للاطلاع على نموذج تطبيقي، وحفظ عملك بصيغة <code>JSON</code> أو <code>Markdown</code> أو <code>TXT</code> أو <code>HTML</code> أو <code>PDF</code> للطباعة.</li>
+              </ol>
+            </div>
+          </div>
         `,
         aboutModalTitle: 'حول التطبيق',
         aboutHtml: `
@@ -1758,7 +2066,56 @@
         toastExported: 'تم تصدير الملف بنجاح',
         toastImported: 'تم استيراد خريطة التعاطف بنجاح',
         toastImportError: 'خطأ في قراءة الملف. تأكد من صحة التنسيق (JSON أو MD).',
-        toastReset: 'تمت إعادة ضبط الخريطة'
+        toastReset: 'تمت إعادة ضبط الخريطة',
+        toastDemoLoaded: 'تم تحميل المثال التعليمي الكامل'
+      }
+    };
+
+    /* ==========================================================================
+       Full Demo Dataset (Trilingual Educational Initiative Example)
+       ========================================================================== */
+    const DEMO_DATA = {
+      he: {
+        initiative: 'שילוב חונך בינה מלאכותית (AI Tutor) בהוראת מתמטיקה בחטיבת הביניים',
+        personaName: 'נועה לוי (מורה למתמטיקה)',
+        personaRole: 'בת 38, מורה למתמטיקה 11 שנות ותק, מלמדת בהקבצות א׳-ב׳ בכיתות ח׳-ט׳',
+        evaluator: 'סטודנט/ית בקורס הערכת מיזמים חינוכיים',
+        quadrants: {
+          think: 'חוששת שתלמידים ישתמשו ב-AI רק כדי להעתיק פתרונות בלי להבין את הדרך.\nמרגישה אחריות כבדה להצלחת התלמידים במיצ"ב ובמעבר לתיכון.\nמקווה שהכלי יוכל לעזור לתלמידים מתקשים לקבל הסבר אישי כשאין לה זמן בכיתה.',
+          see: 'כיתות של 35 תלמידים עם פערים לימודיים גדולים מאוד.\nחלק מהתלמידים מגיעים ללא מחשב נייד טעון או ללא אינטרנט יציב בבית.\nמורים אחרים בצוות משתמשים בכלים דיגיטליים בעיקר לתרגול טכני.',
+          say: 'אומרת בישיבת צוות: "אני מוכנה לנסות פיילוט בכיתה אחת, בתנאי שנקבל הדרכה מעשית".\nבפועל, משלבת את הכלי רק ב-15 הדקות האחרונות של השיעור.\nשואלת תלמידים: "הסבירו לי במילים שלכם איך הגעתם לתשובה".',
+          hear: 'רכזת המקצוע מעודדת חדשנות: "משרד החינוך מקדם אוריינות AI וזו הזדמנות".\nהורים מתלוננים בקבוצת הוואטסאפ: "הילדים יושבים מול מסכים במקום לפתור במחברת".\nתלמידים אומרים: "הבוט מסביר סבלני, אבל לפעמים מבלבל אותנו עם שיטה אחרת".',
+          pain: 'מחסור בשעות הוראה להספקת תוכנית הלימודים הרגילה.\nחוסר שליטה ובקרה על איכות ההסברים שהבינה המלאכותית נותנת לתלמיד.\nעומס טכני וניהולי בתחילת כל שיעור (התחברויות, סיסמאות, תקלות רשת).',
+          gain: 'קבלת תמונת מצב מהירה (דשבורד) על טעויות נפוצות של תלמידים לפני השיעור הבא.\nחיסכון בזמן בדיקת תרגילי בית שגרתיים והפניית הזמן לשיח רגשי ולימודי.\nעלייה בתחושת המסוגלות של תלמידים שמתביישים לשאול שאלות מול כל הכיתה.'
+        }
+      },
+      en: {
+        initiative: 'Integrating an AI Math Tutor in Middle School Classrooms',
+        personaName: 'Noa Levy (Math Teacher)',
+        personaRole: 'Age 38, 11 yrs teaching experience, teaches 8th & 9th grade tracked math',
+        evaluator: 'Graduate Student — Educational Program Evaluation',
+        quadrants: {
+          think: 'Worries students will use AI just to copy final answers without grasping mathematical reasoning.\nFeels heavy accountability for standardized exam scores and high-school placement.\nHopes the tool can offer individualized scaffolding to struggling learners during busy lessons.',
+          see: 'Crowded classrooms of 35 students with wide achievement gaps.\nSeveral students arrive without charged laptops or reliable home internet.\nPeer teachers mostly use digital platforms for basic drill-and-practice.',
+          say: 'Says in department meetings: "I am open to piloting this in one class if we get hands-on training."\nIn practice, restricts AI tutor use to the final 15 minutes of class.\nAsks students aloud: "Explain in your own words how you arrived at this step."',
+          hear: 'Department head encourages innovation: "The Ministry prioritizes AI literacy—let’s lead."\nParents message on WhatsApp: "Kids are staring at screens instead of writing in notebooks."\nStudents say: "The bot is patient, though sometimes it uses a different method than you."',
+          pain: 'Severe time pressure to cover the mandatory curriculum before national assessments.\nLack of visibility into misleading explanations the AI might generate in real time.\nTechnical friction at the start of lessons (logins, forgotten passwords, Wi-Fi drops).',
+          gain: 'Actionable pre-class dashboard highlighting common student misconceptions.\nTime saved on routine homework grading, redirected to small-group mentoring.\nIncreased confidence among shy students who hesitate to ask questions publicly.'
+        }
+      },
+      ar: {
+        initiative: 'دمج معلم ذكاء اصطناعي (AI Tutor) في تدريس الرياضيات للمرحلة الإعدادية',
+        personaName: 'نوعا ليفي (معلمة رياضيات)',
+        personaRole: '38 عاماً، خبرة 11 سنة في تدريس الرياضيات للصفوف الثامنة والتاسعة',
+        evaluator: 'طالب/ة دراسات عليا — مساق تقييم المشاريع التعليمية',
+        quadrants: {
+          think: 'تخشى أن يستخدم الطلاب الذكاء الاصطناعي لنسخ الحلول النهائية دون فهم خطوات التفكير.\nتشعر بمسؤولية كبيرة تجاه تحصيل الطلاب في الامتحانات القطرية والانتقال للثانوية.\nتأمل أن يوفر الأداة دعماً فردياً للطلاب المتعثرين عندما لا يتسع وقت الحصة.',
+          see: 'صفوف تضم 35 طالباً مع فجوات تعليمية كبيرة جداً.\nبعض الطلاب يصلون دون حواسيب مشحونة أو إنترنت مستقر في المنزل.\nمعلمون آخرون في الطاقم يستخدمون الأدوات الرقمية للتدريب الروتيني فقط.',
+          say: 'تقول في اجتماع الطاقم: "أنا مستعدة لتجربة المشروع في صف واحد بشرط توفر تدريب عملي".\nعملياً، تدمج الأداة في آخر 15 دقيقة من الحصة فقط.\nتسأل الطلاب: "اشرحوا لي بكلماتكم كيف وصلتم إلى هذه النتيجة".',
+          hear: 'مركزة الموضوع تشجع التجديد: "وزارة التربية تدعم محو أمية الذكاء الاصطناعي وهذه فرصة".\nالأهالي يتذمرون في مجموعة الواتساب: "الأولاد يجلسون أمام الشاشات بدل الحل في الدفتر".\nالطلاب يقولون: "الروبوت صبور في الشرح، لكنه أحياناً يربكنا بطريقة حل مختلفة".',
+          pain: 'ضغط الوقت ونقص الساعات التدريسية لإنهاء المنهاج المطلوب.\nصعوبة مراقبة جودة التفسيرات التي يقدمها الذكاء الاصطناعي لكل طالب בזמן الحصة.\nمشاكل تقنية في بداية الحصة (تسجيل الدخول، كلمات المرور، انقطاع الشبكة).',
+          gain: 'الحصول على لوحة بيانات سريعة توضح الأخطاء الشائعة للطلاب قبل الحصة القادمة.\nتوفير الوقت في تصحيح الواجبات الروتينية وتوجيهه للحوار التربوي مع الطلاب.\nارتفاع شعور الكفاءة الذاتية لدى الطلاب الخجولين الذين يترددون في السؤال أمام الصف.'
+        }
       }
     };
 
@@ -2361,6 +2718,19 @@
       // Help & About Modals
       document.getElementById('btnHelp').addEventListener('click', () => openModal('helpModal'));
       document.getElementById('btnAbout').addEventListener('click', () => openModal('aboutModal'));
+
+      // Load Full Educational Example
+      document.getElementById('btnLoadDemo').addEventListener('click', () => {
+        const demo = DEMO_DATA[state.lang] || DEMO_DATA.he;
+        state.initiative = demo.initiative;
+        state.personaName = demo.personaName;
+        state.personaRole = demo.personaRole;
+        state.evaluator = demo.evaluator;
+        state.quadrants = { ...demo.quadrants };
+        saveState();
+        renderAll();
+        showToast(t('toastDemoLoaded'));
+      });
 
       // Reset Flow
       document.getElementById('btnReset').addEventListener('click', () => openModal('resetModal'));
