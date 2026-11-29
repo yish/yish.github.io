@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בונה מפת אמפתיה | הערכת מיזמים חינוכיים (CIPP)</title>
+  <!-- Google Fonts for Hebrew, Arabic, and Latin scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CSS Variables & Design System (Light/Dark & Spacious/Compact Themes)
+       ========================================================================== */
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      /* Quadrant Accent Tokens */
+      --q-think-bg: #f5f3ff;
+      --q-think-border: #c4b5fd;
+      --q-think-accent: #6d28d9;
+
+      --q-see-bg: #ecfeff;
+      --q-see-border: #67e8f9;
+      --q-see-accent: #0e7490;
+
+      --q-say-bg: #f0fdf4;
+      --q-say-border: #86efac;
+      --q-say-accent: #15803d;
+
+      --q-hear-bg: #fffbeb;
+      --q-hear-border: #fcd34d;
+      --q-hear-accent: #b45309;
+
+      --q-pain-bg: #fef2f2;
+      --q-pain-border: #fca5a5;
+      --q-pain-accent: #b91c1c;
+
+      --q-gain-bg: #eff6ff;
+      --q-gain-border: #93c5fd;
+      --q-gain-accent: #1d4ed8;
+
+      /* Density Variables (Spacious Default) */
+      --space-page: 1.25rem;
+      --space-card: 1.25rem;
+      --space-gap: 1.15rem;
+      --font-base: 1rem;
+      --font-card-title: 1.125rem;
+      --font-card-body: 0.95rem;
+      --quadrant-min-h: 230px;
+      --persona-size: 210px;
+    }
+
+    /* Dark Theme Overrides */
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-subtle: #162032;
+      --bg-elevated: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --border-subtle: #273549;
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
+
+      --q-think-bg: rgba(109, 40, 217, 0.14);
+      --q-think-border: rgba(167, 139, 250, 0.35);
+      --q-think-accent: #c4b5fd;
+
+      --q-see-bg: rgba(14, 116, 144, 0.14);
+      --q-see-border: rgba(103, 232, 249, 0.35);
+      --q-see-accent: #67e8f9;
+
+      --q-say-bg: rgba(21, 128, 61, 0.14);
+      --q-say-border: rgba(134, 239, 172, 0.35);
+      --q-say-accent: #86efac;
+
+      --q-hear-bg: rgba(180, 83, 9, 0.16);
+      --q-hear-border: rgba(252, 211, 77, 0.35);
+      --q-hear-accent: #fcd34d;
+
+      --q-pain-bg: rgba(185, 28, 28, 0.16);
+      --q-pain-border: rgba(252, 165, 165, 0.35);
+      --q-pain-accent: #fca5a5;
+
+      --q-gain-bg: rgba(29, 78, 216, 0.16);
+      --q-gain-border: rgba(147, 197, 253, 0.35);
+      --q-gain-accent: #93c5fd;
+    }
+
+    /* Compact Density Overrides */
+    [data-density="compact"] {
+      --space-page: 0.75rem;
+      --space-card: 0.75rem;
+      --space-gap: 0.65rem;
+      --font-base: 0.9rem;
+      --font-card-title: 0.98rem;
+      --font-card-body: 0.84rem;
+      --quadrant-min-h: 155px;
+      --persona-size: 165px;
+    }
+
+    /* ==========================================================================
+       Base & Typography
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', 'Noto Sans Arabic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-size: var(--font-base);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* ==========================================================================
+       Top Application Header & Toolbar
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.75rem var(--space-page);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      margin: 0.15rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .toolbar-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent-primary);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .btn-ghost.active {
+      background: var(--bg-surface);
+      color: var(--accent-primary);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      color: #dc2626;
+    }
+
+    [data-theme="dark"] .btn-danger {
+      color: #f87171;
+    }
+
+    .btn-danger:hover {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    .select-lang {
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.65rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Dropdown Menu for Export/Import */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline-end: 0;
+      min-width: 210px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 0.4rem;
+      z-index: 50;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      text-align: start;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .dropdown-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .badge-ext {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      font-family: monospace;
+    }
+
+    /* ==========================================================================
+       Main Workspace & Classic Empathy Map Board Layout
+       ========================================================================== */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-page);
+    }
+
+    /* Context Strip */
+    .context-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      margin-bottom: var(--space-gap);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .context-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill strong {
+      color: var(--text-primary);
+    }
+
+    /* Empathy Map Classic Layout Container */
+    .empathy-board {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-gap);
+    }
+
+    /* Upper Cross Grid (Think&Feel, See, Say&Do, Hear + Center Persona) */
+    .upper-cross {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: var(--space-gap);
+    }
+
+    /* Center Persona Hub (Overlays the intersection of the 4 upper quadrants on desktop) */
+    .persona-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--persona-size);
+      height: var(--persona-size);
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 4px solid var(--accent-primary);
+      box-shadow: var(--shadow-lg);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .persona-hub:hover {
+      transform: translate(-50%, -50%) scale(1.04);
+      box-shadow: 0 20px 44px rgba(29, 78, 216, 0.24);
+    }
+
+    .persona-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.35rem;
+    }
+
+    [data-density="compact"] .persona-avatar {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 0.2rem;
+    }
+
+    .persona-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .persona-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0.1rem 0;
+      line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    [data-density="compact"] .persona-name {
+      font-size: 0.88rem;
+    }
+
+    .persona-role {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .persona-edit-hint {
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+      background: var(--accent-soft);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    /* Quadrant Card Styling */
+    .quadrant-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-card);
+      min-height: var(--quadrant-min-h);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .quadrant-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Quadrant Directional Padding for Center Circle Clearance on Desktop */
+    @media (min-width: 900px) {
+      /* In RTL: first column is right, second is left. Using logical properties handles both LTR & RTL seamlessly! */
+      .q-top-start {
+        padding-inline-end: calc(var(--persona-size) * 0.52);
+        padding-bottom: calc(var(--persona-size) * 0.35);
+      }
+      .q-top-end {
+        padding-inline-start: calc(var(--persona-size) * 0.52);
+        padding-bottom: calc(var(--persona-size) * 0.35);
+      }
+      .q-bottom-start {
+        padding-inline-end: calc(var(--persona-size) * 0.52);
+        padding-top: calc(var(--persona-size) * 0.35);
+      }
+      .q-bottom-end {
+        padding-inline-start: calc(var(--persona-size) * 0.52);
+        padding-top: calc(var(--persona-size) * 0.35);
+      }
+    }
+
+    /* Quadrant Color Accents */
+    .q-think { background: var(--q-think-bg); border-color: var(--q-think-border); }
+    .q-think .q-header-icon, .q-think .q-title { color: var(--q-think-accent); }
+
+    .q-see { background: var(--q-see-bg); border-color: var(--q-see-border); }
+    .q-see .q-header-icon, .q-see .q-title { color: var(--q-see-accent); }
+
+    .q-say { background: var(--q-say-bg); border-color: var(--q-say-border); }
+    .q-say .q-header-icon, .q-say .q-title { color: var(--q-say-accent); }
+
+    .q-hear { background: var(--q-hear-bg); border-color: var(--q-hear-border); }
+    .q-hear .q-header-icon, .q-hear .q-title { color: var(--q-hear-accent); }
+
+    .q-pain { background: var(--q-pain-bg); border-color: var(--q-pain-border); }
+    .q-pain .q-header-icon, .q-pain .q-title { color: var(--q-pain-accent); }
+
+    .q-gain { background: var(--q-gain-bg); border-color: var(--q-gain-border); }
+    .q-gain .q-header-icon, .q-gain .q-title { color: var(--q-gain-accent); }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .q-header-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: var(--font-card-title);
+      font-weight: 800;
+    }
+
+    .q-prompt {
+      margin: 0.15rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .q-edit-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .quadrant-card:hover .q-edit-badge {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .q-content {
+      flex: 1;
+      font-size: var(--font-card-body);
+      color: var(--text-primary);
+    }
+
+    .q-notes-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .q-notes-list li {
+      line-height: 1.45;
+    }
+
+    .q-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.88rem;
+      padding: 0.5rem 0;
+    }
+
+    /* Lower Row: Pain & Gain */
+    .lower-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-gap);
+    }
+
+    /* Responsive Adjustments for Tablet & Mobile */
+    @media (max-width: 899px) {
+      .upper-cross {
+        grid-template-columns: 1fr;
+      }
+      .persona-hub {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-lg);
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: start;
+        gap: 1rem;
+        padding: 1rem;
+        order: -1;
+      }
+      .persona-hub:hover {
+        transform: translateY(-2px);
+      }
+      .persona-info-wrap {
+        flex: 1;
+      }
+      .lower-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       Modals (Question Editor, About, Help)
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .modal-close:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 1.25rem 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .guiding-questions-box {
+      background: var(--bg-subtle);
+      border-inline-start: 4px solid var(--accent-primary);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .guiding-questions-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 0 0.35rem;
+      color: var(--accent-primary);
+    }
+
+    .guiding-questions-list {
+      margin: 0;
+      padding-inline-start: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .form-textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Explanation & Educational Example Cards Inside Modal */
+    .pedagogy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    .pedagogy-card {
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+    }
+
+    .pedagogy-card.example-card {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.28);
+    }
+
+    .pedagogy-card-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .example-card .pedagogy-card-title {
+      color: var(--accent-primary);
+    }
+
+    .pedagogy-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      padding: 0.9rem 1.35rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      inset-inline-end: 1.25rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Print / PDF Export Rules
+       ========================================================================== */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .app-header, .q-edit-badge, .persona-edit-hint, .no-print {
+        display: none !important;
+      }
+      .workspace {
+        max-width: 100%;
+        padding: 0;
+      }
+      .context-banner {
+        border: 1px solid #94a3b8;
+        box-shadow: none;
+        margin-bottom: 8mm;
+      }
+      .upper-cross {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6mm !important;
+      }
+      .persona-hub {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 170px !important;
+        height: 170px !important;
+        background: #ffffff !important;
+        border: 3px solid #1d4ed8 !important;
+        box-shadow: none !important;
+      }
+      .q-top-start { padding-inline-end: 95px !important; padding-bottom: 60px !important; }
+      .q-top-end { padding-inline-start: 95px !important; padding-bottom: 60px !important; }
+      .q-bottom-start { padding-inline-end: 95px !important; padding-top: 60px !important; }
+      .q-bottom-end { padding-inline-start: 95px !important; padding-top: 60px !important; }
+      .lower-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6mm !important;
+        margin-top: 6mm;
+      }
+      .quadrant-card {
+        min-height: 140px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden File Input for Importing JSON / Markdown -->
+  <input type="file" id="importFileInput" accept=".json,.md,.markdown,.txt" style="display: none;" />
+
+  <!-- Top Navigation & Controls -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21a9 9 0 1 0-9-9c0 1.488.36 2.891 1 4.127L3 21l4.873-1c1.236.64 2.64 1 4.127 1Z"/>
+            <path d="M9 10h.01"/><path d="M15 10h.01"/>
+            <path d="M9.5 14a3.5 3.5 0 0 0 5 0"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">בונה מפת אמפתיה</h1>
+          <p class="brand-subtitle" data-i18n="appSubtitle">הערכת מיזמים חינוכיים • מודל CIPP — הערכת הקשר</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <!-- Language Selector -->
+        <select id="langSelector" class="select-lang" aria-label="Language Selector">
+          <option value="he">עברית</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+
+        <!-- Theme Toggle (Light / Dark) -->
+        <div class="toolbar-group" role="group" aria-label="Theme">
+          <button type="button" class="btn btn-ghost active" id="btnThemeLight" data-i18n="themeLight">☀️ בהיר</button>
+          <button type="button" class="btn btn-ghost" id="btnThemeDark" data-i18n="themeDark">🌙 כהה</button>
+        </div>
+
+        <!-- Density Toggle (Spacious / Compact) -->
+        <div class="toolbar-group" role="group" aria-label="Density">
+          <button type="button" class="btn btn-ghost active" id="btnDensitySpacious" data-i18n="densitySpacious">מרווח</button>
+          <button type="button" class="btn btn-ghost" id="btnDensityCompact" data-i18n="densityCompact">קומפקטי</button>
+        </div>
+
+        <!-- Export Dropdown -->
+        <div class="dropdown" id="exportDropdown">
+          <button type="button" class="btn btn-primary" id="btnExportMenu">
+            <span data-i18n="exportBtn">💾 שמירה / ייצוא</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item" data-export="json">
+              <span data-i18n="exportJson">קובץ נתונים (JSON)</span>
+              <span class="badge-ext">.json</span>
+            </button>
+            <button type="button" class="dropdown-item" data-export="md">
+              <span data-i18n="exportMd">מסמך Markdown</span>
+              <span class="badge-ext">.md</span>
+            </button>
+            <button type="button" class="dropdown-item" data-export="txt">
+              <span data-i18n="exportTxt">טקסט פשוט</span>
+              <span class="badge-ext">.txt</span>
+            </button>
+            <button type="button" class="dropdown-item" data-export="html">
+              <span data-i18n="exportHtml">דף אינטרנט עצמאי</span>
+              <span class="badge-ext">.html</span>
+            </button>
+            <button type="button" class="dropdown-item" data-export="pdf">
+              <span data-i18n="exportPdf">הדפסה / שמירה כ-PDF</span>
+              <span class="badge-ext">.pdf</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Button -->
+        <button type="button" class="btn" id="btnImport" data-i18n="importBtn">📂 ייבוא (JSON/MD)</button>
+
+        <!-- Help & About -->
+        <button type="button" class="btn" id="btnHelp" data-i18n="helpBtn">❓ עזרה</button>
+        <button type="button" class="btn" id="btnAbout" data-i18n="aboutBtn">ℹ️ אודות</button>
+
+        <!-- Reset -->
+        <button type="button" class="btn btn-danger" id="btnReset" data-i18n="resetBtn">🗑️ איפוס</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Empathy Map Canvas -->
+  <main class="workspace">
+    <!-- Educational Initiative & Persona Summary Strip -->
+    <section class="context-banner" aria-label="Initiative Context">
+      <div class="context-meta">
+        <span class="meta-pill">
+          <strong data-i18n="labelInitiative">המיזם החינוכי:</strong>
+          <span id="displayInitiative">—</span>
+        </span>
+        <span class="meta-pill">
+          <strong data-i18n="labelEvaluator">מעריך/ה (סטודנט/ית):</strong>
+          <span id="displayEvaluator">—</span>
+        </span>
+      </div>
+      <button type="button" class="btn no-print" id="btnEditPersonaTop" data-i18n="editProfileBtn">✏️ עריכת פרטי משתמש ומיזם</button>
+    </section>
+
+    <!-- Classic Empathy Map Board -->
+    <div class="empathy-board" id="empathyBoard">
+      <!-- Upper 4 Quadrants + Center Persona Circle -->
+      <div class="upper-cross">
+        <!-- Central Persona Circle -->
+        <div class="persona-hub" id="personaHub" role="button" tabindex="0" aria-label="Edit Persona Profile">
+          <div class="persona-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M20 21a8 8 0 0 0-16 0"/>
+            </svg>
+          </div>
+          <div class="persona-info-wrap">
+            <div class="persona-label" data-i18n="personaBadge">המשתמש/ת (פרסונה)</div>
+            <div class="persona-name" id="displayPersonaName">—</div>
+            <div class="persona-role" id="displayPersonaRole">—</div>
+            <div class="persona-edit-hint" data-i18n="clickToEdit">לחצו לעריכה</div>
+          </div>
+        </div>
+
+        <!-- Quadrant 1: Think & Feel -->
+        <article class="quadrant-card q-think q-top-start" data-quadrant="think" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_think_title">חושב/ת ומרגיש/ה</h2>
+                  <p class="q-prompt" data-i18n="q_think_prompt">מה באמת חשוב? דאגות מרכזיות, רגשות ושאיפות</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-think"></div>
+          </div>
+        </article>
+
+        <!-- Quadrant 2: See -->
+        <article class="quadrant-card q-see q-top-end" data-quadrant="see" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_see_title">רואה</h2>
+                  <p class="q-prompt" data-i18n="q_see_prompt">הסביבה הקרובה, עמיתים, ומה המערכת מציעה</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-see"></div>
+          </div>
+        </article>
+
+        <!-- Quadrant 3: Say & Do -->
+        <article class="quadrant-card q-say q-bottom-start" data-quadrant="say" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_say_title">אומר/ת ועושה</h2>
+                  <p class="q-prompt" data-i18n="q_say_prompt">התנהגות בפועל, התבטאויות ויחס כלפי אחרים</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-say"></div>
+          </div>
+        </article>
+
+        <!-- Quadrant 4: Hear -->
+        <article class="quadrant-card q-hear q-bottom-end" data-quadrant="hear" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_hear_title">שומע/ת</h2>
+                  <p class="q-prompt" data-i18n="q_hear_prompt">מה אומרים קולגות, הנהלה, הורים ותלמידים</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-hear"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Lower Row: Pain & Gain -->
+      <div class="lower-row">
+        <!-- Quadrant 5: Pain -->
+        <article class="quadrant-card q-pain" data-quadrant="pain" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_pain_title">כאבים / חסמים (Pain)</h2>
+                  <p class="q-prompt" data-i18n="q_pain_prompt">פחדים, תסכולים, קשיים ומכשולים בהקשר החינוכי</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-pain"></div>
+          </div>
+        </article>
+
+        <!-- Quadrant 6: Gain -->
+        <article class="quadrant-card q-gain" data-quadrant="gain" role="button" tabindex="0">
+          <div>
+            <div class="q-header">
+              <div class="q-title-wrap">
+                <span class="q-header-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <div>
+                  <h2 class="q-title" data-i18n="q_gain_title">רווחים / שאיפות (Gain)</h2>
+                  <p class="q-prompt" data-i18n="q_gain_prompt">צרכים, רצונות, מדדי הצלחה וערך מצופה מהמיזם</p>
+                </div>
+              </div>
+              <span class="q-edit-badge" data-i18n="editBadge">עריכה</span>
+            </div>
+            <div class="q-content" id="content-gain"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       Modal 1: Quadrant Question Editor (with Explanation & Educational Example)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="quadrantModal" role="dialog" aria-modal="true" aria-labelledby="qModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="qModalTitle">כותרת שאלה</h3>
+        <button type="button" class="modal-close" data-close-modal="quadrantModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guiding-questions-box">
+          <div class="guiding-questions-title" data-i18n="guidingQuestionsLabel">שאלות מנחות להערכת הקשר (CIPP):</div>
+          <ul class="guiding-questions-list" id="qModalQuestions"></ul>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="qModalTextarea" data-i18n="yourResponseLabel">המענה שלכם (כל שורה תוצג כנקודה במפה):</label>
+          <textarea class="form-textarea" id="qModalTextarea" rows="5"></textarea>
+          <span class="form-hint" data-i18n="lineBulletHint">טיפ: כתבו כל תובנה או ציטוט בשורה נפרדת לקבלת רשימה ברורה.</span>
+        </div>
+
+        <div class="pedagogy-grid">
+          <div class="pedagogy-card">
+            <h4 class="pedagogy-card-title">
+              <span>📘</span>
+              <span data-i18n="explanationTitle">הסבר מתודולוגי (הערכת הקשר ב-CIPP)</span>
+            </h4>
+            <p id="qModalExplanation"></p>
+          </div>
+          <div class="pedagogy-card example-card">
+            <h4 class="pedagogy-card-title">
+              <span>💡</span>
+              <span data-i18n="exampleTitle">דוגמה מתחום החינוך</span>
+            </h4>
+            <p id="qModalExample"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="quadrantModal" data-i18n="cancelBtn">ביטול</button>
+        <button type="button" class="btn btn-primary" id="btnSaveQuadrant" data-i18n="saveBtn">שמירה למפה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Modal 2: Persona & Initiative Profile Editor
+       ========================================================================== -->
+  <div class="modal-backdrop" id="personaModal" role="dialog" aria-modal="true" aria-labelledby="pModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pModalTitle" data-i18n="personaModalTitle">הגדרת המשתמש/ת (פרסונה) והמיזם החינוכי</h3>
+        <button type="button" class="modal-close" data-close-modal="personaModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="inputInitiative" data-i18n="labelInitiative">המיזם החינוכי המוערך:</label>
+          <input type="text" class="form-input" id="inputInitiative" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputPersonaName" data-i18n="labelPersonaName">שם המשתמש/ת (פרסונה מייצגת):</label>
+          <input type="text" class="form-input" id="inputPersonaName" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputPersonaRole" data-i18n="labelPersonaRole">תפקיד, גיל ומאפייני רקע:</label>
+          <input type="text" class="form-input" id="inputPersonaRole" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputEvaluator" data-i18n="labelEvaluator">שם הסטודנט/ית המעריך/ה:</label>
+          <input type="text" class="form-input" id="inputEvaluator" />
+        </div>
+
+        <div class="pedagogy-grid">
+          <div class="pedagogy-card">
+            <h4 class="pedagogy-card-title"><span>📘</span><span data-i18n="explanationTitle">הסבר מתודולוגי (הערכת הקשר ב-CIPP)</span></h4>
+            <p data-i18n="personaExplanation"></p>
+          </div>
+          <div class="pedagogy-card example-card">
+            <h4 class="pedagogy-card-title"><span>💡</span><span data-i18n="exampleTitle">דוגמה מתחום החינוך</span></h4>
+            <p data-i18n="personaExample"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="personaModal" data-i18n="cancelBtn">ביטול</button>
+        <button type="button" class="btn btn-primary" id="btnSavePersona" data-i18n="saveBtn">שמירה למפה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Modal 3: Help Modal (עזרה)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="helpModalTitle" data-i18n="helpModalTitle">מדריך שימוש: מפת אמפתיה בהערכת הקשר (CIPP)</h3>
+        <button type="button" class="modal-close" data-close-modal="helpModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="helpModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="helpModal" data-i18n="closeBtn">סגירה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Modal 4: About Modal (אודות)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="aboutModalTitle" data-i18n="aboutModalTitle">אודות האפליקציה</h3>
+        <button type="button" class="modal-close" data-close-modal="aboutModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="aboutModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="aboutModal" data-i18n="closeBtn">סגירה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Modal 5: Confirm Reset Modal (replaces native confirm())
+       ========================================================================== -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="resetModalTitle" data-i18n="resetConfirmTitle">איפוס מפת האמפתיה</h3>
+        <button type="button" class="modal-close" data-close-modal="resetModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;" data-i18n="resetConfirmText">האם למחוק את כל התוכן הנוכחי ולהתחיל מפת אמפתיה חדשה וריקה? מומלץ לשמור גיבוי לפני האיפוס.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="resetModal" data-i18n="cancelBtn">ביטול</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmReset" data-i18n="confirmResetBtn">כן, אפס מפה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       Trilingual Localization Dictionary (Hebrew, English, Arabic)
+       ========================================================================== */
+    const I18N = {
+      he: {
+        dir: 'rtl',
+        appTitle: 'בונה מפת אמפתיה',
+        appSubtitle: 'הערכת מיזמים חינוכיים • מודל CIPP — הערכת הקשר',
+        themeLight: '☀️ בהיר',
+        themeDark: '🌙 כהה',
+        densitySpacious: 'מרווח',
+        densityCompact: 'קומפקטי',
+        exportBtn: '💾 שמירה / ייצוא',
+        exportJson: 'קובץ נתונים (JSON)',
+        exportMd: 'מסמך Markdown',
+        exportTxt: 'טקסט פשוט',
+        exportHtml: 'דף אינטרנט עצמאי',
+        exportPdf: 'הדפסה / שמירה כ-PDF',
+        importBtn: '📂 ייבוא (JSON/MD)',
+        helpBtn: '❓ עזרה',
+        aboutBtn: 'ℹ️ אודות',
+        resetBtn: '🗑️ איפוס',
+        labelInitiative: 'המיזם החינוכי:',
+        labelEvaluator: 'מעריך/ה (סטודנט/ית):',
+        labelPersonaName: 'שם המשתמש/ת (פרסונה מייצגת):',
+        labelPersonaRole: 'תפקיד, גיל ומאפייני רקע:',
+        editProfileBtn: '✏️ עריכת פרטי משתמש ומיזם',
+        personaBadge: 'המשתמש/ת (פרסונה)',
+        clickToEdit: 'לחצו לעריכה',
+        editBadge: 'עריכה',
+        emptyPlaceholder: 'לחצו כאן להוספת תובנות, ציטוטים ותצפיות מהשטח...',
+        guidingQuestionsLabel: 'שאלות מנחות להערכת הקשר (CIPP):',
+        yourResponseLabel: 'המענה שלכם (כל שורה תוצג כנקודה במפה):',
+        lineBulletHint: 'טיפ: כתבו כל תובנה או ציטוט בשורה נפרדת לקבלת רשימה ברורה.',
+        explanationTitle: 'הסבר מתודולוגי (הערכת הקשר ב-CIPP)',
+        exampleTitle: 'דוגמה מתחום החינוך',
+        saveBtn: 'שמירה למפה',
+        cancelBtn: 'ביטול',
+        closeBtn: 'סגירה',
+        personaModalTitle: 'הגדרת המשתמש/ת (פרסונה) והמיזם החינוכי',
+        personaExplanation: 'בהערכת הקשר (Context Evaluation) לפי מודל CIPP של סטאפלבים, עלינו לזהות במדויק את אוכלוסיית היעד שמושפעת מהמיזם החינוכי. הגדרת פרסונה קונקרטית מונעת הכללות וממקדת את ההערכה בצרכים האמיתיים בשטח.',
+        personaExample: 'מיזם: שילוב כלי בינה מלאכותית יוצרת בהוראת היסטוריה בחטיבת הביניים. פרסונה: דנה כהן, בת 42, מורה להיסטוריה ורכזת שכבה בעלת 15 שנות ותק, המלמדת בכיתות הטרוגניות של 34 תלמידים.',
+        defaultInitiative: 'לדוגמה: הטמעת למידה מבוססת פרויקטים (PBL) בחטיבת הביניים',
+        defaultPersonaName: 'דנה כהן (מורה מובילה)',
+        defaultPersonaRole: 'מורה למדעים, 12 שנות ותק, מחנכת כיתה ח׳',
+        defaultEvaluator: 'שם הסטודנט/ית',
+        quadrants: {
+          think: {
+            title: 'חושב/ת ומרגיש/ה',
+            prompt: 'מה באמת חשוב? דאגות מרכזיות, רגשות ושאיפות',
+            questions: [
+              'מה מעסיק את המשתמש/ת ביום-יום מעבר להצהרות הרשמיות?',
+              'אילו חששות, תקוות או ערכים פנימיים מניעים אותו/ה ביחס למיזם?',
+              'מה גורם לו/ה לתחושת משמעות או לעומס רגשי בעבודה החינוכית?'
+            ],
+            explanation: 'מיפוי העולם הפנימי חושף את המוטיבציה הפנימית ואת החסמים הרגשיים של בעלי העניין. בהערכת הקשר, הבנת הערכים והחששות הסמויים מסבירה מדוע מיזם חינוכי עשוי לזכות להתלהבות או להתנגדות שקטה.',
+            example: '• חוששת שלא תספיק לסיים את החומר לבחינות המיצ"ב אם תעבור ללמידה חווייתית.\n• מרגישה גאווה כשהתלמידים מגלים סקרנות עצמאית, אך חוששת לאבד שליטה בכיתה.\n• מאמינה שהוראה מסורתית כבר לא רלוונטית לחלק גדול מהתלמידים.'
+          },
+          see: {
+            title: 'רואה',
+            prompt: 'הסביבה הקרובה, עמיתים, ומה המערכת מציעה',
+            questions: [
+              'איך נראית סביבת העבודה הפיזית והדיגיטלית של המשתמש/ת?',
+              'מה עושים מורים, מנהלים או מוסדות חינוך דומים בסביבתו/ה?',
+              'אילו משאבים, תשתיות או מגבלות נראים לעין בשטח?'
+            ],
+            explanation: 'ממד ה"רואה" מתמקד בתנאים הסביבתיים והמוסדיים האובייקטיביים שבתוכם פועל המיזם. בהערכת הקשר אנו בוחנים את התשתית הקיימת, האקלים הבית-ספרי והנורמות הנצפות בשטח.',
+            example: '• כיתות צפופות עם שולחנות שקשה להזיז לעבודה בקבוצות.\n• רשת אינטרנט אלחוטית שנופלת לעיתים קרובות באגף המדעים.\n• רואה שבבתי ספר שכנים כבר הציגו תערוכות תוצרים מרשימות של תלמידים.'
+          },
+          say: {
+            title: 'אומר/ת ועושה',
+            prompt: 'התנהגות בפועל, התבטאויות ויחס כלפי אחרים',
+            questions: [
+              'מה המשתמש/ת אומר/ת בישיבות צוות, בחדר המורים או מול תלמידים והורים?',
+              'מהי ההתנהגות בפועל בכיתה או בניהול היומיומי?',
+              'האם יש פער בין מה שנאמר כלפי חוץ לבין מה שנעשה בפועל?'
+            ],
+            explanation: 'זיהוי הפער שבין הצהרות ("הולכים עם הזרם" בישיבת צוות) לבין הפרקטיקה היומיומית הוא ממצא קריטי בהערכת הקשר. הוא מצביע על צורך בתמיכה מעשית ולא רק בשכנוע תיאורטי.',
+            example: '• אומרת בישיבת צוות: "אני בעד חדשנות, אבל צריך זמן להתארגן".\n• בפועל, ממשיכה להשתמש במצגות מהשנה שעברה בגלל מחסור בשעות תכנון.\n• משתפת רעיונות מעשיים עם שתי מורות קרובות בצוות.'
+          },
+          hear: {
+            title: 'שומע/ת',
+            prompt: 'מה אומרים קולגות, הנהלה, הורים ותלמידים',
+            questions: [
+              'אילו מסרים מגיעים מהנהלת בית הספר, הפיקוח או משרד החינוך?',
+              'מה אומרים עמיתים בחדר המורים על מיזמים דומים מהעבר?',
+              'אילו ציפיות או תלונות נשמעות מצד הורים ותלמידים?'
+            ],
+            explanation: 'הקול החברתי והארגוני מעצב את תפיסת הלגיטימציה של המיזם. בהערכת הקשר, מיפוי המסרים הסותרים (למשל: דרישה לחדשנות לצד דרישה לציונים גבוהים) חושף קונפליקטים מערכתיים.',
+            example: '• המנהלת מעודדת בחום להוביל שינוי פדגוגי ומבטיחה גיבוי.\n• מורים ותיקים בחדר המורים אומרים: "זה עוד טרנד שיעבור בעוד שנתיים".\n• הורים שואלים אם הלמידה החדשה תפגע בהכנה למבחנים.'
+          },
+          pain: {
+            title: 'כאבים / חסמים (Pain)',
+            prompt: 'פחדים, תסכולים, קשיים ומכשולים בהקשר החינוכי',
+            questions: [
+              'מהם החסמים המרכזיים שמקשים על הצלחת המשתמש/ת?',
+              'ממה המשתמש/ת חושש/ת שיקרה אם המיזם ייכשל או יצריך מאמץ יתר?',
+              'אילו נקודות חיכוך גוזלות זמן, אנרגיה או ביטחון עצמי?'
+            ],
+            explanation: 'זיהוי "כאבים" וצרכים בלתי מסופקים הוא לב ליבה של הערכת ההקשר (Context Evaluation) במודל CIPP. מיזם חינוכי מוצלח חייב לתת מענה ישיר לכאבים האמיתיים של המשתמשים.',
+            example: '• עומס בירוקרטי וחוסר בשעות שבועיות ייעודיות לתכנון והערכה.\n• חשש מתקלות טכנולוגיות בזמן אמת מול 34 תלמידים.\n• היעדר כלי הערכה ברורים למדידת עבודת צוות של תלמידים.'
+          },
+          gain: {
+            title: 'רווחים / שאיפות (Gain)',
+            prompt: 'צרכים, רצונות, מדדי הצלחה וערך מצופה מהמיזם',
+            questions: [
+              'מה ייחשב בעיני המשתמש/ת להצלחה אמיתית ומשמעותית של המיזם?',
+              'אילו כלים, תמיכה או הכרה יקלו על עבודתו/ה ויעצימו אותו/ה?',
+              'איזה ערך מוסף המשתמש/ת מקווה לראות אצל התלמידים או בעצמו/ה?'
+            ],
+            explanation: 'הגדרת ה"רווחים" מסייעת לגבש מטרות מותאמות הקשר ומדדי הצלחה רלוונטיים להמשך תהליך ההערכה (Input, Process, Product).',
+            example: '• לראות תלמידים שקטים מעורבים ויוזמים בכיתה.\n• לקבל מאגר מוכן של מחוונים ותבניות עבודה שחוסכות זמן הכנה.\n• תחושת התחדשות מקצועית והערכה מצד ההנהלה והקהילה.'
+          }
+        },
+        helpModalTitle: 'מדריך שימוש: מפת אמפתיה בהערכת הקשר (CIPP)',
+        helpHtml: `
+          <p><strong>מהי מפת אמפתיה ומה תפקידה במודל CIPP?</strong><br/>
+          מודל <strong>CIPP</strong> (Context, Input, Process, Product) שפותח על ידי דניאל סטאפלבים (Stufflebeam) נועד לסייע בקבלת החלטות מושכלת לשיפור מיזמים חינוכיים. השלב הראשון במודל — <strong>הערכת הקשר (Context Evaluation)</strong> — בוחן את הסביבה, הצרכים, הבעיות, ההזדמנויות והמאפיינים של אוכלוסיית היעד לפני ובמהלך הפעלת המיזם.</p>
+          <p><strong>מפת האמפתיה</strong> מאפשרת לכם, כמעריכים, להיכנס לנעליהם של המשתמשים המרכזיים (תלמידים, מורים, מנהלים או הורים) ולמפות בצורה שיטתית את החוויה, החסמים והצרכים שלהם.</p>
+          <p><strong>איך עובדים עם האפליקציה?</strong></p>
+          <ol style="padding-inline-start: 1.25rem; margin: 0.4rem 0;">
+            <li><strong>הגדרת פרסונה ומיזם:</strong> לחצו על העיגול המרכזי ("המשתמש/ת") והזינו את שם המיזם ופרטי הדמות המייצגת.</li>
+            <li><strong>מילוי ששת הרבעים:</strong> לחצו על כל אחד מששת האזורים במפה. בכל חלון תמצאו שאלות מנחות, הסבר מתודולוגי ודוגמה חינוכית.</li>
+            <li><strong>שמירה וייצוא להגשה:</strong> דרך תפריט <em>"שמירה / ייצוא"</em> תוכלו להוריד את המפה כ-PDF להדפסה, כקובץ JSON לעריכה עתידית, או כמסמך Markdown / HTML / TXT.</li>
+            <li><strong>ייבוא עבודה קודמת:</strong> ניתן לטעון מחדש קובץ <code>.json</code> או <code>.md</code> שייצאתם בעבר.</li>
+          </ol>
+        `,
+        aboutModalTitle: 'אודות האפליקציה',
+        aboutHtml: `
+          <p style="font-size: 1rem; line-height: 1.65;">
+            אפליקציה זו פותחה על ידי <strong>ד״ר ישי מור</strong> (<a href="mailto:yishay.mor@beitberl.ac.il" style="color: var(--accent-primary);">yishay.mor@beitberl.ac.il</a>) בעזרת ג׳מיני, לצורך הקורס <strong>״הערכת מיזמים חינוכיים״</strong> בתוכנית תואר שני <strong>״המהפכה״</strong>, <strong>המכללה האקדמית בית ברל</strong>.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">
+            הכלי מיועד לתמיכה בתהליכי <strong>הערכת הקשר (Context Evaluation)</strong> כחלק ממודל ההערכה <strong>CIPP</strong>, ומאפשר לסטודנטים ולחוקרי חינוך לנתח לעומק את נקודת המבט של המשתמשים ובעלי העניין בשדה החינוכי.
+          </p>
+        `,
+        resetConfirmTitle: 'איפוס מפת האמפתיה',
+        resetConfirmText: 'האם למחוק את כל התוכן הנוכחי ולהתחיל מפת אמפתיה חדשה וריקה? מומלץ לשמור גיבוי לפני האיפוס.',
+        confirmResetBtn: 'כן, אפס מפה',
+        toastSaved: 'השינויים נשמרו במפה',
+        toastExported: 'הקובץ יוצא בהצלחה',
+        toastImported: 'המפה יובאה בהצלחה',
+        toastImportError: 'שגיאה בקריאת הקובץ. ודאו שהפורמט תקין (JSON או MD).',
+        toastReset: 'המפה אופסה'
+      },
+
+      en: {
+        dir: 'ltr',
+        appTitle: 'Empathy Map Builder',
+        appSubtitle: 'Educational Program Evaluation • CIPP Model — Context Evaluation',
+        themeLight: '☀️ Light',
+        themeDark: '🌙 Dark',
+        densitySpacious: 'Spacious',
+        densityCompact: 'Compact',
+        exportBtn: '💾 Save / Export',
+        exportJson: 'Data File (JSON)',
+        exportMd: 'Markdown Document',
+        exportTxt: 'Plain Text',
+        exportHtml: 'Standalone HTML Page',
+        exportPdf: 'Print / Save as PDF',
+        importBtn: '📂 Import (JSON/MD)',
+        helpBtn: '❓ Help',
+        aboutBtn: 'ℹ️ About',
+        resetBtn: '🗑️ Reset',
+        labelInitiative: 'Educational Initiative:',
+        labelEvaluator: 'Evaluator (Student):',
+        labelPersonaName: 'User / Persona Name:',
+        labelPersonaRole: 'Role, Age & Background:',
+        editProfileBtn: '✏️ Edit User & Initiative Profile',
+        personaBadge: 'User / Persona',
+        clickToEdit: 'Click to edit',
+        editBadge: 'Edit',
+        emptyPlaceholder: 'Click here to add insights, quotes, and field observations...',
+        guidingQuestionsLabel: 'Guiding Questions for Context Evaluation (CIPP):',
+        yourResponseLabel: 'Your Response (each line becomes a bullet point):',
+        lineBulletHint: 'Tip: Write each insight or quote on a separate line for a clean bulleted list.',
+        explanationTitle: 'Methodological Explanation (CIPP Context Evaluation)',
+        exampleTitle: 'Educational Example',
+        saveBtn: 'Save to Map',
+        cancelBtn: 'Cancel',
+        closeBtn: 'Close',
+        personaModalTitle: 'Define User (Persona) & Educational Initiative',
+        personaExplanation: 'In Stufflebeam’s CIPP model, Context Evaluation requires accurately identifying the target population affected by the educational initiative. Defining a concrete persona prevents overgeneralization and anchors the evaluation in authentic field needs.',
+        personaExample: 'Initiative: Integrating Generative AI tools in middle-school history teaching. Persona: Dana Cohen, 42, History Teacher & Grade Coordinator with 15 years of experience teaching heterogeneous classes of 34 students.',
+        defaultInitiative: 'e.g., Implementing Project-Based Learning (PBL) in Middle School',
+        defaultPersonaName: 'Dana Cohen (Lead Teacher)',
+        defaultPersonaRole: 'Science Teacher, 12 yrs experience, 8th Grade Homeroom',
+        defaultEvaluator: 'Student Name',
+        quadrants: {
+          think: {
+            title: 'Think & Feel',
+            prompt: 'What really counts? Major preoccupations, worries & aspirations',
+            questions: [
+              'What occupies the user’s mind daily beyond official statements?',
+              'What hidden fears, hopes, or core values drive their attitude toward the initiative?',
+              'What gives them a sense of purpose or emotional overload in their educational work?'
+            ],
+            explanation: 'Mapping the internal world uncovers intrinsic motivation and emotional barriers. In Context Evaluation, understanding implicit values and anxieties explains why an educational initiative meets enthusiasm or quiet resistance.',
+            example: '• Worries she won’t finish the standardized test curriculum if she shifts to experiential learning.\n• Feels proud when students show independent curiosity, yet fears losing classroom management.\n• Believes traditional lecturing no longer engages a large portion of her students.'
+          },
+          see: {
+            title: 'See',
+            prompt: 'Environment, colleagues, and what the system offers',
+            questions: [
+              'What does the user’s physical and digital work environment look like?',
+              'What are peer teachers, principals, or neighboring schools doing?',
+              'What resources, infrastructures, or constraints are visible in the field?'
+            ],
+            explanation: 'The "See" dimension focuses on objective environmental and institutional conditions surrounding the initiative. Context Evaluation examines existing infrastructure, school climate, and observable norms.',
+            example: '• Crowded classrooms with heavy desks difficult to rearrange for group work.\n• Wi-Fi network that frequently drops in the science wing.\n• Sees neighboring schools showcasing impressive student project exhibitions.'
+          },
+          say: {
+            title: 'Say & Do',
+            prompt: 'Attitude in public, statements, and actual behavior',
+            questions: [
+              'What does the user say in staff meetings, the teachers’ lounge, or to parents and students?',
+              'What is their actual day-to-day classroom or leadership behavior?',
+              'Is there a gap between public statements and actual practice?'
+            ],
+            explanation: 'Identifying gaps between espoused rhetoric (e.g., agreeing in staff meetings) and daily practice is a critical Context Evaluation finding, pointing toward needs for practical scaffolding rather than theoretical persuasion.',
+            example: '• Says in staff meetings: "I support innovation, as long as we get prep time."\n• In practice, still uses last year’s slide decks due to lack of planning hours.\n• Shares practical ideas informally with two close colleagues.'
+          },
+          hear: {
+            title: 'Hear',
+            prompt: 'What colleagues, leadership, parents & students say',
+            questions: [
+              'What messages come from school leadership, district supervisors, or the Ministry of Education?',
+              'What do colleagues in the teachers’ lounge say about past initiatives?',
+              'What expectations or complaints are voiced by parents and students?'
+            ],
+            explanation: 'Social and organizational voices shape the perceived legitimacy of an initiative. Mapping conflicting messages (e.g., calls for innovation alongside pressure for high test scores) reveals systemic tensions.',
+            example: '• The principal warmly encourages pedagogical change and promises backing.\n• Veteran teachers say: "This is just another passing fad that will vanish in two years."\n• Parents ask whether the new approach will hurt exam preparation.'
+          },
+          pain: {
+            title: 'Pain (Obstacles & Fears)',
+            prompt: 'Fears, frustrations, and obstacles in the educational context',
+            questions: [
+              'What are the main barriers hindering the user’s success?',
+              'What does the user fear might happen if the initiative fails or demands too much effort?',
+              'Which friction points drain time, energy, or professional confidence?'
+            ],
+            explanation: 'Diagnosing "Pains" and unmet needs is the core of Context Evaluation in the CIPP model. A successful educational program must directly address users’ real pain points.',
+            example: '• Bureaucratic overload and lack of dedicated weekly hours for planning and assessment.\n• Fear of live technical failures in front of 34 students.\n• Lack of clear rubrics for assessing student teamwork.'
+          },
+          gain: {
+            title: 'Gain (Needs & Aspirations)',
+            prompt: 'Wants, needs, measures of success & expected value',
+            questions: [
+              'What would constitute genuine, meaningful success of the initiative for the user?',
+              'What tools, support, or recognition would ease their work and empower them?',
+              'What added value does the user hope to see for students or themselves?'
+            ],
+            explanation: 'Defining "Gains" helps formulate context-responsive goals and relevant success criteria for subsequent evaluation stages (Input, Process, and Product).',
+            example: '• Seeing quiet students become actively engaged and take initiative in class.\n• Receiving ready-to-use rubric templates that save preparation time.\n• Feeling professional renewal and recognition from leadership and the community.'
+          }
+        },
+        helpModalTitle: 'User Guide: Empathy Mapping in CIPP Context Evaluation',
+        helpHtml: `
+          <p><strong>What is an Empathy Map and its role in the CIPP Model?</strong><br/>
+          Daniel Stufflebeam’s <strong>CIPP Model</strong> (Context, Input, Process, Product) guides systematic decision-making for educational improvement. Its first stage — <strong>Context Evaluation</strong> — assesses the environment, needs, problems, opportunities, and target population characteristics.</p>
+          <p><strong>Empathy Mapping</strong> helps evaluators step into the shoes of key stakeholders (students, teachers, principals, or parents) to systematically capture their lived experience, barriers, and aspirations.</p>
+          <p><strong>How to use this tool:</strong></p>
+          <ol style="padding-inline-start: 1.25rem; margin: 0.4rem 0;">
+            <li><strong>Define Persona & Initiative:</strong> Click the center circle ("User / Persona") to enter your initiative and representative stakeholder details.</li>
+            <li><strong>Complete the 6 Quadrants:</strong> Click any quadrant to open a pop-up with guiding questions, methodological notes, and an educational example.</li>
+            <li><strong>Save & Export:</strong> Use <em>"Save / Export"</em> to download a printable PDF, an editable JSON file, or Markdown / HTML / TXT reports.</li>
+            <li><strong>Import Previous Work:</strong> Reload previously exported <code>.json</code> or <code>.md</code> files anytime.</li>
+          </ol>
+        `,
+        aboutModalTitle: 'About This Application',
+        aboutHtml: `
+          <p style="font-size: 1rem; line-height: 1.65;">
+            This application was developed by <strong>Dr. Yishay Mor</strong> (<a href="mailto:yishay.mor@beitberl.ac.il" style="color: var(--accent-primary);">yishay.mor@beitberl.ac.il</a>) with the assistance of Gemini, for the M.A. course <strong>"Educational Program Evaluation"</strong> in the <strong>"HaMahapekha"</strong> program at <strong>Beit Berl College</strong>.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">
+            Designed to support <strong>Context Evaluation</strong> within the <strong>CIPP evaluation model</strong>, enabling students and educational researchers to deeply understand stakeholders and users in educational initiatives.
+          </p>
+        `,
+        resetConfirmTitle: 'Reset Empathy Map',
+        resetConfirmText: 'Are you sure you want to clear all current content and start a blank Empathy Map? Consider exporting a backup first.',
+        confirmResetBtn: 'Yes, Reset Map',
+        toastSaved: 'Changes saved to map',
+        toastExported: 'File exported successfully',
+        toastImported: 'Empathy map imported successfully',
+        toastImportError: 'Error reading file. Please ensure valid JSON or Markdown format.',
+        toastReset: 'Empathy map has been reset'
+      },
+
+      ar: {
+        dir: 'rtl',
+        appTitle: 'منشئ خريطة التعاطف',
+        appSubtitle: 'تقييم المشاريع التعليمية • نموذج CIPP — تقييم السياق',
+        themeLight: '☀️ فاتح',
+        themeDark: '🌙 داكن',
+        densitySpacious: 'مريح',
+        densityCompact: 'مضغوط',
+        exportBtn: '💾 حفظ / تصدير',
+        exportJson: 'ملف بيانات (JSON)',
+        exportMd: 'مستند Markdown',
+        exportTxt: 'نص عادي',
+        exportHtml: 'صفحة ويب مستقلة',
+        exportPdf: 'طباعة / حفظ كـ PDF',
+        importBtn: '📂 استيراد (JSON/MD)',
+        helpBtn: '❓ مساعدة',
+        aboutBtn: 'ℹ️ حول التطبيق',
+        resetBtn: '🗑️ إعادة ضبط',
+        labelInitiative: 'المشروع التعليمي:',
+        labelEvaluator: 'المُقيِّم/ة (الطالب/ة):',
+        labelPersonaName: 'اسم المستخدم/ة (الشخصية التمثيلية):',
+        labelPersonaRole: 'الدور، العمر والخلفية:',
+        editProfileBtn: '✏️ تعديل بيانات المستخدم والمشروع',
+        personaBadge: 'المستخدم/ة (الشخصية)',
+        clickToEdit: 'انقر للتعديل',
+        editBadge: 'تعديل',
+        emptyPlaceholder: 'انقر هنا لإضافة رؤى واقتباسات وملاحظات ميدانية...',
+        guidingQuestionsLabel: 'أسئلة توجيهية لتقييم السياق (CIPP):',
+        yourResponseLabel: 'إجابتكم (كل سطر سيظهر كنقطة في الخريطة):',
+        lineBulletHint: 'نصيحة: اكتب كل فكرة أو اقتباس في سطر منفصل للحصول على قائمة واضحة.',
+        explanationTitle: 'شرح منهجي (تقييم السياق في CIPP)',
+        exampleTitle: 'مثال من المجال التعليمي',
+        saveBtn: 'حفظ في الخريطة',
+        cancelBtn: 'إلغاء',
+        closeBtn: 'إغلاق',
+        personaModalTitle: 'تحديد المستخدم/ة (الشخصية) والمشروع التعليمي',
+        personaExplanation: 'في تقييم السياق (Context Evaluation) وفق نموذج CIPP لستافلبيم، يجب تحديد الفئة المستهدفة المتأثرة بالمشروع التعليمي بدقة. تحديد شخصية ملموسة يمنع التعميم ويركز التقييم على الاحتياجات الحقيقية في الميدان.',
+        personaExample: 'المشروع: دمج أدوات الذكاء الاصطناعي التوليدي في تدريس التاريخ للمرحلة الإعدادية. الشخصية: دانا كوهين، 42 عاماً، معلمة تاريخ ومركزة طبقة بخبرة 15 عاماً، تدرّس في صفوف غير متجانسة تضم 34 طالباً.',
+        defaultInitiative: 'مثال: تطبيق التعلم القائم على المشاريع (PBL) في المرحلة الإعدادية',
+        defaultPersonaName: 'دانا كوهين (معلمة رائدة)',
+        defaultPersonaRole: 'معلمة علوم، خبرة 12 سنة، مربية صف ثامن',
+        defaultEvaluator: 'اسم الطالب/ة',
+        quadrants: {
+          think: {
+            title: 'يفكر ويشعر',
+            prompt: 'ما الذي يهم حقاً؟ الانشغالات الرئيسية، المشاعر والطموحات',
+            questions: [
+              'ما الذي يشغل بال المستخدم يومياً بعيداً عن التصريحات الرسمية؟',
+              'ما المخاوف أو الآمال أو القيم الداخلية التي تحركه تجاه المشروع؟',
+              'ما الذي يمنحه شعوراً بالمعنى أو العبء العاطفي في عمله التعليمي؟'
+            ],
+            explanation: 'رسم خريطة العالم الداخلي يكشف الدوافع الذاتية والحواجز العاطفية لدى أصحاب المصلحة. في تقييم السياق، يفسر فهم القيم والمخاوف الخفية سبب حماس البعض للمشروع أو مقاومتهم الصامتة له.',
+            example: '• تخشى ألا تتمكن من إنهاء المنهاج المطلوب للامتحانات إذا انتقلت للتعلم التجريبي.\n• تشعر بالفخر عندما يُظهر الطلاب فضولاً ذاتياً، لكنها تخشى فقدان السيطرة على الصف.\n• تؤمن بأن التدريس التقليدي لم يعد ملائماً لشريحة واسعة من الطلاب.'
+          },
+          see: {
+            title: 'يرى',
+            prompt: 'البيئة المحيطة، الزملاء، وما يقدمه النظام التعليمي',
+            questions: [
+              'كيف تبدو بيئة العمل المادية والرقمية للمستخدم؟',
+              'ماذا يفعل المعلمون أو المديرون أو المدارس المجاورة؟',
+              'ما الموارد أو البنى التحتية أو القيود المرئية في الميدان؟'
+            ],
+            explanation: 'يركز بُعد "يرى" على الظروف البيئية والمؤسسية الموضوعية التي يعمل ضمنها المشروع. في تقييم السياق نفحص البنية التحتية القائمة والمناخ المدرسي والمعايير الملاحظة.',
+            example: '• صفوف مكتظة بطاولات يصعب تحريكها للعمل الجماعي.\n• شبكة إنترنت لاسلكية تنقطع كثيراً في جناح العلوم.\n• ترى أن مدارس مجاورة عرضت معارض متميزة لمنتجات الطلاب.'
+          },
+          say: {
+            title: 'يقول ويفعل',
+            prompt: 'السلوك الفعلي، التصريحات والتعامل مع الآخرين',
+            questions: [
+              'ماذا يقول المستخدم في اجتماعات الطاقم أو غرفة المعلمين أو أمام الطلاب والأهالي؟',
+              'ما هو سلوكه الفعلي في الصف أو الإدارة اليومية؟',
+              'هل هناك فجوة بين ما يُقال علناً وما يُمارس فعلياً؟'
+            ],
+            explanation: 'تحديد الفجوة بين التصريحات المعلنة والممارسة اليومية هو استنتاج جوهري في تقييم السياق، ويشير إلى الحاجة لدعم عملي وليس مجرد إقناع نظري.',
+            example: '• تقول في اجتماع الطاقم: "أنا مع التجديد، لكننا بحاجة لوقت للتحضير".\n• عملياً، لا تزال تستخدم عروض العام الماضي بسبب نقص ساعات التخطيط.\n• تشارك أفكاراً عملية مع معلمتين مقربتين في الطاقم.'
+          },
+          hear: {
+            title: 'يسمع',
+            prompt: 'ما يقوله الزملاء، الإدارة، الأهالي والطلاب',
+            questions: [
+              'ما الرسائل الواردة من إدارة المدرسة أو التفتيش أو وزارة التربية؟',
+              'ماذا يقول الزملاء في غرفة المعلمين عن مشاريع سابقة مشابهة؟',
+              'ما التوقعات أو الشكاوى التي تُسمع من الأهالي والطلاب؟'
+            ],
+            explanation: 'تشكل الأصوات الاجتماعية والتنظيمية مدى شرعية المشروع. رسم الرسائل المتناقضة (مثل المطالبة بالتجديد إلى جانب الضغط لتحقيق علامات مرتفعة) يكشف التوترات المؤسسية.',
+            example: '• المديرة تشجع بحرارة على قيادة تغيير تربوي وتعد بالدعم.\n• معلمون مخضرمون يقولون: "هذه مجرد موضة عابرة ستزول بعد سنتين".\n• الأهالي يسألون عما إذا كان التعلم الجديد سيؤثر على الاستعداد للامتحانات.'
+          },
+          pain: {
+            title: 'الآلام / العوائق (Pain)',
+            prompt: 'المخاوف، الإحباطات، الصعوبات والعقبات في السياق التعليمي',
+            questions: [
+              'ما العوائق الرئيسية التي تصعّب نجاح المستخدم؟',
+              'مما يخشى المستخدم في حال فشل المشروع أو تطلبه جهداً مفرطاً؟',
+              'ما نقاط الاحتكاك التي تستنزف الوقت أو الطاقة أو الثقة بالنفس؟'
+            ],
+            explanation: 'تشخيص "الآلام" والاحتياجات غير الملباة هو جوهر تقييم السياق (Context Evaluation) في نموذج CIPP. يجب أن يقدم المشروع التعليمي الناجح حلاً مباشراً لآلام المستخدمين الحقيقية.',
+            example: '• العبء البيروقراطي ونقص الساعات الأسبوعية المخصصة للتخطيط والتقييم.\n• الخوف من الأعطال التقنية المباشرة أمام 34 طالباً.\n• غياب أدوات تقييم واضحة لقياس العمل الجماعي للطلاب.'
+          },
+          gain: {
+            title: 'المكاسب / الطموحات (Gain)',
+            prompt: 'الاحتياجات، الرغبات، مؤشرات النجاح والقيمة المتوقعة',
+            questions: [
+              'ما الذي يُعد في نظر المستخدم نجاحاً حقيقياً وملموساً للمشروع؟',
+              'ما الأدوات أو الدعم أو التقدير الذي سيسهّل عمله ويمكّنه؟',
+              'ما القيمة المضافة التي يأمل المستخدم رؤيتها لدى الطلاب أو لدى نفسه؟'
+            ],
+            explanation: 'تحديد "المكاسب" يساعد في صياغة أهداف ملائمة للسياق ومؤشرات نجاح ذات صلة لمراحل التقييم اللاحقة (المدخلات، العمليات، والمخرجات).',
+            example: '• رؤية الطلاب الهادئين يشاركون ويبادرون في الصف.\n• الحصول على نماذج تقييم جاهزة توفر وقت التحضير.\n• الشعور بالتجدد المهني والتقدير من الإدارة والمجتمع.'
+          }
+        },
+        helpModalTitle: 'دليل الاستخدام: خريطة التعاطف في تقييم السياق (CIPP)',
+        helpHtml: `
+          <p><strong>ما هي خريطة التعاطف وما دورها في نموذج CIPP؟</strong><br/>
+          يهدف نموذج <strong>CIPP</strong> (السياق، المدخلات، العمليات، المخرجات) الذي طوره دانيال ستافلبيم إلى المساعدة في اتخاذ قرارات مدروسة لتحسين المشاريع التعليمية. المرحلة الأولى — <strong>تقييم السياق (Context Evaluation)</strong> — تفحص البيئة والاحتياجات والمشكلات والفرص وخصائص الفئة المستهدفة.</p>
+          <p>تتيح لكم <strong>خريطة التعاطف</strong> كمقيّمين تقمّص دور المستخدمين الرئيسيين (طلاب، معلمين، مديرين أو أهالي) ورسم تجربتهم وعوائقهم واحتياجاتهم بشكل منهجي.</p>
+          <p><strong>كيفية العمل مع التطبيق:</strong></p>
+          <ol style="padding-inline-start: 1.25rem; margin: 0.4rem 0;">
+            <li><strong>تحديد الشخصية والمشروع:</strong> انقر على الدائرة المركزية ("المستخدم/ة") وأدخل اسم المشروع وتفاصيل الشخصية التمثيلية.</li>
+            <li><strong>تعبئة الأبعاد الستة:</strong> انقر على أي قسم في الخريطة لفتح نافذة تتضمن أسئلة توجيهية وشرحاً منهجياً ومثالاً تعليمياً.</li>
+            <li><strong>الحفظ والتصدير:</strong> عبر قائمة <em>"حفظ / تصدير"</em> يمكن تنزيل الخريطة كملف PDF للطباعة، أو JSON للتعديل المستقبلي، أو Markdown / HTML / TXT.</li>
+            <li><strong>استيراد عمل سابق:</strong> يمكن إعادة تحميل ملف <code>.json</code> أو <code>.md</code> تم تصديره سابقاً.</li>
+          </ol>
+        `,
+        aboutModalTitle: 'حول التطبيق',
+        aboutHtml: `
+          <p style="font-size: 1rem; line-height: 1.65;">
+            تم تطوير هذا التطبيق بواسطة <strong>د. يشاي مور</strong> (<a href="mailto:yishay.mor@beitberl.ac.il" style="color: var(--accent-primary);">yishay.mor@beitberl.ac.il</a>) بمساعدة جيميني، لصالح مساق <strong>"تقييم المشاريع التعليمية"</strong> في برنامج الماجستير <strong>"الثورة" (המהפכה)</strong>، <strong>الكلية الأكاديمية بيت بيرل</strong>.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">
+            صُمم هذه الأداة لدعم عمليات <strong>تقييم السياق (Context Evaluation)</strong> كجزء من نموذج التقييم <strong>CIPP</strong>، لتمكين الطلاب والباحثين التربويين من الفهم العميق لوجهة نظر المستخدمين وأصحاب المصلحة في الميدان التعليمي.
+          </p>
+        `,
+        resetConfirmTitle: 'إعادة ضبط خريطة التعاطف',
+        resetConfirmText: 'هل تريد حذف جميع المحتويات الحالية وبدء خريطة تعاطف جديدة وفارغة؟ يُنصح بحفظ نسخة احتياطية قبل إعادة الضبط.',
+        confirmResetBtn: 'نعم، أعد ضبط الخريطة',
+        toastSaved: 'تم حفظ التغييرات في الخريطة',
+        toastExported: 'تم تصدير الملف بنجاح',
+        toastImported: 'تم استيراد خريطة التعاطف بنجاح',
+        toastImportError: 'خطأ في قراءة الملف. تأكد من صحة التنسيق (JSON أو MD).',
+        toastReset: 'تمت إعادة ضبط الخريطة'
+      }
+    };
+
+    /* ==========================================================================
+       Application State & Persistence
+       ========================================================================== */
+    const STORAGE_KEY = 'cipp_empathy_map_v1';
+
+    const DEFAULT_STATE = {
+      lang: 'he',
+      theme: 'light',
+      density: 'spacious',
+      initiative: '',
+      personaName: '',
+      personaRole: '',
+      evaluator: '',
+      quadrants: {
+        think: '',
+        see: '',
+        say: '',
+        hear: '',
+        pain: '',
+        gain: ''
+      }
+    };
+
+    let state = loadState();
+    let activeQuadrantKey = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            quadrants: { ...DEFAULT_STATE.quadrants, ...(parsed.quadrants || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not persist state:', e);
+      }
+    }
+
+    /* ==========================================================================
+       UI Rendering & Localization Engine
+       ========================================================================== */
+    function t(key) {
+      return I18N[state.lang][key] || I18N.he[key] || key;
+    }
+
+    function renderAll() {
+      const dict = I18N[state.lang];
+
+      // 1. Document direction, language, theme, density
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = dict.dir;
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-density', state.density);
+
+      // Sync top toolbar controls
+      document.getElementById('langSelector').value = state.lang;
+      document.getElementById('btnThemeLight').classList.toggle('active', state.theme === 'light');
+      document.getElementById('btnThemeDark').classList.toggle('active', state.theme === 'dark');
+      document.getElementById('btnDensitySpacious').classList.toggle('active', state.density === 'spacious');
+      document.getElementById('btnDensityCompact').classList.toggle('active', state.density === 'compact');
+
+      // 2. Static i18n text attributes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // 3. Quadrant headers & prompts
+      Object.keys(dict.quadrants).forEach((qKey) => {
+        const qInfo = dict.quadrants[qKey];
+        const titleEl = document.querySelector(`[data-i18n="q_${qKey}_title"]`);
+        const promptEl = document.querySelector(`[data-i18n="q_${qKey}_prompt"]`);
+        if (titleEl) titleEl.textContent = qInfo.title;
+        if (promptEl) promptEl.textContent = qInfo.prompt;
+
+        renderQuadrantContent(qKey);
+      });
+
+      // 4. Persona & Initiative Display
+      document.getElementById('displayInitiative').textContent = state.initiative.trim() || dict.defaultInitiative;
+      document.getElementById('displayEvaluator').textContent = state.evaluator.trim() || dict.defaultEvaluator;
+      document.getElementById('displayPersonaName').textContent = state.personaName.trim() || dict.defaultPersonaName;
+      document.getElementById('displayPersonaRole').textContent = state.personaRole.trim() || dict.defaultPersonaRole;
+
+      // 5. Help & About Modal Bodies
+      document.getElementById('helpModalBody').innerHTML = dict.helpHtml;
+      document.getElementById('aboutModalBody').innerHTML = dict.aboutHtml;
+    }
+
+    function renderQuadrantContent(qKey) {
+      const container = document.getElementById(`content-${qKey}`);
+      const rawText = (state.quadrants[qKey] || '').trim();
+
+      if (!rawText) {
+        container.innerHTML = `<div class="q-placeholder">${escapeHtml(t('emptyPlaceholder'))}</div>`;
+        return;
+      }
+
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[-*•]\s*/, '').trim())
+        .filter(Boolean);
+
+      const ul = document.createElement('ul');
+      ul.className = 'q-notes-list';
+      lines.forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(ul);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    /* ==========================================================================
+       Modal Open/Close Handlers
+       ========================================================================== */
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('open');
+    }
+
+    function openQuadrantModal(qKey) {
+      activeQuadrantKey = qKey;
+      const qData = I18N[state.lang].quadrants[qKey];
+      if (!qData) return;
+
+      document.getElementById('qModalTitle').textContent = qData.title;
+
+      const qList = document.getElementById('qModalQuestions');
+      qList.innerHTML = '';
+      qData.questions.forEach((qText) => {
+        const li = document.createElement('li');
+        li.textContent = qText;
+        qList.appendChild(li);
+      });
+
+      const textarea = document.getElementById('qModalTextarea');
+      textarea.value = state.quadrants[qKey] || '';
+      textarea.placeholder = qData.example.split('\n')[0].replace(/^[•*-]\s*/, '');
+
+      document.getElementById('qModalExplanation').textContent = qData.explanation;
+      document.getElementById('qModalExample').innerHTML = escapeHtml(qData.example).replace(/\n/g, '<br/>');
+
+      openModal('quadrantModal');
+      setTimeout(() => textarea.focus(), 50);
+    }
+
+    function openPersonaModal() {
+      const dict = I18N[state.lang];
+      document.getElementById('inputInitiative').value = state.initiative;
+      document.getElementById('inputInitiative').placeholder = dict.defaultInitiative;
+
+      document.getElementById('inputPersonaName').value = state.personaName;
+      document.getElementById('inputPersonaName').placeholder = dict.defaultPersonaName;
+
+      document.getElementById('inputPersonaRole').value = state.personaRole;
+      document.getElementById('inputPersonaRole').placeholder = dict.defaultPersonaRole;
+
+      document.getElementById('inputEvaluator').value = state.evaluator;
+      document.getElementById('inputEvaluator').placeholder = dict.defaultEvaluator;
+
+      openModal('personaModal');
+      setTimeout(() => document.getElementById('inputInitiative').focus(), 50);
+    }
+
+    /* ==========================================================================
+       Export Generators (JSON, Markdown, Plain Text, Standalone HTML, PDF)
+       ========================================================================== */
+    function getNormalizedItems(qKey) {
+      return (state.quadrants[qKey] || '')
+        .split(/\r?\n/)
+        .map((l) => l.replace(/^[-*•]\s*/, '').trim())
+        .filter(Boolean);
+    }
+
+    function getSafeFilename(ext) {
+      const base = (state.personaName || state.initiative || 'empathy-map')
+        .trim()
+        .replace(/[^\w\u0590-\u05FF\u0600-\u06FF-]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'empathy-map';
+      return `${base}_CIPP.${ext}`;
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t('toastExported'));
+    }
+
+    function exportAsJSON() {
+      const payload = {
+        schema: 'cipp-empathy-map-v1',
+        exportedAt: new Date().toISOString(),
+        course: 'Educational Program Evaluation (CIPP Context Evaluation) - Beit Berl College',
+        language: state.lang,
+        initiative: state.initiative,
+        personaName: state.personaName,
+        personaRole: state.personaRole,
+        evaluator: state.evaluator,
+        quadrants: { ...state.quadrants }
+      };
+      triggerDownload(getSafeFilename('json'), JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+    }
+
+    function exportAsMarkdown() {
+      const dict = I18N[state.lang];
+      const qKeys = ['think', 'see', 'say', 'hear', 'pain', 'gain'];
+      const lines = [
+        `# ${dict.appTitle} — ${dict.appSubtitle}`,
+        ``,
+        `- **${dict.labelInitiative}** ${state.initiative || dict.defaultInitiative}`,
+        `- **${dict.labelPersonaName}** ${state.personaName || dict.defaultPersonaName}`,
+        `- **${dict.labelPersonaRole}** ${state.personaRole || dict.defaultPersonaRole}`,
+        `- **${dict.labelEvaluator}** ${state.evaluator || dict.defaultEvaluator}`,
+        ``,
+        `---`,
+        ``
+      ];
+
+      qKeys.forEach((key) => {
+        const title = dict.quadrants[key].title;
+        const items = getNormalizedItems(key);
+        lines.push(`## ${title} [${key}]`);
+        if (items.length === 0) {
+          lines.push(`- _(${dict.emptyPlaceholder})_`);
+        } else {
+          items.forEach((item) => lines.push(`- ${item}`));
+        }
+        lines.push(``);
+      });
+
+      triggerDownload(getSafeFilename('md'), lines.join('\n'), 'text/markdown;charset=utf-8');
+    }
+
+    function exportAsTXT() {
+      const dict = I18N[state.lang];
+      const qKeys = ['think', 'see', 'say', 'hear', 'pain', 'gain'];
+      const lines = [
+        `${dict.appTitle} (${dict.appSubtitle})`,
+        `============================================================`,
+        `${dict.labelInitiative} ${state.initiative || dict.defaultInitiative}`,
+        `${dict.labelPersonaName} ${state.personaName || dict.defaultPersonaName}`,
+        `${dict.labelPersonaRole} ${state.personaRole || dict.defaultPersonaRole}`,
+        `${dict.labelEvaluator} ${state.evaluator || dict.defaultEvaluator}`,
+        ``
+      ];
+
+      qKeys.forEach((key) => {
+        const title = dict.quadrants[key].title;
+        const items = getNormalizedItems(key);
+        lines.push(`[ ${title} ]`);
+        if (items.length === 0) {
+          lines.push(`  - —`);
+        } else {
+          items.forEach((item) => lines.push(`  * ${item}`));
+        }
+        lines.push(``);
+      });
+
+      triggerDownload(getSafeFilename('txt'), lines.join('\n'), 'text/plain;charset=utf-8');
+    }
+
+    function exportAsHTML() {
+      const dict = I18N[state.lang];
+      const qKeys = ['think', 'see', 'say', 'hear', 'pain', 'gain'];
+      const colors = {
+        think: '#6d28d9',
+        see: '#0e7490',
+        say: '#15803d',
+        hear: '#b45309',
+        pain: '#b91c1c',
+        gain: '#1d4ed8'
+      };
+
+      const renderList = (key) => {
+        const items = getNormalizedItems(key);
+        if (!items.length) return `<p style="color:#64748b;font-style:italic;">—</p>`;
+        return `<ul>${items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+      };
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="${state.lang}" dir="${dict.dir}">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(dict.appTitle)} - ${escapeHtml(state.personaName || dict.defaultPersonaName)}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 2rem; line-height: 1.5; }
+    .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 16px; border: 1px solid #cbd5e1; }
+    h1 { margin-top: 0; color: #1d4ed8; }
+    .meta { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .card { border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 1rem 1.25rem; background: #ffffff; }
+    .card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    ul { margin: 0; padding-inline-start: 1.25rem; }
+    footer { margin-top: 1.5rem; font-size: 0.85rem; color: #64748b; text-align: center; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>${escapeHtml(dict.appTitle)}</h1>
+    <p style="color:#475569;margin-top:-0.5rem;">${escapeHtml(dict.appSubtitle)}</p>
+    <div class="meta">
+      <div><strong>${escapeHtml(dict.labelInitiative)}</strong> ${escapeHtml(state.initiative || dict.defaultInitiative)}</div>
+      <div><strong>${escapeHtml(dict.labelPersonaName)}</strong> ${escapeHtml(state.personaName || dict.defaultPersonaName)}</div>
+      <div><strong>${escapeHtml(dict.labelPersonaRole)}</strong> ${escapeHtml(state.personaRole || dict.defaultPersonaRole)}</div>
+      <div><strong>${escapeHtml(dict.labelEvaluator)}</strong> ${escapeHtml(state.evaluator || dict.defaultEvaluator)}</div>
+    </div>
+    <div class="grid">
+      ${qKeys.map((k) => `
+        <div class="card" style="border-top: 4px solid ${colors[k]};">
+          <h2 style="color:${colors[k]};">${escapeHtml(dict.quadrants[k].title)}</h2>
+          ${renderList(k)}
+        </div>
+      `).join('')}
+    </div>
+    <footer>${escapeHtml(dict.appSubtitle)} • Beit Berl College</footer>
+  </div>
+</body>
+</html>`;
+
+      triggerDownload(getSafeFilename('html'), htmlDoc, 'text/html;charset=utf-8');
+    }
+
+    function exportAsPDF() {
+      // Close dropdown before triggering native print-to-PDF layout
+      document.getElementById('exportDropdown').classList.remove('open');
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    /* ==========================================================================
+       Import Parser (JSON & Markdown)
+       ========================================================================== */
+    function handleFileImport(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target.result;
+        try {
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            if (!parsed || typeof parsed !== 'object' || !parsed.quadrants) {
+              throw new Error('Invalid JSON structure');
+            }
+            state.initiative = parsed.initiative || '';
+            state.personaName = parsed.personaName || '';
+            state.personaRole = parsed.personaRole || '';
+            state.evaluator = parsed.evaluator || '';
+            if (parsed.language && I18N[parsed.language]) {
+              state.lang = parsed.language;
+            }
+            ['think', 'see', 'say', 'hear', 'pain', 'gain'].forEach((k) => {
+              state.quadrants[k] = parsed.quadrants[k] || '';
+            });
+          } else {
+            // Parse Markdown format
+            parseMarkdownImport(text);
+          }
+          saveState();
+          renderAll();
+          showToast(t('toastImported'));
+        } catch (err) {
+          console.error(err);
+          showToast(t('toastImportError'));
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function parseMarkdownImport(mdText) {
+      const lines = mdText.split(/\r?\n/);
+      const newQuadrants = { think: [], see: [], say: [], hear: [], pain: [], gain: [] };
+      let currentKey = null;
+
+      // Map localized or English headings back to quadrant keys
+      const headingMap = [
+        { key: 'think', patterns: ['[think]', 'חושב', 'think', 'يفكر'] },
+        { key: 'see', patterns: ['[see]', 'רואה', 'see', 'يرى'] },
+        { key: 'say', patterns: ['[say]', 'אומר', 'say', 'يقول'] },
+        { key: 'hear', patterns: ['[hear]', 'שומע', 'hear', 'يسمع'] },
+        { key: 'pain', patterns: ['[pain]', 'כאבים', 'pain', 'الآلام', 'العوائق'] },
+        { key: 'gain', patterns: ['[gain]', 'רווחים', 'gain', 'المكاسب', 'الطموحات'] }
+      ];
+
+      lines.forEach((rawLine) => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        // Metadata bullet lines before first H2
+        if (!currentKey && line.startsWith('- **')) {
+          const clean = line.replace(/^- \*\*/, '');
+          const splitIdx = clean.indexOf('**');
+          if (splitIdx !== -1) {
+            const label = clean.slice(0, splitIdx).toLowerCase();
+            const val = clean.slice(splitIdx + 2).replace(/^:\s*/, '').trim();
+            if (label.includes('מיזם') || label.includes('initiative') || label.includes('المشروع')) state.initiative = val;
+            else if (label.includes('שם המשתמש') || label.includes('persona') || label.includes('اسم المستخدم')) state.personaName = val;
+            else if (label.includes('תפקיד') || label.includes('role') || label.includes('الدور')) state.personaRole = val;
+            else if (label.includes('מעריך') || label.includes('evaluator') || label.includes('المُقي')) state.evaluator = val;
+          }
+          return;
+        }
+
+        // Section Header (## ...)
+        if (line.startsWith('## ')) {
+          const hText = line.slice(3).toLowerCase();
+          const matched = headingMap.find((entry) => entry.patterns.some((p) => hText.includes(p)));
+          currentKey = matched ? matched.key : null;
+          return;
+        }
+
+        // Bullet items inside active quadrant
+        if (currentKey && (line.startsWith('- ') || line.startsWith('* '))) {
+          const itemText = line.slice(2).trim();
+          // Skip empty placeholder lines
+          if (!itemText.startsWith('_(') && itemText !== '—') {
+            newQuadrants[currentKey].push(itemText);
+          }
+        }
+      });
+
+      Object.keys(newQuadrants).forEach((k) => {
+        state.quadrants[k] = newQuadrants[k].join('\n');
+      });
+    }
+
+    /* ==========================================================================
+       Event Listeners Wiring
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+
+      // Language Switcher
+      document.getElementById('langSelector').addEventListener('change', (e) => {
+        state.lang = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      // Theme Switchers
+      document.getElementById('btnThemeLight').addEventListener('click', () => {
+        state.theme = 'light';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnThemeDark').addEventListener('click', () => {
+        state.theme = 'dark';
+        saveState();
+        renderAll();
+      });
+
+      // Density Switchers
+      document.getElementById('btnDensitySpacious').addEventListener('click', () => {
+        state.density = 'spacious';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnDensityCompact').addEventListener('click', () => {
+        state.density = 'compact';
+        saveState();
+        renderAll();
+      });
+
+      // Export Dropdown Toggle
+      const exportDropdown = document.getElementById('exportDropdown');
+      document.getElementById('btnExportMenu').addEventListener('click', (e) => {
+        e.stopPropagation();
+        exportDropdown.classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!exportDropdown.contains(e.target)) {
+          exportDropdown.classList.remove('open');
+        }
+      });
+
+      // Export Actions
+      document.querySelectorAll('[data-export]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const format = btn.getAttribute('data-export');
+          exportDropdown.classList.remove('open');
+          if (format === 'json') exportAsJSON();
+          else if (format === 'md') exportAsMarkdown();
+          else if (format === 'txt') exportAsTXT();
+          else if (format === 'html') exportAsHTML();
+          else if (format === 'pdf') exportAsPDF();
+        });
+      });
+
+      // Import Action
+      const fileInput = document.getElementById('importFileInput');
+      document.getElementById('btnImport').addEventListener('click', () => {
+        fileInput.value = '';
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFileImport(e.target.files[0]);
+        }
+      });
+
+      // Quadrant Click & Keyboard Activation
+      document.querySelectorAll('.quadrant-card').forEach((card) => {
+        const qKey = card.getAttribute('data-quadrant');
+        card.addEventListener('click', () => openQuadrantModal(qKey));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openQuadrantModal(qKey);
+          }
+        });
+      });
+
+      // Save Quadrant Modal
+      document.getElementById('btnSaveQuadrant').addEventListener('click', () => {
+        if (activeQuadrantKey) {
+          state.quadrants[activeQuadrantKey] = document.getElementById('qModalTextarea').value;
+          saveState();
+          renderQuadrantContent(activeQuadrantKey);
+          showToast(t('toastSaved'));
+        }
+        closeModal('quadrantModal');
+      });
+
+      // Persona Hub & Top Profile Button
+      const personaHub = document.getElementById('personaHub');
+      personaHub.addEventListener('click', openPersonaModal);
+      personaHub.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPersonaModal();
+        }
+      });
+      document.getElementById('btnEditPersonaTop').addEventListener('click', openPersonaModal);
+
+      // Save Persona Modal
+      document.getElementById('btnSavePersona').addEventListener('click', () => {
+        state.initiative = document.getElementById('inputInitiative').value;
+        state.personaName = document.getElementById('inputPersonaName').value;
+        state.personaRole = document.getElementById('inputPersonaRole').value;
+        state.evaluator = document.getElementById('inputEvaluator').value;
+        saveState();
+        renderAll();
+        closeModal('personaModal');
+        showToast(t('toastSaved'));
+      });
+
+      // Help & About Modals
+      document.getElementById('btnHelp').addEventListener('click', () => openModal('helpModal'));
+      document.getElementById('btnAbout').addEventListener('click', () => openModal('aboutModal'));
+
+      // Reset Flow
+      document.getElementById('btnReset').addEventListener('click', () => openModal('resetModal'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        const keepLang = state.lang;
+        const keepTheme = state.theme;
+        const keepDensity = state.density;
+        state = {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          lang: keepLang,
+          theme: keepTheme,
+          density: keepDensity
+        };
+        saveState();
+        renderAll();
+        closeModal('resetModal');
+        showToast(t('toastReset'));
+      });
+
+      // Generic Modal Close Buttons & Backdrop Clicks
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            backdrop.classList.remove('open');
+          }
+        });
+      });
+
+      // Escape key closes any open modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
