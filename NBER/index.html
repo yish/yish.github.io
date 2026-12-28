@@ -1075,13 +1075,163 @@
 
     .modal-link:hover { text-decoration: underline; }
 
+    /* Interactive Help (?) Icon & Explanation Modal */
+    .help-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      background: rgba(148, 163, 184, 0.16);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      vertical-align: middle;
+      margin-inline-start: 0.35rem;
+      opacity: 0.85;
+      transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .help-icon:hover,
+    .help-icon:focus-visible {
+      opacity: 1;
+      transform: scale(1.12);
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .help-icon.on-dark {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .hero-stat-value-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .chart-value-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.15rem;
+    }
+
+    /* Enhanced TL;DR Pedagogy & GP Comparison Sub-grid */
+    .tldr-extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.35rem;
+      padding-top: 1.35rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .tldr-panel {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tldr-panel.teal-border {
+      border-inline-start: 4px solid var(--accent-teal);
+    }
+
+    .tldr-panel.amber-border {
+      border-inline-start: 4px solid var(--accent-amber);
+    }
+
+    .tldr-panel h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .tldr-panel p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .pedagogy-split {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.35rem;
+    }
+
+    .ped-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .ped-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .ped-tag.yes {
+      background: var(--accent-teal-pill);
+      color: var(--accent-teal-pill-text);
+    }
+
+    .ped-tag.gap {
+      background: var(--accent-amber-pill);
+      color: var(--accent-amber-pill-text);
+    }
+
+    .ped-box p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .info-section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-teal);
+      margin-top: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .hero-grid,
       .tldr-grid,
+      .tldr-extra-grid,
       .method-grid,
       .cost-hero,
       .mech-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .usage-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid,
+      .tldr-directives,
+      .pedagogy-split {
         grid-template-columns: 1fr;
       }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1160,15 +1310,24 @@
         <div class="hero-card-label" data-i18n="heroCardLabel">תמונת מצב (שנתיים לאחר האימוץ)</div>
         <div class="hero-stat-row">
           <div class="hero-stat-desc" data-i18n="heroStat1Desc">שיפור ממוצע (ג׳–ח׳)<br /><small>סטיית תקן בית-ספרית</small></div>
-          <div class="hero-stat-value teal">+0.066</div>
+          <div class="hero-stat-value-wrap">
+            <div class="hero-stat-value teal">+0.066</div>
+            <button type="button" class="help-icon on-dark" data-help="allGain" aria-label="Explanation">?</button>
+          </div>
         </div>
         <div class="hero-stat-row">
           <div class="hero-stat-desc" data-i18n="heroStat2Desc">חטיבות ביניים (ו׳–ח׳)<br /><small>אפקט כפול מהממוצע</small></div>
-          <div class="hero-stat-value amber">+0.136</div>
+          <div class="hero-stat-value-wrap">
+            <div class="hero-stat-value amber">+0.136</div>
+            <button type="button" class="help-icon on-dark" data-help="midGain" aria-label="Explanation">?</button>
+          </div>
         </div>
         <div class="hero-stat-row">
           <div class="hero-stat-desc" data-i18n="heroStat3Desc">חציון עלות רישיון<br /><small>לתלמיד לשנה (~$55–$60 למורה)</small></div>
-          <div class="hero-stat-value">&lt;$4</div>
+          <div class="hero-stat-value-wrap">
+            <div class="hero-stat-value">&lt;$4</div>
+            <button type="button" class="help-icon on-dark" data-help="licenseCost" aria-label="Explanation">?</button>
+          </div>
         </div>
       </aside>
     </div>
@@ -1188,8 +1347,8 @@
               <ul class="tldr-list">
                 <li><span class="tldr-bullet">1</span><span data-i18n="tldrInsight1"><strong>השפעה גבוהה ביחס לעלות:</strong> רישיון של פחות מ-$4 לתלמיד/שנה משיג שיפור של +0.066 SD בית-ספרי (+0.030 ברמת תלמיד) תוך שנתיים.</span></li>
                 <li><span class="tldr-bullet">2</span><span data-i18n="tldrInsight2"><strong>חטיבות ביניים מרוויחות הכי הרבה:</strong> +0.136 SD בית-ספרי (+0.061 תלמיד) — פי ~2 מהשפעת תוספת תקציב של $1,000 לתלמיד/שנה למשך 4 שנים.</span></li>
-                <li><span class="tldr-bullet">3</span><span data-i18n="tldrInsight3"><strong>הבחנה קריטית:</strong> בניגוד ל-AI לא מבוקר בידי תלמידים שעלול לפגוע בלמידה, AI המכוון למורים מחזק הישגים.</span></li>
-                <li><span class="tldr-bullet">4</span><span data-i18n="tldrInsight4"><strong>המנגנון המניע:</strong> בידול והתאמת חומרי הוראה + פיתוח מקצועי (PD) ועידוד ארגוני הם המפתחות לתוצאות.</span></li>
+                <li><span class="tldr-bullet">3</span><span data-i18n="tldrInsight3"><strong>מה המורים עושים בפועל:</strong> יוצרים ומתאימים חומרי הוראה, הערכה ותכנון שיעורים תוך עריכה איטרטיבית מותאמת למאפייני תלמידים (לומדי שפה, חינוך מיוחד).</span></li>
+                <li><span class="tldr-bullet">4</span><span data-i18n="tldrInsight4"><strong>חשיבות PD ומדיניות:</strong> רישיון לבדו אינו הסיפור המלא — העליות נקשרות לפיתוח מקצועי (PD), ליווי, עידוד הנהלה ומדיניות פרטיות ושימוש ברורה.</span></li>
               </ul>
             </div>
 
@@ -1215,6 +1374,30 @@
                   <div class="directive-tag">04</div>
                   <h4 data-i18n="dir4Title">מדידה מעבר לרישיונות</h4>
                   <p data-i18n="dir4Text">לעקוב אחר דפוסי שימוש בפועל ותוצאות למידה — לא רק אחר מספר החשבונות שנרכשו.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Added Strategic Sub-panels: GP Platforms vs Specialized & Pedagogy Shift -->
+          <div class="tldr-extra-grid">
+            <div class="tldr-panel teal-border">
+              <h4 data-i18n="gpPanelTitle">כלים ייעודיים מול כלליים (GP): המבט לטווח הארוך</h4>
+              <p data-i18n="gpPanelBody">
+                פלטפורמות ייעודיות (כמו MagicSchool ו-Diffit) מורידות את <strong>חסם הכניסה הפדגוגי</strong> בעזרת תבניות וגדרות-בטיחות לכניסה מהירה. אך לטווח הארוך, כלים כלליים (כמו Gemini ו-ChatGPT) עשויים להציע <strong>גמישות רבה יותר, איטרציה עמוקה ותוצרים מדויקים יותר</strong> למורים מנוסים — במיוחד משום שיומני השיחות כבר מראים שמורים מעדיפים שיחה חופשית על פני כפתורים מובנים.
+              </p>
+            </div>
+
+            <div class="tldr-panel amber-border">
+              <h4 data-i18n="pedPanelTitle">מה משתנה בפדגוגיה — ומה עוד לא משתנה מספיק?</h4>
+              <div class="pedagogy-split">
+                <div class="ped-box">
+                  <span class="ped-tag yes" data-i18n="pedYesTag">משתנה לטובה ✓</span>
+                  <p data-i18n="pedYesBody">הוראה מותאמת אישית ודיפרנציאלית בקנה מידה רחב, וקבוצות קטנות — צעד ממשי מול אתגר ה״שתי סיגמות״ של בלום.</p>
+                </div>
+                <div class="ped-box">
+                  <span class="ped-tag gap" data-i18n="pedGapTag">לא משתנה מספיק ⚠</span>
+                  <p data-i18n="pedGapBody">למידה עצמאית ומווסתת-עצמי (SRL), למידה פעילה וקונסטרוקטיבית (ICAP), ועיצוב מחדש של משימות מעבר להאצת חומרים מסורתיים.</p>
                 </div>
               </div>
             </div>
@@ -1334,7 +1517,10 @@
         <div class="cost-hero">
           <div class="cost-badge-card">
             <div style="font-size: 0.82rem; font-weight: 700; color: #5eead4;" data-i18n="costEyebrow">חציון עלות רישיון שנתית</div>
-            <div class="cost-big">$3.71–3.82</div>
+            <div class="cost-big">
+              $3.71–3.82
+              <button type="button" class="help-icon on-dark" data-help="licenseCost" aria-label="Explanation">?</button>
+            </div>
             <div style="font-size: 0.96rem; color: #cbd5e1;" data-i18n="costUnit">לתלמיד לשנה (חציון)</div>
             <div class="cost-subbox" data-i18n="costPerTeacher">
               כ-<strong>$55–$60 למורה לשנה</strong><br />(לפי יחס ממוצע של 14.7 תלמידים למורה)
@@ -1439,6 +1625,18 @@
     </div>
   </div>
 
+  <!-- Info / Help Explanation Modal -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeInfoBtn" aria-label="Close">×</button>
+      <h3 id="infoTitle"></h3>
+      <div class="info-section-label" data-i18n="infoMeasuresLabel">מה נמדד כאן?</div>
+      <p id="infoMeasures"></p>
+      <div class="info-section-label" data-i18n="infoMeaningLabel">מה המשמעות המעשית?</div>
+      <p id="infoMeaning" style="margin-bottom: 0;"></p>
+    </div>
+  </div>
+
   <script>
     // Full Translations Dictionary (Hebrew, English, Arabic)
     const i18n = {
@@ -1465,8 +1663,8 @@
         tldrInsightsHeading: 'תובנות מרכזיות',
         tldrInsight1: '<strong>השפעה גבוהה ביחס לעלות:</strong> רישיון של פחות מ-$4 לתלמיד/שנה משיג שיפור של +0.066 SD בית-ספרי (+0.030 ברמת תלמיד) תוך שנתיים.',
         tldrInsight2: '<strong>חטיבות ביניים מרוויחות הכי הרבה:</strong> +0.136 SD בית-ספרי (+0.061 תלמיד) — פי ~2 מהשפעת תוספת תקציב של $1,000 לתלמיד/שנה למשך 4 שנים.',
-        tldrInsight3: '<strong>הבחנה קריטית:</strong> בניגוד ל-AI לא מבוקר בידי תלמידים שעלול לפגוע בלמידה, AI המכוון למורים מחזק הישגים.',
-        tldrInsight4: '<strong>המנגנון המניע:</strong> בידול והתאמת חומרי הוראה + פיתוח מקצועי (PD) ועידוד ארגוני הם המפתחות לתוצאות.',
+        tldrInsight3: '<strong>מה המורים עושים בפועל:</strong> יוצרים ומתאימים חומרי הוראה, הערכה ותכנון שיעורים תוך עריכה איטרטיבית מותאמת למאפייני תלמידים (לומדי שפה, חינוך מיוחד).',
+        tldrInsight4: '<strong>חשיבות PD ומדיניות:</strong> רישיון לבדו אינו הסיפור המלא — העליות נקשרות לפיתוח מקצועי (PD), ליווי, עידוד הנהלה ומדיניות פרטיות ושימוש ברורה.',
         tldrActionsHeading: 'המלצות לפעולה לקובעי מדיניות',
         dir1Title: 'תעדוף AI למורים',
         dir1Text: 'לקדם אימוץ מוסדי של כלים למורים במקביל למדיניות מבוקרת ואחראית לשימוש תלמידים.',
@@ -1476,52 +1674,52 @@
         dir3Text: 'להתחיל פיילוטים ממוקדים בכיתות ו׳–ח׳, שבהן צורכי ההוראה המותאמת גבוהים במיוחד.',
         dir4Title: 'מדידה מעבר לרישיונות',
         dir4Text: 'לעקוב אחר דפוסי שימוש בפועל ותוצאות למידה — לא רק אחר מספר החשבונות שנרכשו.',
-        scaleKicker: '01 • היקף ומתודולוגיה',
-        scaleTitle: 'מערך נתונים לאומי בקנה מידה רחב',
-        scaleDesc: 'החוקרים קישרו רשומות רכש ציבוריות (GovSpend) לנתוני הישגים ארציים, לסקר מנהלים מקורי ולנתוני שימוש בפועל מפלטפורמה מובילה.',
-        kpi1Label: 'מדינות בארה״ב',
-        kpi1Sub: 'נתוני מבחני מדינה (ג׳–ח׳) במתמטיקה ובשפה',
-        kpi2Label: 'מחוזות חינוך',
-        kpi2Sub: 'מתוכם 353 מחוזות עם אימוץ מוסדי מאומת',
-        kpi3Label: 'בתי ספר',
-        kpi3Sub: 'מעקב לפני ואחרי האימוץ המוסדי',
-        kpi4Label: 'שיחות מורים–AI',
-        kpi4Sub: '+ סקר מנהלים מקורי (n=1,054 בתי ספר)',
-        methodTitle: 'הפרש-הפרשים מדורג (Staggered DiD)',
-        methodBody: 'המחקר מנצל את עיתוי הרכש השונה של מחוזות חינוך לפלטפורמות ייעודיות למורים (MagicSchool, Diffit, Brisk, SchoolAI), ומשווה שינויים בהישגים בתוך בתי ספר מול מחוזות השוואה באותה מדינה.',
-        methodBtn: 'בדיקות מהימנות',
-        rob1: 'מגמות מקבילות לפני האימוץ: לא נמצאו פערים מובהקים לפני הרכש.',
-        rob2: 'קבוצות השוואה חלופיות: התוצאות יציבות גם בהשוואה למחוזות דומים או מאמצים מאוחרים.',
-        rob3: 'מבחני פלצבו: האפקט לאחר שנתיים עולה על 93% מ-500 הקצאות אקראיות.',
-        calloutTitle: 'הבחנה מתודולוגית חשובה',
-        calloutBody: 'אין זו השוואה של "AI מול ללא AI", אלא אימוץ מוסדי מלווה בהדרכה ומדיניות מול שימוש עצמאי ומבוזר של מורים ב-AI חינמי.',
-        findingsKicker: '02 • הישגי תלמידים',
-        findingsTitle: 'שיפור מצטבר — ובולט במיוחד בחטיבות הביניים',
-        findingsDesc: 'העליות בהישגים מתבטאות במתמטיקה ובשפה ומגיעות לשיאן שנתיים לאחר האימוץ המוסדי.',
-        scaleToggleLabel: 'סולם מדידה:',
-        scaleSchool: 'סטיית תקן בית-ספרית',
-        scaleStudent: 'סטיית תקן ברמת התלמיד (×√0.20)',
-        achievementFootnote: 'הערת תרגום: הנתונים בחודשי לימוד (~1 חודש בממוצע, ~2 חודשים בחטיבת ביניים לאורך שנתיים) הם הערכת אצבע חיצונית מקובלת בכלכלת חינוך ואינם מדווחים ישירות במאמר.',
-        costKicker: '03 • עלות-תועלת',
-        costTitle: 'תשואה גבוהה ביחס לעלות רישיון נמוכה',
-        costDesc: 'השוואת אפקט חטיבות הביניים (+0.061 SD ברמת התלמיד) להתערבויות חינוכיות מבוססות.',
-        costEyebrow: 'חציון עלות רישיון שנתית',
-        costUnit: 'לתלמיד לשנה (חציון)',
-        costPerTeacher: 'כ-<strong>$55–$60 למורה לשנה</strong><br>(לפי יחס ממוצע של 14.7 תלמידים למורה)',
-        benchTitle: 'השוואה להתערבויות מוכרות (חטיבות ביניים = 0.061 SD תלמיד)',
-        costCaveatTitle: 'סייג עלויות עקיפות',
-        costCaveatBody: 'עלות זו משקפת את רישיון התוכנה בלבד ואינה כוללת עלויות עקיפות של פיתוח מקצועי (PD), הדרכה ותמיכה ניהולית.',
-        usageKicker: '04 • שימוש, החלפה ומנגנונים',
-        usageTitle: 'מה עושים המורים בפועל — ולמה זה עובד?',
-        tab1: 'לוג שיחות (n=337,826)',
-        tab2: 'אימוץ והחלפה (Substitution)',
-        tab3: 'מנגנונים והשפעות רוחב',
-        logsFootnote: '63.7% מהמורים מציינים מאפייני תלמידים בשיחה (למשל לומדי שפה או חינוך מיוחד), ו-63.4% מהשיחות כוללות עריכה והתאמה חוזרת של הפלט.',
-        subNoteTitle: 'החלפה חלקית',
-        subNoteBody: 'מורים רבים ממשיכים לשלב את שני העולמות: הירידה ב-ChatGPT ו-Gemini קטנה בהרבה מהזינוק בפלטפורמות הייעודיות.',
-        footerPill: 'נייר עבודה • טרם עבר ביקורת עמיתים',
-        modalTitle: 'אודות האינפוגרפיקה',
-        modalCredit: 'האינפוגרפיקה האינטראקטיבית הוכנה ונערכה על ידי <strong>ד״ר ישי מור</strong> (המכללה האקדמית בית ברל) כשירות עבור קובעי מדיניות ומובילי דעה במערכת החינוך בישראל.',
+        gpPanelTitle: 'כלים ייעודיים מול כלליים (GP): המבט לטווח הארוך',
+        gpPanelBody: 'פלטפורמות ייעודיות (כמו MagicSchool ו-Diffit) מורידות את <strong>חסם הכניסה הפדגוגי</strong> בעזרת תבניות וגדרות-בטיחות לכניסה מהירה. אך לטווח הארוך, כלים כלליים (כמו Gemini ו-ChatGPT) עשויים להציע <strong>גמישות רבה יותר, איטרציה עמוקה ותוצרים מדויקים יותר</strong> למורים מנוסים — במיוחד משום שיומני השיחות כבר מראים שמורים מעדיפים שיחה חופשית על פני כפתורים מובנים.',
+        pedPanelTitle: 'מה משתנה בפדגוגיה — ומה עוד לא משתנה מספיק?',
+        pedYesTag: 'משתנה לטובה ✓',
+        pedYesBody: 'הוראה מותאמת אישית ודיפרנציאלית בקנה מידה רחב, וקבוצות קטנות — צעד ממשי מול אתגר ה״שתי סיגמות״ של בלום.',
+        pedGapTag: 'לא משתנה מספיק ⚠',
+        pedGapBody: 'למידה עצמאית ומווסתת-עצמי (SRL), למידה פעילה וקונסטרוקטיבית (ICAP), ועיצוב מחדש של משימות מעבר להאצת חומרים מסורתיים.',
+        infoMeasuresLabel: 'מה נמדד כאן?',
+        infoMeaningLabel: 'מה המשמעות המעשית?',
+        helpTopics: {
+          allGain: {
+            title: '+0.066 SD — שיפור ממוצע (כיתות ג׳–ח׳)',
+            measures: 'הפרש בהישגים המשולבים (מתמטיקה ושפה) שנתיים לאחר האימוץ המוסדי, ביחידות סטיית תקן בית-ספרית (הכפלה ב-√0.20 ≈ 0.447 מתרגמת לכ-+0.030 SD ברמת התלמיד).',
+            meaning: 'לפי כלל אצבע חיצוני בכלכלת חינוך, מדובר בתוספת של כ-0.7 עד 1.1 חודשי לימוד לאורך שנתיים — הישג משמעותי למדיניות מערכתית בעלות נמוכה.'
+          },
+          midGain: {
+            title: '+0.136 SD — חטיבות ביניים (כיתות ו׳–ח׳)',
+            measures: 'השיפור שנתיים לאחר האימוץ בחטיבות הביניים, ביחידות סטיית תקן בית-ספרית (≈ +0.061 SD ברמת התלמיד).',
+            meaning: 'מקביל לכ-1.5 עד 2.2 חודשי לימוד נוספים לאורך שנתיים — כפול מהממוצע הכללי, כנראה משום שלמורים בחטיבה יש פחות תומכי הוראה ופחות התאמות מובנות בכיתה.'
+          },
+          subjGain: {
+            title: 'הישגים לפי מקצוע (מתמטיקה ושפה)',
+            measures: 'שיפור נפרד שנתיים לאחר האימוץ ביחידות סטיית תקן בית-ספרית: +0.082 במתמטיקה ו-+0.052 בשפה לכלל הכיתות; +0.149 במתמטיקה ו-+0.115 בשפה בחטיבות הביניים.',
+            meaning: 'העליות אינן תלויות במקצוע יחיד — הן מופיעות הן במתמטיקה והן בשפה, עם יתרון עקבי בחטיבות הביניים.'
+          },
+          licenseCost: {
+            title: 'פחות מ-$4 לתלמיד לשנה (~$55–$60 למורה)',
+            measures: 'חציון עלות הרישיון השנתית מתוך חוזי הרכש המוסדיים (GovSpend), מחולק במספר התלמידים כדי לאפשר השוואה ישירה להתערבויות חינוכיות אחרות.',
+            meaning: 'העלות נמוכה מאוד ביחס לחלופות (כמו חונכות מקוונת ב-$40–$70 לתלמיד), אך היא כוללת את רישיון התוכנה בלבד ואינה כוללת עלויות עקיפות של פיתוח מקצועי (PD), ליווי ותמיכה ניהולית.'
+          },
+          bench2x: {
+            title: 'השוואת פי ~2 מול $1,000/תלמיד × 4 שנים',
+            measures: 'השוואת אפקט חטיבות הביניים (+0.061 SD ברמת התלמיד) למטא-אנליזה של Jackson & Mackevicius (2024) על תוספת תקציב של $1,000 לתלמיד לשנה למשך 4 שנים.',
+            meaning: 'הפער של פי ~2 תקף ספציפית לחטיבות הביניים; הממוצע של כלל הכיתות (+0.030 SD ברמת התלמיד) דומה בקירוב לתוצאת ההוצאה התקציבית.'
+          },
+          subSurge: {
+            title: 'זינוק של +150%–200% ושינוי של +32.3 נק׳ אחוז',
+            measures: 'עלייה בשימוש בפועל במערכות (לוג הפלטפורמה) ובהפרש בינארי בסקר מנהלים (האם יש שימוש כלשהו בבית הספר) — 47.3% בהשוואה מול ~79.5% במאמצים.',
+            meaning: 'הנתון מייצג החלפה חלקית בלבד: מורים רבים ממשיכים להשתמש במקביל גם בצ׳אטבוטים כלליים (ChatGPT/Gemini) וגם בכלים הייעודיים.'
+          },
+          turnover: {
+            title: 'ירידה של 1.6 נק׳ אחוז בתחלופת מורים',
+            measures: 'אומדן מחקר-אירוע מנתוני כוח אדם ב-8 מדינות, המצביע על ירידה יחסית של כ-7%–9% בתחלופת המורים הבית-ספרית לאחר האימוץ.',
+            meaning: 'עדות עקיפה התומכת בכך שחיסכון בזמן והקלה בעומס עשויים לשפר את רווחת המורים ואת ההתמדה שלהם בבית הספר.'
+          }
+        },
         modalProfileLink: 'לעמוד המרצה של ד״ר ישי מור באתר בית ברל ↗',
         modalSourceNote: 'התוכן מבוסס על נייר העבודה NBER Working Paper No. 36146 (דצמבר 2026). הנתונים להמחשה מדינית ואינם מהווים ייעוץ מחייב.',
         unitSchool: 'SD בית-ספרי',
@@ -1532,13 +1730,20 @@
         adoptLbl: 'מחוזות מאמצים',
         ppUnit: 'נק׳ אחוז',
         achievements: [
-          { label: 'כלל הכיתות (ג׳–ח׳)', sub: 'משולב מתמטיקה ושפה', schoolSD: 0.066, studentSD: 0.030, months: '~1 חודש לימוד (הערכה)', color: 'teal', div: false },
-          { label: 'מתמטיקה (ג׳–ח׳)', sub: 'שנתיים לאחר האימוץ', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false },
-          { label: 'שפה / אנגלית (ג׳–ח׳)', sub: 'שנתיים לאחר האימוץ', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true },
-          { label: 'חטיבות ביניים (ו׳–ח׳) — משולב', sub: 'אפקט כפול מהממוצע', schoolSD: 0.136, studentSD: 0.061, months: '~2 חודשי לימוד (הערכה)', color: 'amber', div: false },
-          { label: 'חטיבות ביניים — מתמטיקה', sub: 'כיתות ו׳–ח׳', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false },
-          { label: 'חטיבות ביניים — שפה', sub: 'כיתות ו׳–ח׳', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true },
-          { label: 'בתי ספר יסודיים (ג׳–ה׳)', sub: 'משולב מתמטיקה ושפה', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false }
+          { label: 'כלל הכיתות (ג׳–ח׳)', sub: 'משולב מתמטיקה ושפה', schoolSD: 0.066, studentSD: 0.030, months: '~1 חודש לימוד (הערכה)', color: 'teal', div: false, help: 'allGain' },
+          { label: 'מתמטיקה (ג׳–ח׳)', sub: 'שנתיים לאחר האימוץ', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false, help: 'subjGain' },
+          { label: 'שפה / אנגלית (ג׳–ח׳)', sub: 'שנתיים לאחר האימוץ', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true, help: 'subjGain' },
+          { label: 'חטיבות ביניים (ו׳–ח׳) — משולב', sub: 'אפקט כפול מהממוצע', schoolSD: 0.136, studentSD: 0.061, months: '~2 חודשי לימוד (הערכה)', color: 'amber', div: false, help: 'midGain' },
+          { label: 'חטיבות ביניים — מתמטיקה', sub: 'כיתות ו׳–ח׳', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false, help: 'subjGain' },
+          { label: 'חטיבות ביניים — שפה', sub: 'כיתות ו׳–ח׳', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true, help: 'subjGain' },
+          { label: 'בתי ספר יסודיים (ג׳–ה׳)', sub: 'משולב מתמטיקה ושפה', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false, help: 'allGain' }
+        ],
+        benchmarks: [
+          { name: 'AI למורים (חטיבות ביניים, שנתיים)', ratio: '0.061 SD תלמיד', pct: 100, color: 'teal', help: 'midGain' },
+          { name: 'חומרי הוראה מקוונים מוכנים', ratio: 'דומה (~0.06 SD)', pct: 95, color: 'amber', help: '' },
+          { name: 'תוספת $1,000/תלמיד/שנה × 4 שנים', ratio: 'פי ~2 עם AI', pct: 52, color: 'slate', help: 'bench2x' },
+          { name: 'מערכת שיבוץ ובחירה מתואמת', ratio: 'פי 3+ עם AI', pct: 31, color: 'slate', help: '' },
+          { name: 'איגרות חוב / השקעות הון לבתי ספר', ratio: 'פי 4+ עם AI', pct: 23, color: 'slate', help: '' }
         ],
         benchmarks: [
           { name: 'AI למורים (חטיבות ביניים, שנתיים)', ratio: '0.061 SD תלמיד', pct: 100, color: 'teal' },
@@ -1555,14 +1760,14 @@
           { title: 'תכנון שיעורים', teachers: 38.6, convs: 20.6 }
         ],
         subs: [
-          { name: 'פלטפורמות ייעודיות (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true },
-          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false },
-          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false }
+          { name: 'פלטפורמות ייעודיות (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true, help: 'subSurge' },
+          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false, help: 'subSurge' },
+          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false, help: 'subSurge' }
         ],
         mechs: [
-          { title: 'בידול והוראה מותאמת', stat: '+4.9 נק׳ | −9.1 ל״ללא שינוי״', body: 'מורים מתאימים חומרים לצרכי תלמידים באמצעות שיחה ישירה. מנהלים מדווחים על יותר הוראה דיפרנציאלית ובקבוצות קטנות.' },
-          { title: 'פיתוח מקצועי ועידוד הנהלה', stat: '+16.4 נק׳ הכשרות | +13.6 עידוד', body: 'מחוזות מאמצים מספקים יותר הדרכות, פיתוח מקצועי ועידוד אקטיבי לשימוש ב-AI — בתיאום חיובי עם עליות גדולות יותר בהישגים.' },
-          { title: 'ירידה בתחלופת מורים', stat: '−1.6 נק׳ אחוז בתחלופה הבית-ספרית', body: 'ניתוח נתוני כוח אדם ב-8 מדינות מצביע על ירידה של כ-7%–9% בתחלופה היחסית לאחר האימוץ המוסדי.' }
+          { title: 'בידול והוראה מותאמת', stat: '+4.9 נק׳ | −9.1 ל״ללא שינוי״', body: 'מורים מתאימים חומרים לצרכי תלמידים באמצעות שיחה ישירה. מנהלים מדווחים על יותר הוראה דיפרנציאלית ובקבוצות קטנות.', help: '' },
+          { title: 'פיתוח מקצועי ועידוד הנהלה', stat: '+16.4 נק׳ הכשרות | +13.6 עידוד', body: 'מחוזות מאמצים מספקים יותר הדרכות, פיתוח מקצועי ועידוד אקטיבי לשימוש ב-AI — בתיאום חיובי עם עליות גדולות יותר בהישגים.', help: '' },
+          { title: 'ירידה בתחלופת מורים', stat: '−1.6 נק׳ אחוז בתחלופה הבית-ספרית', body: 'ניתוח נתוני כוח אדם ב-8 מדינות מצביע על ירידה של כ-7%–9% בתחלופה היחסית לאחר האימוץ המוסדי.', help: 'turnover' }
         ]
       },
       en: {
@@ -1588,8 +1793,8 @@
         tldrInsightsHeading: 'Bottom Line Insights',
         tldrInsight1: '<strong>High impact per dollar:</strong> Vendor licenses under $4/pupil/year yield +0.066 school-level SD (+0.030 student-level SD) after two years.',
         tldrInsight2: '<strong>Middle schools gain most:</strong> +0.136 school-level SD (+0.061 student-level SD)—nearly 2× spending $1,000/pupil/year for 4 years.',
-        tldrInsight3: '<strong>Crucial distinction:</strong> Unlike unrestricted student-facing AI, teacher-facing AI supports and improves student learning.',
-        tldrInsight4: '<strong>Key mechanisms:</strong> Differentiated instruction plus structured PD and active leadership encouragement drive gains.',
+        tldrInsight3: '<strong>What teachers actually do:</strong> Create and adapt instructional materials, assessments, and lesson plans through iterative editing tailored to student needs (English learners, special ed).',
+        tldrInsight4: '<strong>Importance of PD & policy:</strong> Licenses alone aren’t the whole story—gains are closely linked to PD, coaching, active encouragement, and clear data-privacy/use policies.',
         tldrActionsHeading: 'Action Directives for Policymakers',
         dir1Title: 'Prioritize Teacher AI',
         dir1Text: 'Adopt teacher-facing AI tools alongside thoughtful, guarded policies for student AI use.',
@@ -1599,52 +1804,52 @@
         dir3Text: 'Target early rollouts at grades 6–8 where instructional differentiation needs are highest.',
         dir4Title: 'Track Usage & Outcomes',
         dir4Text: 'Measure real classroom use and learning outcomes rather than counting purchased licenses.',
-        scaleKicker: '01 • Study Scale & Methodology',
-        scaleTitle: 'Nationwide Evidence Across 36 States',
-        scaleDesc: 'Researchers linked GovSpend procurement records to state achievement data, an original principal survey, and real platform conversation logs.',
-        kpi1Label: 'U.S. States',
-        kpi1Sub: 'Grades 3–8 math & ELA assessments',
-        kpi2Label: 'School Districts',
-        kpi2Sub: '353 verified district-wide adopters',
-        kpi3Label: 'Schools',
-        kpi3Sub: 'Tracked before and after adoption',
-        kpi4Label: 'AI Conversations',
-        kpi4Sub: '+ original principal survey (n=1,054 schools)',
-        methodTitle: 'Staggered Difference-in-Differences',
-        methodBody: 'Exploits variation in district adoption timing of specialized teacher platforms (MagicSchool, Diffit, Brisk, SchoolAI), comparing within-school changes against same-state comparison districts.',
-        methodBtn: 'Robustness Checks',
-        rob1: 'Parallel pre-trends: No statistically significant differences prior to procurement.',
-        rob2: 'Alternative controls: Results hold against baseline-matched, local, and future-adopting districts.',
-        rob3: 'Placebo tests: The 2-year effect exceeds 93% of 500 random placebo assignments.',
-        calloutTitle: 'Key Methodological Nuance',
-        calloutBody: 'This is not "AI vs. no AI." It compares district-wide procurement (plus bundled support) against decentralized, individual teacher use of free AI tools.',
-        findingsKicker: '02 • Achievement Gains',
-        findingsTitle: 'Gradual Gains — Largest in Middle Schools',
-        findingsDesc: 'Improvements emerge in both mathematics and ELA, reaching their peak two years after adoption.',
-        scaleToggleLabel: 'Metric scale:',
-        scaleSchool: 'School-level SD',
-        scaleStudent: 'Student-level SD (×√0.20)',
-        achievementFootnote: 'Note: Approximate schooling months (~1 month overall, ~2 months in middle school over 2 years) are an external rule-of-thumb conversion and are not reported in the paper.',
-        costKicker: '03 • Cost-Effectiveness',
-        costTitle: 'Strong Returns on a Modest License Cost',
-        costDesc: 'Benchmarking the middle school effect (+0.061 student-level SD) against established K–12 interventions.',
-        costEyebrow: 'Median Annual Vendor License',
-        costUnit: 'Per pupil / year (median)',
-        costPerTeacher: '≈ <strong>$55–$60 per teacher / year</strong><br>(at 14.7 students per teacher)',
-        benchTitle: 'Benchmark Comparison (Middle School = 0.061 Student SD)',
-        costCaveatTitle: 'Indirect Cost Caveat',
-        costCaveatBody: 'The under-$4 figure covers only the software vendor license, excluding indirect costs of PD, coaching, and administrative support.',
-        usageKicker: '04 • Usage, Substitution & Mechanisms',
-        usageTitle: 'How Teachers Use AI — And Why It Works',
-        tab1: 'Conversation Logs (n=337,826)',
-        tab2: 'Adoption & Substitution',
-        tab3: 'Mechanisms & Broader Effects',
-        logsFootnote: '63.7% of teachers reference student characteristics (e.g., English learners, special ed), and 63.4% of conversations involve customization/iteration.',
-        subNoteTitle: 'Partial Substitution',
-        subNoteBody: 'Many teachers use both: the modest dip in ChatGPT and Gemini is much smaller than the surge in specialized teacher-facing platforms.',
-        footerPill: 'Working Paper • Not Peer-Reviewed',
-        modalTitle: 'About This Infographic',
-        modalCredit: 'Created and curated by <strong>Dr. Yishay Mor</strong> (Beit Berl College) for policymakers and opinion leaders in the Israeli education system.',
+        gpPanelTitle: 'Specialized vs. General-Purpose (GP) Platforms: The Long Run',
+        gpPanelBody: 'Specialized tools (MagicSchool, Diffit) have a <strong>lower pedagogical entry barrier</strong> with templates and guardrails for quick onboarding. Long-term, however, GP tools (Gemini, ChatGPT) offer <strong>greater flexibility, deeper iteration, and higher-quality nuanced outputs</strong> for experienced teachers—and logs already show teachers prefer direct conversational prompting over static widgets.',
+        pedPanelTitle: 'How Pedagogy Is Changing — And What Isn’t Changing Enough',
+        pedYesTag: 'Changing ✓',
+        pedYesBody: 'Enabling individualized, differentiated instruction and small-group tailoring at scale (helping address Bloom’s "two-sigma" challenge).',
+        pedGapTag: 'Not Changing Enough ⚠',
+        pedGapBody: 'Developing independent / self-regulated learning (SRL), active & constructive learning (ICAP), and redesigning tasks beyond speeding up traditional materials.',
+        infoMeasuresLabel: 'What does it measure?',
+        infoMeaningLabel: 'Practical significance',
+        helpTopics: {
+          allGain: {
+            title: '+0.066 SD — All Grades (3–8)',
+            measures: 'Combined math and ELA achievement gain two years post-adoption in school-level SD (multiplying by √0.20 ≈ 0.447 converts to ~+0.030 student-level SD).',
+            meaning: 'By standard external education-economics rules of thumb, this is roughly ~0.7–1.1 months of extra learning over two years—meaningful for a low-cost district-wide policy.'
+          },
+          midGain: {
+            title: '+0.136 SD — Middle School (6–8)',
+            measures: 'Two-year post-adoption gain in middle grades in school-level SD (≈ +0.061 student-level SD).',
+            meaning: 'Roughly ~1.5–2.2 months of additional learning over two years—double the overall average, likely because middle schools have fewer classroom aides and less routine differentiation.'
+          },
+          subjGain: {
+            title: 'Subject-Specific Gains (Math & ELA)',
+            measures: 'Two-year school-level SD gains: +0.082 Math and +0.052 ELA overall; +0.149 Math and +0.115 ELA in middle schools.',
+            meaning: 'Gains appear consistently across both math and ELA, confirming the effect is not driven by a single tested subject.'
+          },
+          licenseCost: {
+            title: '< $4 / pupil (~$55–$60 / teacher / yr)',
+            measures: 'Median annual vendor license cost from GovSpend procurement contracts, normalized by enrollment for apples-to-apples comparison with other K–12 investments.',
+            meaning: 'Very inexpensive compared to alternatives (e.g., $40–$70/pupil online tutoring), though indirect costs of PD, coaching, and admin support are excluded.'
+          },
+          bench2x: {
+            title: '~2× vs. $1,000 / pupil / yr × 4 yrs',
+            measures: 'Compares the middle school estimate (+0.061 student-level SD) to Jackson & Mackevicius (2024) on increasing spending by $1,000/pupil annually for 4 years.',
+            meaning: 'The ~2× comparison applies specifically to middle school; the all-grades average (~+0.030 student SD) is roughly on par with the spending benchmark.'
+          },
+          subSurge: {
+            title: '+150%–200% Surge & +32.3pp Shift',
+            measures: 'Active platform account/resource surge post-procurement alongside binary survey reports of any teacher use (47.3% comparison vs. ~79.5% adopting).',
+            meaning: 'Shows partial substitution rather than full replacement: many teachers continue using both specialized tools and general chatbots (ChatGPT/Gemini).'
+          },
+          turnover: {
+            title: '−1.6pp School-Level Teacher Turnover',
+            measures: 'Event-study estimate from personnel records across 8 states, corresponding to a ~7%–9% relative decline in turnover.',
+            meaning: 'Suggestive revealed-preference evidence that time savings and lower workload may improve teacher welfare and retention.'
+          }
+        },
         modalProfileLink: 'Dr. Yishay Mor’s Profile at Beit Berl College ↗',
         modalSourceNote: 'Based on NBER Working Paper No. 36146 (December 2026). Presented for policy discussion.',
         unitSchool: 'School SD',
@@ -1655,13 +1860,20 @@
         adoptLbl: 'Adopting',
         ppUnit: 'pp',
         achievements: [
-          { label: 'All Grades (3–8)', sub: 'Combined Math & ELA', schoolSD: 0.066, studentSD: 0.030, months: '~1 mo. learning (approx.)', color: 'teal', div: false },
-          { label: 'Math (3–8)', sub: '2 years post-adoption', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false },
-          { label: 'ELA (3–8)', sub: '2 years post-adoption', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true },
-          { label: 'Middle School (6–8) — All', sub: 'Double the overall gain', schoolSD: 0.136, studentSD: 0.061, months: '~2 mo. learning (approx.)', color: 'amber', div: false },
-          { label: 'Middle School — Math', sub: 'Grades 6–8', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false },
-          { label: 'Middle School — ELA', sub: 'Grades 6–8', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true },
-          { label: 'Elementary (3–5)', sub: 'Combined Math & ELA', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false }
+          { label: 'All Grades (3–8)', sub: 'Combined Math & ELA', schoolSD: 0.066, studentSD: 0.030, months: '~1 mo. learning (approx.)', color: 'teal', div: false, help: 'allGain' },
+          { label: 'Math (3–8)', sub: '2 years post-adoption', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false, help: 'subjGain' },
+          { label: 'ELA (3–8)', sub: '2 years post-adoption', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true, help: 'subjGain' },
+          { label: 'Middle School (6–8) — All', sub: 'Double the overall gain', schoolSD: 0.136, studentSD: 0.061, months: '~2 mo. learning (approx.)', color: 'amber', div: false, help: 'midGain' },
+          { label: 'Middle School — Math', sub: 'Grades 6–8', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false, help: 'subjGain' },
+          { label: 'Middle School — ELA', sub: 'Grades 6–8', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true, help: 'subjGain' },
+          { label: 'Elementary (3–5)', sub: 'Combined Math & ELA', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false, help: 'allGain' }
+        ],
+        benchmarks: [
+          { name: 'Teacher AI (Middle School, 2 yrs)', ratio: '0.061 Student SD', pct: 100, color: 'teal', help: 'midGain' },
+          { name: 'Online ready-made lessons', ratio: 'Comparable (~0.06 SD)', pct: 95, color: 'amber', help: '' },
+          { name: '$1,000/pupil/year × 4 years', ratio: '~2× with AI', pct: 52, color: 'slate', help: 'bench2x' },
+          { name: 'Coordinated school choice systems', ratio: '3×+ with AI', pct: 31, color: 'slate', help: '' },
+          { name: 'School bond passage', ratio: '4×+ with AI', pct: 23, color: 'slate', help: '' }
         ],
         benchmarks: [
           { name: 'Teacher AI (Middle School, 2 yrs)', ratio: '0.061 Student SD', pct: 100, color: 'teal' },
@@ -1678,14 +1890,14 @@
           { title: 'Lesson planning', teachers: 38.6, convs: 20.6 }
         ],
         subs: [
-          { name: 'Specialized Platforms (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true },
-          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false },
-          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false }
+          { name: 'Specialized Platforms (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true, help: 'subSurge' },
+          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false, help: 'subSurge' },
+          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false, help: 'subSurge' }
         ],
         mechs: [
-          { title: 'Differentiated Instruction', stat: '+4.9 pp | −9.1 pp "no change"', body: 'Teachers tailor materials via direct conversation. Adopting principals report more differentiation and small-group instruction.' },
-          { title: 'PD & Organizational Support', stat: '+16.4 pp training | +13.6 pp encourag.', body: 'Adopting districts bundle AI with training and active leadership encouragement—positively correlated with larger achievement gains.' },
-          { title: 'Lower Teacher Turnover', stat: '−1.6 pp school-level turnover', body: 'Personnel records across 8 states show a ~7%–9% relative decline in school-level teacher turnover post-adoption.' }
+          { title: 'Differentiated Instruction', stat: '+4.9 pp | −9.1 pp "no change"', body: 'Teachers tailor materials via direct conversation. Adopting principals report more differentiation and small-group instruction.', help: '' },
+          { title: 'PD & Organizational Support', stat: '+16.4 pp training | +13.6 pp encourag.', body: 'Adopting districts bundle AI with training and active leadership encouragement—positively correlated with larger achievement gains.', help: '' },
+          { title: 'Lower Teacher Turnover', stat: '−1.6 pp school-level turnover', body: 'Personnel records across 8 states show a ~7%–9% relative decline in school-level teacher turnover post-adoption.', help: 'turnover' }
         ]
       },
       ar: {
@@ -1711,8 +1923,8 @@
         tldrInsightsHeading: 'أبرز الرؤى',
         tldrInsight1: '<strong>أثر مرتفع مقارنة بالتكلفة:</strong> ترخيص بأقل من $4 للطالب سنوياً يحقق +0.066 انحراف معياري مدرسي (+0.030 للطالب) بعد عامين.',
         tldrInsight2: '<strong>المكاسب الأكبر في الإعدادية:</strong> +0.136 انحراف معياري مدرسي (+0.061 للطالب) — قرابة ضعف أثر إنفاق $1,000/طالب لمدة 4 سنوات.',
-        tldrInsight3: '<strong>تمييز جوهري:</strong> بخلاف استخدام الطلاب غير المقيد، يدعم الذكاء الاصطناعي الموجّه للمعلمين تعلم الطلاب.',
-        tldrInsight4: '<strong>الآليات الأساسية:</strong> التمايز التعليمي مع التطوير المهني (PD) والتشجيع المؤسسي يقودان النتائج.',
+        tldrInsight3: '<strong>ما يفعله المعلمون فعلياً:</strong> إنتاج وتكييف المواد التعليمية والتقييمات وخطط الدروس عبر تعديل تفاعلي يراعي خصائص الطلاب (متعلمي اللغة، التربية الخاصة).',
+        tldrInsight4: '<strong>أهمية التدريب والسياسة:</strong> الترخيص وحده لا يكفي — ترتبط المكاسب بالتطوير المهني (PD) والمرافقة وتشجيع الإدارة وسياسات الخصوصية الواضحة.',
         tldrActionsHeading: 'توصيات العمل لصنّاع السياسات',
         dir1Title: 'أولوية الذكاء الاصطناعي للمعلمين',
         dir1Text: 'تعزيز التبني المؤسسي لأدوات المعلمين إلى جانب سياسات منظمة لاستخدام الطلاب.',
@@ -1722,52 +1934,52 @@
         dir3Text: 'توجيه الإطلاق المبكر للصفوف 6–8 حيث تزداد الحاجة للتعليم المتمايز.',
         dir4Title: 'قياس الاستخدام والنتائج',
         dir4Text: 'تتبع الاستخدام الفعلي ومخرجات التعلم وليس مجرد عدد التراخيص المشتراة.',
-        scaleKicker: '01 • نطاق الدراسة والمنهجية',
-        scaleTitle: 'بيانات وطنية عبر 36 ولاية',
-        scaleDesc: 'ربط الباحثون سجلات المشتريات العامة (GovSpend) ببيانات التحصيل الحكومية، واستبيان للمديرين، وسجلات محادثات حقيقية.',
-        kpi1Label: 'ولاية أمريكية',
-        kpi1Sub: 'اختبارات الرياضيات واللغة (3–8)',
-        kpi2Label: 'منطقة تعليمية',
-        kpi2Sub: 'منها 353 منطقة متبنية بشكل موثق',
-        kpi3Label: 'مدرسة',
-        kpi3Sub: 'متابعة قبل وبعد التبني المؤسسي',
-        kpi4Label: 'محادثة معلم–AI',
-        kpi4Sub: '+ استبيان مديرين (n=1,054 مدرسة)',
-        methodTitle: 'الفروقات المزدوجة المتدرجة (Staggered DiD)',
-        methodBody: 'تستثمر الدراسة تفاوت توقيت شراء المنصات المتخصصة (MagicSchool, Diffit, Brisk, SchoolAI) لمقارنة التغير داخل المدارس بمناطق مقارنة في نفس الولاية.',
-        methodBtn: 'فحوصات المتانة',
-        rob1: 'اتجاهات ما قبل التبني: لا توجد فروق دالة إحصائياً قبل الشراء.',
-        rob2: 'مجموعات مقارنة بديلة: النتائج ثابتة مقارنة بالمناطق المتشابهة والمتبنية لاحقاً.',
-        rob3: 'اختبارات الدواء الوهمي: يتجاوز الأثر 93% من 500 توزيع عشوائي.',
-        calloutTitle: 'ملاحظة منهجية مهمة',
-        calloutBody: 'المقارنة ليست "AI مقابل لا AI"، بل بين التبني المؤسسي المدعوم والاستخدام الفردي غير المنظم للأدوات المجانية.',
-        findingsKicker: '02 • مكاسب التحصيل',
-        findingsTitle: 'تحسن تدريجي — وأعلى في المدارس الإعدادية',
-        findingsDesc: 'تظهر المكاسب في الرياضيات واللغة وتبلغ ذروتها بعد عامين من التبني.',
-        scaleToggleLabel: 'مقياس العرض:',
-        scaleSchool: 'انحراف معياري مدرسي',
-        scaleStudent: 'انحراف معياري للطالب (×√0.20)',
-        achievementFootnote: 'ملاحظة: تقدير أشهر التعلم (~شهر واحد عام، ~شهران في الإعدادية خلال عامين) هو تقريب خارجي شائع ولا يُذكر مباشرة في الورقة.',
-        costKicker: '03 • فعالية التكلفة',
-        costTitle: 'عائد مرتفع مقابل تكلفة ترخيص منخفضة',
-        costDesc: 'مقارنة أثر المرحلة الإعدادية (+0.061 SD للطالب) بتدخلات تعليمية معروفة.',
-        costEyebrow: 'وسيط تكلفة الترخيص السنوية',
-        costUnit: 'للطالب سنوياً (الوسيط)',
-        costPerTeacher: '≈ <strong>$55–$60 للمعلم سنوياً</strong><br>(بمتوسط 14.7 طالباً لكل معلم)',
-        benchTitle: 'المقارنة مع تدخلات معروفة (الإعدادية = 0.061 SD للطالب)',
-        costCaveatTitle: 'تنويه بشأن التكاليف غير المباشرة',
-        costCaveatBody: 'تشمل التكلفة ترخيص البرنامج فقط ولا تشمل تكاليف التطوير المهني (PD) والتوجيه والدعم الإداري.',
-        usageKicker: '04 • الاستخدام والاستبدال والآليات',
-        usageTitle: 'كيف يستخدم المعلمون الذكاء الاصطناعي؟',
-        tab1: 'سجلات المحادثات (n=337,826)',
-        tab2: 'التبني والاستبدال',
-        tab3: 'الآليات والآثار الأوسع',
-        logsFootnote: '63.7% من المعلمين يشيرون لخصائص الطلاب، و63.4% من المحادثات تتضمن تعديلاً وتخصيصاً للمخرجات.',
-        subNoteTitle: 'استبدال جزئي',
-        subNoteBody: 'يواصل كثير من المعلمين استخدام الأداتين معاً؛ الانخفاض في ChatGPT وGemini أصغر بكثير من ارتفاع المنصات المتخصصة.',
-        footerPill: 'ورقة عمل • لم تخضع لتحكيم الأقران',
-        modalTitle: 'حول هذه الإنفوجرافيك',
-        modalCredit: 'أُعدّت هذه الإنفوجرافيك التفاعلية بواسطة <strong>د. يشاي مور</strong> (كلية بيت بيرل) لصنّاع السياسات وقادة الرأي في جهاز التعليم.',
+        gpPanelTitle: 'المنصات المتخصصة مقابل العامة (GP): المدى الطويل',
+        gpPanelBody: 'توفر المنصات المتخصصة (مثل MagicSchool وDiffit) <strong>حاجز دخول تربوي أقل</strong> عبر القوالب الجاهزة. أما على المدى الطويل، فقد توفر الأدوات العامة (مثل Gemini وChatGPT) <strong>مرونة أكبر وتكراراً أعمق ومخرجات أدق</strong> للمعلمين المتمرسين — لا سيما أن السجلات تُظهر تفضيل الحوار المباشر.',
+        pedPanelTitle: 'ما الذي يتغير تربوياً — وما الذي لا يتغير بما يكفي؟',
+        pedYesTag: 'يتغير إيجابياً ✓',
+        pedYesBody: 'تمكين التعليم الفردي والمتمايز والمجموعات الصغيرة على نطاق واسع (خطوة نحو معالجة تحدي بلوم).',
+        pedGapTag: 'لا يتغير بما يكفي ⚠',
+        pedGapBody: 'تنمية التعلم المستقل والمنظم ذاتياً (SRL)، والتعلم النشط والبنائي (ICAP)، وإعادة تصميم المهام بدلاً من تسريع المواد التقليدية.',
+        infoMeasuresLabel: 'ماذا يقيس هذا الرقم؟',
+        infoMeaningLabel: 'الدلالة العملية',
+        helpTopics: {
+          allGain: {
+            title: '+0.066 SD — المعدل العام (الصفوف 3–8)',
+            measures: 'تحسن التحصيل المشترك (رياضيات ولغة) بعد عامين من التبني بوحدة الانحراف المعياري المدرسي (×√0.20 ≈ 0.447 يعطي ~+0.030 SD للطالب).',
+            meaning: 'بحسب قاعدة تقريبية خارجية، يعادل نحو 0.7–1.1 شهر تعلم إضافي خلال عامين — وهي نتيجة مهمة لسياسة منخفضة التكلفة.'
+          },
+          midGain: {
+            title: '+0.136 SD — المدارس الإعدادية (6–8)',
+            measures: 'المكسب بعد عامين في المرحلة الإعدادية بوحدة الانحراف المعياري المدرسي (≈ +0.061 SD للطالب).',
+            meaning: 'يعادل نحو 1.5–2.2 شهر تعلم إضافي خلال عامين — ضعف المعدل العام تقريباً.'
+          },
+          subjGain: {
+            title: 'المكاسب حسب المادة (رياضيات ولغة)',
+            measures: 'بعد عامين بوحدة SD مدرسي: +0.082 رياضيات و+0.052 لغة عموماً؛ و+0.149 رياضيات و+0.115 لغة في الإعدادية.',
+            meaning: 'المكاسب متسقة في كلتا المادتين وليست مدفوعة بمادة واحدة فقط.'
+          },
+          licenseCost: {
+            title: 'أقل من $4 للطالب (~$55–$60 للمعلم سنوياً)',
+            measures: 'وسيط تكلفة الترخيص السنوية من عقود الشراء (GovSpend) مقسوماً على عدد الطلاب للمقارنة العادلة.',
+            meaning: 'منخفضة جداً مقارنة بالبدائل، لكنها تقتصر على ترخيص البرنامج دون تكاليف التطوير المهني والدعم الإداري غير المباشرة.'
+          },
+          bench2x: {
+            title: 'قرابة الضعف مقارنة بـ $1,000/طالب × 4 سنوات',
+            measures: 'مقارنة تقدير الإعدادية (+0.061 SD طالب) بتقديرات زيادة الإنفاق بمقدار $1,000 للطالب سنوياً لمدة 4 سنوات.',
+            meaning: 'نسبة ~2× تنطبق تحديداً على الإعدادية، بينما يقترب المعدل العام (+0.030) من أثر الإنفاق المذكور.'
+          },
+          subSurge: {
+            title: 'ارتفاع +150%–200% وتغير +32.3 نقطة مئوية',
+            measures: 'الارتفاع الفعلي في الحسابات والموارد بعد الشراء مقارنة بتقرير مديرين ثنائي عن وجود أي استخدام (47.3% مقابل ~79.5%).',
+            meaning: 'يمثل استبدالاً جزئياً حيث يجمع كثير من المعلمين بين الأدوات المتخصصة والدردشات العامة.'
+          },
+          turnover: {
+            title: 'انخفاض 1.6 نقطة مئوية في دوران المعلمين',
+            measures: 'تقدير من سجلات 8 ولايات يُظهر انخفاضاً نسبياً بنحو 7%–9% في دوران المعلمين المدرسي بعد التبني.',
+            meaning: 'دليل غير مباشر يشير إلى أن توفير الوقت وتخفيف العبء قد يدعم رفاهية المعلمين واستبقاءهم.'
+          }
+        },
         modalProfileLink: 'صفحة د. يشاي مور في كلية بيت بيرل ↗',
         modalSourceNote: 'تستند إلى ورقة عمل NBER رقم 36146 (ديسمبر 2026) لأغراض النقاش العام.',
         unitSchool: 'SD مدرسي',
@@ -1778,13 +1990,20 @@
         adoptLbl: 'المتبنية',
         ppUnit: 'نقطة مئوية',
         achievements: [
-          { label: 'جميع الصفوف (3–8)', sub: 'رياضيات ولغة مجتمعة', schoolSD: 0.066, studentSD: 0.030, months: '~شهر تعلم (تقدير)', color: 'teal', div: false },
-          { label: 'الرياضيات (3–8)', sub: 'بعد عامين', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false },
-          { label: 'اللغة / الإنجليزية (3–8)', sub: 'بعد عامين', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true },
-          { label: 'الإعدادية (6–8) — عام', sub: 'ضعف الأثر العام', schoolSD: 0.136, studentSD: 0.061, months: '~شهران تعلم (تقدير)', color: 'amber', div: false },
-          { label: 'الإعدادية — رياضيات', sub: 'الصفوف 6–8', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false },
-          { label: 'الإعدادية — لغة', sub: 'الصفوف 6–8', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true },
-          { label: 'الابتدائية (3–5)', sub: 'رياضيات ولغة مجتمعة', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false }
+          { label: 'جميع الصفوف (3–8)', sub: 'رياضيات ولغة مجتمعة', schoolSD: 0.066, studentSD: 0.030, months: '~شهر تعلم (تقدير)', color: 'teal', div: false, help: 'allGain' },
+          { label: 'الرياضيات (3–8)', sub: 'بعد عامين', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false, help: 'subjGain' },
+          { label: 'اللغة / الإنجليزية (3–8)', sub: 'بعد عامين', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true, help: 'subjGain' },
+          { label: 'الإعدادية (6–8) — عام', sub: 'ضعف الأثر العام', schoolSD: 0.136, studentSD: 0.061, months: '~شهران تعلم (تقدير)', color: 'amber', div: false, help: 'midGain' },
+          { label: 'الإعدادية — رياضيات', sub: 'الصفوف 6–8', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false, help: 'subjGain' },
+          { label: 'الإعدادية — لغة', sub: 'الصفوف 6–8', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true, help: 'subjGain' },
+          { label: 'الابتدائية (3–5)', sub: 'رياضيات ولغة مجتمعة', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false, help: 'allGain' }
+        ],
+        benchmarks: [
+          { name: 'AI للمعلمين (إعدادية، عامان)', ratio: '0.061 SD طالب', pct: 100, color: 'teal', help: 'midGain' },
+          { name: 'دروس إلكترونية جاهزة', ratio: 'مماثل (~0.06 SD)', pct: 95, color: 'amber', help: '' },
+          { name: '$1,000/طالب/سنة × 4 سنوات', ratio: 'قرابة الضعف', pct: 52, color: 'slate', help: 'bench2x' },
+          { name: 'أنظمة اختيار المدارس المنسقة', ratio: '3×+ مع AI', pct: 31, color: 'slate', help: '' },
+          { name: 'سندات وتمويل المباني المدرسية', ratio: '4×+ مع AI', pct: 23, color: 'slate', help: '' }
         ],
         benchmarks: [
           { name: 'AI للمعلمين (إعدادية، عامان)', ratio: '0.061 SD طالب', pct: 100, color: 'teal' },
@@ -1801,20 +2020,25 @@
           { title: 'تخطيط الدروس', teachers: 38.6, convs: 20.6 }
         ],
         subs: [
-          { name: 'المنصات المتخصصة (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true },
-          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false },
-          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false }
+          { name: 'المنصات المتخصصة (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true, help: 'subSurge' },
+          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false, help: 'subSurge' },
+          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false, help: 'subSurge' }
         ],
         mechs: [
-          { title: 'التعليم المتمايز', stat: '+4.9 نقطة | −9.1 "لا تغيير"', body: 'يكيف المعلمون المواد عبر المحادثة المباشرة، وتُبلّغ الإدارات عن زيادة التعليم في مجموعات صغيرة.' },
-          { title: 'التطوير المهني والدعم', stat: '+16.4 نقطة تدريب | +13.6 تشجيع', body: 'تربط المناطق المتبنية المنصات بالتدريب والتشجيع القيادي، وهو ما يرتبط إيجابياً بمكاسب أكبر.' },
-          { title: 'انخفاض تسرب المعلمين', stat: '−1.6 نقطة مئوية في الدوران', body: 'تُظهر سجلات 8 ولايات انخفاضاً نسبياً بنحو 7%–9% في دوران المعلمين بعد التبني.' }
+          { title: 'التعليم المتمايز', stat: '+4.9 نقطة | −9.1 "لا تغيير"', body: 'يكيف المعلمون المواد عبر المحادثة المباشرة، وتُبلّغ الإدارات عن زيادة التعليم في مجموعات صغيرة.', help: '' },
+          { title: 'التطوير المهني والدعم', stat: '+16.4 نقطة تدريب | +13.6 تشجيع', body: 'تربط المناطق المتبنية المنصات بالتدريب والتشجيع القيادي، وهو ما يرتبط إيجابياً بمكاسب أكبر.', help: '' },
+          { title: 'انخفاض تسرب المعلمين', stat: '−1.6 نقطة مئوية في الدوران', body: 'تُظهر سجلات 8 ولايات انخفاضاً نسبياً بنحو 7%–9% في دوران المعلمين بعد التبني.', help: 'turnover' }
         ]
       }
     };
 
     let currentLang = 'he';
     let currentScale = 'school';
+
+    function helpBtnHtml(key) {
+      if (!key) return '';
+      return `<button type="button" class="help-icon" data-help="${key}" aria-label="Explanation">?</button>`;
+    }
 
     function renderDynamicCharts() {
       const t = i18n[currentLang];
@@ -1835,7 +2059,7 @@
               <div class="bar-fill ${item.color}" style="width: ${pct}%;"></div>
             </div>
             <div class="chart-value">
-              +${val.toFixed(3)}
+              <span class="chart-value-main">+${val.toFixed(3)} ${helpBtnHtml(item.help)}</span>
               <small>${subText}</small>
             </div>
           </div>
@@ -1848,7 +2072,7 @@
         <div>
           <div class="bench-top">
             <span class="bench-name">${b.name}</span>
-            <span class="bench-ratio ${b.color === 'amber' ? 'amber' : ''}">${b.ratio}</span>
+            <span class="bench-ratio ${b.color === 'amber' ? 'amber' : ''}">${b.ratio} ${helpBtnHtml(b.help)}</span>
           </div>
           <div class="bar-track" style="height: 20px;">
             <div class="bar-fill ${b.color}" style="width: ${b.pct}%;"></div>
@@ -1878,7 +2102,7 @@
         <div class="sub-row">
           <div class="sub-head">
             <span class="sub-name">${s.name}</span>
-            <span class="delta-pill ${s.up ? 'up' : 'down'}">${s.delta} ${t.ppUnit}</span>
+            <span class="delta-pill ${s.up ? 'up' : 'down'}">${s.delta} ${t.ppUnit} ${helpBtnHtml(s.help)}</span>
           </div>
           <div class="sub-bar-line">
             <span>${t.compLbl}</span>
@@ -1897,7 +2121,7 @@
       document.getElementById('mechGrid').innerHTML = t.mechs.map(m => `
         <article class="mech-card">
           <h3>${m.title}</h3>
-          <span class="mech-stat">${m.stat}</span>
+          <span class="mech-stat">${m.stat} ${helpBtnHtml(m.help)}</span>
           <p>${m.body}</p>
         </article>
       `).join('');
@@ -1981,8 +2205,40 @@
     aboutModal.addEventListener('click', e => {
       if (e.target === aboutModal) aboutModal.classList.remove('open');
     });
+
+    // Info / Help modal (event delegation for static + dynamic (?) buttons)
+    const infoModal = document.getElementById('infoModal');
+    const closeInfoBtn = document.getElementById('closeInfoBtn');
+    const infoTitle = document.getElementById('infoTitle');
+    const infoMeasures = document.getElementById('infoMeasures');
+    const infoMeaning = document.getElementById('infoMeaning');
+
+    function openInfoModal(topicKey) {
+      const topic = i18n[currentLang].helpTopics[topicKey];
+      if (!topic) return;
+      infoTitle.textContent = topic.title;
+      infoMeasures.textContent = topic.measures;
+      infoMeaning.textContent = topic.meaning;
+      infoModal.classList.add('open');
+    }
+
+    document.addEventListener('click', e => {
+      const helpBtn = e.target.closest('[data-help]');
+      if (helpBtn) {
+        openInfoModal(helpBtn.dataset.help);
+      }
+    });
+
+    closeInfoBtn.addEventListener('click', () => infoModal.classList.remove('open'));
+    infoModal.addEventListener('click', e => {
+      if (e.target === infoModal) infoModal.classList.remove('open');
+    });
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') aboutModal.classList.remove('open');
+      if (e.key === 'Escape') {
+        aboutModal.classList.remove('open');
+        infoModal.classList.remove('open');
+      }
     });
 
     // Initial render
