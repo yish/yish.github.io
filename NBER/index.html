@@ -1,45 +1,141 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>בינה מלאכותית יוצרת בידי מורים | ממצאי מחקר NBER 36146</title>
+  <title>בינה מלאכותית יוצרת בידי מורים | NBER 36146</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Cairo:wght@400;600;700;800&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* Reset & Design Tokens */
-    :root {
-      --navy-950: #0b1120;
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --navy-700: #1e3a8a;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
+    /* ============================================================
+       Design Tokens & Themes (Light / Dark / Pastel)
+       ============================================================ */
+    :root,
+    [data-theme="light"] {
       --bg-page: #f8fafc;
-      --white: #ffffff;
-      --teal-600: #0d9488;
-      --teal-500: #14b8a6;
-      --teal-100: #ccfbf1;
-      --teal-50: #f0fdfa;
-      --amber-600: #d97706;
-      --amber-500: #f59e0b;
-      --amber-100: #fef3c7;
-      --amber-50: #fffbeb;
-      --rose-600: #e11d48;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-topbar: rgba(15, 23, 42, 0.94);
+      --topbar-text: #f1f5f9;
+      --topbar-border: rgba(255, 255, 255, 0.12);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #f0fdfa;
+      --accent-teal-border: #99f6e4;
+      --accent-teal-pill: #ccfbf1;
+      --accent-teal-pill-text: #0f766e;
+      --accent-navy: #1e3a8a;
+      --accent-navy-soft: #eff6ff;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --accent-amber-pill: #fef3c7;
+      --accent-amber-pill-text: #b45309;
+      --accent-rose-pill: #ffe4e6;
+      --accent-rose-pill-text: #be123c;
+      --hero-bg: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #172554 100%);
+      --hero-text: #ffffff;
+      --hero-sub: #cbd5e1;
+      --hero-muted: #94a3b8;
+      --cost-card-bg: linear-gradient(145deg, #0f172a, #1e3a8a);
+      --cost-card-text: #ffffff;
+      --israel-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      --footer-bg: #0b1120;
+      --footer-text: #94a3b8;
+      --bar-track: #e2e8f0;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
       --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
-      --max-w: 1120px;
+      --modal-overlay: rgba(11, 17, 32, 0.65);
     }
 
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-topbar: rgba(2, 6, 23, 0.94);
+      --topbar-text: #e2e8f0;
+      --topbar-border: rgba(148, 163, 184, 0.18);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2937;
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.12);
+      --accent-teal-border: rgba(20, 184, 166, 0.35);
+      --accent-teal-pill: rgba(20, 184, 166, 0.2);
+      --accent-teal-pill-text: #5eead4;
+      --accent-navy: #3b82f6;
+      --accent-navy-soft: rgba(59, 130, 246, 0.12);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.12);
+      --accent-amber-border: rgba(245, 158, 11, 0.35);
+      --accent-amber-pill: rgba(245, 158, 11, 0.2);
+      --accent-amber-pill-text: #fcd34d;
+      --accent-rose-pill: rgba(244, 63, 94, 0.2);
+      --accent-rose-pill-text: #fda4af;
+      --hero-bg: linear-gradient(135deg, #020617 0%, #0b1120 55%, #172554 100%);
+      --hero-text: #f8fafc;
+      --hero-sub: #cbd5e1;
+      --hero-muted: #94a3b8;
+      --cost-card-bg: linear-gradient(145deg, #0f172a, #1e3a8a);
+      --cost-card-text: #f8fafc;
+      --israel-bg: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      --footer-bg: #020617;
+      --footer-text: #94a3b8;
+      --bar-track: #1f2937;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+      --modal-overlay: rgba(2, 6, 23, 0.8);
+    }
+
+    [data-theme="pastel"] {
+      --bg-page: #fdf8f5;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f5eef8;
+      --bg-topbar: rgba(74, 59, 92, 0.94);
+      --topbar-text: #fdf8f5;
+      --topbar-border: rgba(255, 255, 255, 0.16);
+      --text-primary: #2e294e;
+      --text-secondary: #4a4469;
+      --text-muted: #706a8a;
+      --border-color: #e6dce8;
+      --accent-teal: #2a9d8f;
+      --accent-teal-soft: #eef8f6;
+      --accent-teal-border: #a7dbd4;
+      --accent-teal-pill: #d4f1ec;
+      --accent-teal-pill-text: #1b6f65;
+      --accent-navy: #5c6bc0;
+      --accent-navy-soft: #f0f1fa;
+      --accent-amber: #d9822b;
+      --accent-amber-soft: #fff6eb;
+      --accent-amber-border: #f7d5ad;
+      --accent-amber-pill: #fde8cd;
+      --accent-amber-pill-text: #a35a13;
+      --accent-rose-pill: #fce4ec;
+      --accent-rose-pill-text: #ad1457;
+      --hero-bg: linear-gradient(135deg, #3c335e 0%, #4e4273 55%, #3d6b78 100%);
+      --hero-text: #fffdf9;
+      --hero-sub: #ede7f6;
+      --hero-muted: #d1c4e9;
+      --cost-card-bg: linear-gradient(145deg, #4e4273, #3d6b78);
+      --cost-card-text: #fffdf9;
+      --israel-bg: linear-gradient(135deg, #3c335e 0%, #3d6b78 100%);
+      --footer-bg: #2e294e;
+      --footer-text: #d1c4e9;
+      --bar-track: #ece4f0;
+      --shadow-sm: 0 2px 6px rgba(46, 41, 78, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(46, 41, 78, 0.1);
+      --shadow-lg: 0 20px 40px -12px rgba(46, 41, 78, 0.16);
+      --modal-overlay: rgba(46, 41, 78, 0.55);
+    }
+
+    /* Reset & Base */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -51,27 +147,37 @@
     }
 
     body {
-      font-family: 'Heebo', 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Heebo', 'Assistant', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: var(--bg-page);
-      color: var(--navy-900);
+      color: var(--text-primary);
       line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Typography Helpers */
+    html[lang="ar"] body {
+      font-family: 'Cairo', 'Heebo', sans-serif;
+    }
+
     .container {
       width: 100%;
-      max-width: var(--max-w);
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
 
     .section {
-      padding: 4rem 0;
+      padding: 3.75rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .section-header {
-      margin-bottom: 2rem;
+      margin-bottom: 1.85rem;
     }
 
     .section-kicker {
@@ -79,53 +185,54 @@
       align-items: center;
       gap: 0.4rem;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--teal-600);
+      color: var(--accent-teal);
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .section-title {
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-primary);
       line-height: 1.25;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .section-desc {
       font-size: 1.02rem;
-      color: var(--slate-600);
-      max-width: 72ch;
+      color: var(--text-secondary);
+      max-width: 74ch;
     }
 
-    /* Sticky Top Nav */
+    /* Sticky Top Toolbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
+      z-index: 50;
+      background: var(--bg-topbar);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--topbar-border);
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 0.7rem 1.25rem;
-      max-width: var(--max-w);
+      gap: 0.85rem;
+      padding: 0.65rem 1.25rem;
+      max-width: 1140px;
       margin: 0 auto;
+      flex-wrap: wrap;
     }
 
     .topbar-brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      color: var(--white);
-      font-weight: 700;
+      gap: 0.55rem;
+      color: var(--topbar-text);
+      font-weight: 800;
       font-size: 0.92rem;
       white-space: nowrap;
     }
@@ -134,173 +241,194 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--teal-500);
-      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
+      background: var(--accent-teal);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25);
     }
 
-    .topbar-nav {
+    .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
-    .topbar-nav::-webkit-scrollbar {
-      display: none;
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 0.2rem;
+      gap: 0.15rem;
     }
 
-    .topbar-nav a {
-      color: var(--slate-200);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 500;
+    .ctrl-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.82);
+      background: transparent;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
       white-space: nowrap;
-      transition: color 0.2s ease;
     }
 
-    .topbar-nav a:hover {
-      color: var(--teal-500);
+    .ctrl-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
     }
 
-    /* Hero Section */
+    .ctrl-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent-teal);
+      border: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .about-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, #172554 100%);
-      color: var(--white);
-      padding: 4.5rem 0 4rem;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 4rem 0 3.5rem;
+      border-bottom: 4px solid var(--accent-teal);
       overflow: hidden;
-      border-bottom: 4px solid var(--teal-600);
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(217, 119, 6, 0.14), transparent 38%);
-      pointer-events: none;
     }
 
     .hero-grid {
-      position: relative;
       display: grid;
-      grid-template-columns: 1.45fr 0.9fr;
-      gap: 2.5rem;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 2.25rem;
       align-items: center;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e2e8f0;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--hero-text);
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-size: clamp(1.95rem, 4.2vw, 2.95rem);
       font-weight: 900;
-      line-height: 1.16;
-      letter-spacing: -0.015em;
-      margin-bottom: 1rem;
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
     }
 
     .hero-subtitle {
-      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
-      color: #cbd5e1;
-      line-height: 1.6;
-      margin-bottom: 1.25rem;
-      max-width: 58ch;
+      font-size: clamp(1.02rem, 1.75vw, 1.18rem);
+      color: var(--hero-sub);
+      margin-bottom: 1.1rem;
+      max-width: 60ch;
     }
 
     .hero-authors {
       font-size: 0.92rem;
-      color: #94a3b8;
-      margin-bottom: 1.75rem;
+      color: var(--hero-muted);
+      margin-bottom: 1.65rem;
     }
 
     .hero-authors strong {
-      color: #e2e8f0;
-      font-weight: 600;
+      color: var(--hero-text);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.75rem;
       align-items: center;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--teal-600);
-      color: var(--white);
+      gap: 0.45rem;
+      background: var(--accent-teal);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.8rem 1.4rem;
-      border-radius: var(--radius-sm);
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: var(--teal-500);
       transform: translateY(-2px);
+      opacity: 0.95;
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      padding: 0.8rem 1.25rem;
-      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.2rem;
+      border-radius: 8px;
       transition: background 0.2s ease;
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Hero Summary Stat Card */
     .hero-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 1.45rem;
       backdrop-filter: blur(8px);
     }
 
     .hero-card-label {
       font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--teal-500);
-      margin-bottom: 1rem;
-      letter-spacing: 0.03em;
+      font-weight: 800;
+      color: #5eead4;
+      margin-bottom: 0.9rem;
     }
 
     .hero-stat-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .hero-stat-row:last-child {
@@ -309,218 +437,291 @@
     }
 
     .hero-stat-value {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 900;
-      color: var(--white);
       line-height: 1;
+      white-space: nowrap;
     }
 
-    .hero-stat-value.amber {
-      color: var(--amber-500);
-    }
-
-    .hero-stat-value.teal {
-      color: #2dd4bf;
-    }
+    .hero-stat-value.teal { color: #5eead4; }
+    .hero-stat-value.amber { color: #fcd34d; }
 
     .hero-stat-desc {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      text-align: right;
+      font-size: 0.86rem;
+      color: var(--hero-sub);
     }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.15rem;
-      margin-bottom: 1.5rem;
+    /* TL;DR Section */
+    .tldr-section {
+      padding: 2.5rem 0 1.25rem;
     }
 
-    .kpi-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-top: 3px solid var(--navy-700);
-      border-radius: var(--radius-md);
-      padding: 1.35rem 1.2rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-3px);
+    .tldr-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-amber);
+      border-radius: 18px;
+      padding: 1.85rem;
       box-shadow: var(--shadow-md);
     }
 
-    .kpi-card.teal {
-      border-top-color: var(--teal-600);
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.75rem;
+      margin-top: 1.25rem;
     }
 
-    .kpi-card.amber {
-      border-top-color: var(--amber-600);
+    .tldr-col-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
+
+    .tldr-col-title.amber {
+      color: var(--accent-amber);
+    }
+
+    .tldr-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .tldr-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .tldr-bullet {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--accent-teal-pill);
+      color: var(--accent-teal-pill-text);
+      margin-top: 2px;
+    }
+
+    .tldr-directives {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .directive-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+    }
+
+    .directive-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      margin-bottom: 0.2rem;
+    }
+
+    .directive-box h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .directive-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Cards & KPIs */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-navy);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease;
+    }
+
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-card.teal { border-top-color: var(--accent-teal); }
+    .kpi-card.amber { border-top-color: var(--accent-amber); }
 
     .kpi-number {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 900;
-      color: var(--navy-900);
+      color: var(--text-primary);
       line-height: 1.1;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .kpi-label {
       font-size: 0.92rem;
       font-weight: 700;
-      color: var(--slate-700);
-      margin-bottom: 0.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
     }
 
     .kpi-sub {
       font-size: 0.82rem;
-      color: var(--slate-500);
+      color: var(--text-muted);
       line-height: 1.4;
     }
 
-    /* Card Surface */
-    .card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Methodology Box */
     .method-grid {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
-      gap: 1.25rem;
+      gap: 1.2rem;
       align-items: stretch;
     }
 
     .method-toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      color: var(--navy-900);
+      gap: 0.4rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 0.5rem 0.9rem;
-      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
       cursor: pointer;
       margin-top: 0.9rem;
-      transition: background 0.2s ease;
-    }
-
-    .method-toggle-btn:hover {
-      background: var(--slate-200);
     }
 
     .method-details {
       display: none;
-      margin-top: 0.9rem;
-      padding-top: 0.9rem;
-      border-top: 1px dashed var(--slate-200);
-      font-size: 0.92rem;
-      color: var(--slate-600);
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
     }
 
-    .method-details.open {
-      display: block;
-    }
+    .method-details.open { display: block; }
 
     .callout {
-      border-radius: var(--radius-md);
-      padding: 1.35rem 1.4rem;
+      border-radius: 12px;
+      padding: 1.2rem 1.3rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     .callout.teal {
-      background: var(--teal-50);
-      border: 1px solid #99f6e4;
-      border-right: 4px solid var(--teal-600);
+      background: var(--accent-teal-soft);
+      border: 1px solid var(--accent-teal-border);
+      border-inline-start: 4px solid var(--accent-teal);
     }
 
     .callout.amber {
-      background: var(--amber-50);
-      border: 1px solid #fde68a;
-      border-right: 4px solid var(--amber-600);
+      background: var(--accent-amber-soft);
+      border: 1px solid var(--accent-amber-border);
+      border-inline-start: 4px solid var(--accent-amber);
     }
 
     .callout-title {
       font-size: 0.9rem;
       font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
     }
 
     .callout p {
-      font-size: 0.94rem;
-      color: var(--slate-700);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
       line-height: 1.55;
     }
 
-    /* Interactive Toggle Switch */
+    /* Interactive Segmented Toggle */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
     }
 
     .segmented {
       display: inline-flex;
-      background: var(--slate-100);
-      padding: 0.3rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface-alt);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
     }
 
     .seg-btn {
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--slate-600);
+      color: var(--text-muted);
       background: transparent;
       border: none;
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 7px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .seg-btn.active {
-      background: var(--white);
-      color: var(--navy-900);
+      background: var(--bg-surface);
+      color: var(--text-primary);
       box-shadow: var(--shadow-sm);
     }
 
-    /* Achievement Bar Chart */
+    /* Bars */
     .chart-list {
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.1rem;
     }
 
     .chart-row {
       display: grid;
-      grid-template-columns: 205px 1fr 125px;
+      grid-template-columns: 220px 1fr 145px;
       gap: 1rem;
       align-items: center;
-      position: relative;
     }
 
     .chart-label {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--navy-900);
+      color: var(--text-primary);
       display: flex;
       flex-direction: column;
     }
@@ -528,88 +729,69 @@
     .chart-label small {
       font-size: 0.78rem;
       font-weight: 500;
-      color: var(--slate-500);
+      color: var(--text-muted);
     }
 
     .bar-track {
-      height: 30px;
-      background: var(--slate-100);
+      height: 26px;
+      background: var(--bar-track);
       border-radius: 999px;
       overflow: hidden;
-      position: relative;
     }
 
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      align-items: center;
-      padding-right: 0.75rem;
-      color: var(--white);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .bar-fill.teal {
-      background: linear-gradient(90deg, #0f766e, #14b8a6);
-    }
-
-    .bar-fill.navy {
-      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
-    }
-
-    .bar-fill.amber {
-      background: linear-gradient(90deg, #b45309, #f59e0b);
-    }
-
-    .bar-fill.slate {
-      background: linear-gradient(90deg, #475569, #64748b);
-    }
+    .bar-fill.teal { background: linear-gradient(90deg, #0f766e, #14b8a6); }
+    .bar-fill.navy { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
+    .bar-fill.amber { background: linear-gradient(90deg, #b45309, #f59e0b); }
+    .bar-fill.slate { background: linear-gradient(90deg, #475569, #64748b); }
 
     .chart-value {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      color: var(--navy-900);
-      text-align: left;
+      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      text-align: end;
     }
 
     .chart-value small {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      color: var(--slate-500);
+      color: var(--text-muted);
     }
 
     .chart-divider {
-      border-top: 1px dashed var(--slate-200);
-      margin: 0.4rem 0;
+      border-top: 1px dashed var(--border-color);
+      margin: 0.25rem 0;
     }
 
     .footnote {
       font-size: 0.82rem;
-      color: var(--slate-500);
-      margin-top: 1.25rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--slate-200);
+      color: var(--text-muted);
+      margin-top: 1.2rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
       line-height: 1.5;
     }
 
-    /* Cost-Effectiveness Section */
+    /* Cost-Effectiveness */
     .cost-hero {
       display: grid;
       grid-template-columns: 0.85fr 1.55fr;
-      gap: 1.5rem;
+      gap: 1.4rem;
       align-items: stretch;
     }
 
     .cost-badge-card {
-      background: linear-gradient(145deg, var(--navy-900), var(--navy-700));
-      color: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.75rem;
+      background: var(--cost-card-bg);
+      color: var(--cost-card-text);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -617,50 +799,26 @@
       box-shadow: var(--shadow-md);
     }
 
-    .cost-badge-eyebrow {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #5eead4;
-      margin-bottom: 0.6rem;
-    }
-
     .cost-big {
-      font-size: 3.1rem;
+      font-size: 3rem;
       font-weight: 900;
       line-height: 1.05;
-      margin-bottom: 0.35rem;
-    }
-
-    .cost-unit {
-      font-size: 1rem;
-      color: #cbd5e1;
-      margin-bottom: 1.25rem;
+      margin: 0.35rem 0;
     }
 
     .cost-subbox {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 0.85rem;
       font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .cost-subbox strong {
-      color: #fcd34d;
-      font-size: 1.05rem;
+      margin-top: 1.15rem;
     }
 
     .bench-list {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
-    }
-
-    .bench-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      gap: 1rem;
     }
 
     .bench-top {
@@ -668,293 +826,159 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 0.75rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
     }
 
-    .bench-name {
-      font-weight: 700;
-      color: var(--navy-900);
-    }
-
-    .bench-ratio {
-      font-weight: 800;
-      color: var(--teal-600);
-      white-space: nowrap;
-    }
-
-    .bench-ratio.amber {
-      color: var(--amber-600);
-    }
+    .bench-name { font-weight: 700; color: var(--text-primary); }
+    .bench-ratio { font-weight: 800; color: var(--accent-teal); white-space: nowrap; }
+    .bench-ratio.amber { color: var(--accent-amber); }
 
     /* Tabs */
     .tabs-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      border-bottom: 2px solid var(--slate-200);
-      margin-bottom: 1.5rem;
+      gap: 0.35rem;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 1.4rem;
     }
 
     .tab-btn {
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 700;
-      color: var(--slate-500);
+      color: var(--text-muted);
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.1rem;
       margin-bottom: -2px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--navy-900);
-    }
-
+    .tab-btn:hover { color: var(--text-primary); }
     .tab-btn.active {
-      color: var(--navy-700);
-      border-bottom-color: var(--teal-600);
+      color: var(--accent-teal);
+      border-bottom-color: var(--accent-teal);
     }
 
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Usage Dual Bars */
     .usage-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
+      gap: 1rem;
     }
 
     .usage-item {
-      background: var(--bg-page);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      padding: 1.1rem 1.2rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
     }
 
     .usage-item-title {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
     }
 
     .mini-bar-row {
       display: grid;
-      grid-template-columns: 70px 1fr 48px;
+      grid-template-columns: 78px 1fr 48px;
       gap: 0.6rem;
       align-items: center;
       font-size: 0.8rem;
-      color: var(--slate-600);
-      margin-bottom: 0.4rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
     }
 
-    .mini-bar-row:last-child {
-      margin-bottom: 0;
-    }
+    .mini-bar-row:last-child { margin-bottom: 0; }
+    .mini-track { height: 10px; background: var(--bar-track); border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; }
+    .mini-fill.teal { background: var(--accent-teal); }
+    .mini-fill.navy { background: var(--accent-navy); }
 
-    .mini-track {
-      height: 10px;
-      background: var(--slate-200);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .mini-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-
-    .mini-fill.teal { background: var(--teal-600); }
-    .mini-fill.navy { background: var(--navy-700); }
-
-    /* Substitution Chart */
-    .sub-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.3rem;
-    }
+    .sub-grid { display: flex; flex-direction: column; gap: 1.1rem; }
 
     .sub-row {
-      background: var(--bg-page);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      padding: 1.1rem 1.25rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
     }
 
     .sub-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.7rem;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin-bottom: 0.65rem;
     }
 
-    .sub-name {
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--navy-900);
-    }
+    .sub-name { font-weight: 800; font-size: 0.98rem; color: var(--text-primary); }
 
     .delta-pill {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
     }
-
-    .delta-pill.up {
-      background: var(--teal-100);
-      color: #0f766e;
-    }
-
-    .delta-pill.down {
-      background: #ffe4e6;
-      color: #be123c;
-    }
-
-    .sub-bar-pair {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+    .delta-pill.up { background: var(--accent-teal-pill); color: var(--accent-teal-pill-text); }
+    .delta-pill.down { background: var(--accent-rose-pill); color: var(--accent-rose-pill-text); }
 
     .sub-bar-line {
       display: grid;
-      grid-template-columns: 110px 1fr 56px;
-      gap: 0.75rem;
+      grid-template-columns: 125px 1fr 56px;
+      gap: 0.7rem;
       align-items: center;
-      font-size: 0.83rem;
-      color: var(--slate-600);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
     }
 
-    /* Mechanisms 3-Card Grid */
     .mech-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
+      gap: 1.15rem;
     }
 
     .mech-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .mech-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-    }
-
-    .mech-icon.teal { background: var(--teal-100); color: var(--teal-600); }
-    .mech-icon.amber { background: var(--amber-100); color: var(--amber-600); }
-    .mech-icon.navy { background: #dbeafe; color: var(--navy-700); }
-
-    .mech-card h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 0.5rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.35rem;
     }
 
     .mech-stat {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      color: var(--teal-600);
-      background: var(--teal-50);
+      background: var(--accent-teal-pill);
+      color: var(--accent-teal-pill-text);
       padding: 0.2rem 0.6rem;
       border-radius: 6px;
-      margin-bottom: 0.7rem;
+      margin: 0.5rem 0 0.65rem;
     }
 
-    .mech-card p {
-      font-size: 0.92rem;
-      color: var(--slate-600);
-      line-height: 1.6;
-    }
-
-    /* Israel Policy Box */
-    .israel-box {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem 2rem;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .israel-box h3 {
-      font-size: 1.45rem;
-      font-weight: 900;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .takeaway-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .takeaway-item {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-    }
-
-    .takeaway-num {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #5eead4;
-      margin-bottom: 0.35rem;
-    }
-
-    .takeaway-item h4 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      margin-bottom: 0.45rem;
-      color: var(--white);
-    }
-
-    .takeaway-item p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      line-height: 1.55;
-    }
+    .mech-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--text-primary); }
+    .mech-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
 
     /* Footer */
     footer {
-      background: var(--navy-950);
-      color: #94a3b8;
-      padding: 2.5rem 0;
-      font-size: 0.88rem;
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2.25rem 0;
+      font-size: 0.87rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -966,88 +990,145 @@
       gap: 1rem;
     }
 
-    footer a {
-      color: #5eead4;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
 
     .disclaimer-pill {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
     }
 
+    /* About Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      inset-inline-end: 1rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-dialog h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      padding-inline-end: 2rem;
+    }
+
+    .modal-dialog p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent-teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .modal-link:hover { text-decoration: underline; }
+
     /* Responsive */
     @media (max-width: 960px) {
       .hero-grid,
+      .tldr-grid,
       .method-grid,
       .cost-hero,
-      .mech-grid,
-      .takeaway-list {
+      .mech-grid {
         grid-template-columns: 1fr;
       }
-
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .usage-grid {
-        grid-template-columns: 1fr;
-      }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .usage-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .section {
-        padding: 3rem 0;
-      }
-
-      .kpi-grid {
+      .kpi-grid,
+      .tldr-directives {
         grid-template-columns: 1fr;
       }
-
       .chart-row {
         grid-template-columns: 1fr;
         gap: 0.35rem;
       }
-
-      .chart-value {
-        text-align: right;
-      }
-
-      .sub-bar-line {
-        grid-template-columns: 90px 1fr 48px;
-      }
-
-      .israel-box {
-        padding: 1.5rem 1.25rem;
-      }
+      .chart-value { text-align: start; }
+      .sub-bar-line { grid-template-columns: 95px 1fr 48px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="topbar" aria-label="ניווט ראשי">
+  <!-- Top Toolbar -->
+  <nav class="topbar" aria-label="Toolbar">
     <div class="topbar-inner">
       <div class="topbar-brand">
         <span class="topbar-dot"></span>
-        <span>תדריך מדיניות | NBER 36146</span>
+        <span data-i18n="brand">תדריך מדיניות | NBER 36146</span>
       </div>
-      <div class="topbar-nav">
-        <a href="#scale">היקף ומתודולוגיה</a>
-        <a href="#findings">ממצאים והישגים</a>
-        <a href="#cost">עלות-תועלת</a>
-        <a href="#usage">דפוסי שימוש</a>
-        <a href="#mechanisms">מנגנונים ומשמעות לישראל</a>
+
+      <div class="topbar-controls">
+        <!-- Language Selector -->
+        <div class="ctrl-group" role="group" aria-label="Language selector">
+          <button type="button" class="ctrl-btn active" data-lang="he">עברית</button>
+          <button type="button" class="ctrl-btn" data-lang="en">English</button>
+          <button type="button" class="ctrl-btn" data-lang="ar">العربية</button>
+        </div>
+
+        <!-- Theme Selector -->
+        <div class="ctrl-group" role="group" aria-label="Display mode selector">
+          <button type="button" class="ctrl-btn active" data-theme-btn="light" data-i18n="themeLight">בהיר</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="dark" data-i18n="themeDark">כהה</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="pastel" data-i18n="themePastel">פסטל</button>
+        </div>
+
+        <!-- About Button -->
+        <button type="button" class="about-btn" id="openAboutBtn" data-i18n="aboutBtn">אודות</button>
       </div>
     </div>
   </nav>
@@ -1056,36 +1137,37 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-badge">נייר עבודה NBER מס' 36146 &nbsp;|&nbsp; דצמבר 2026</div>
-        <h1>בינה מלאכותית יוצרת בידי מורים: מה אומרות הראיות הלאומיות?</h1>
-        <p class="hero-subtitle">
+        <div class="hero-badge" data-i18n="heroBadge">נייר עבודה NBER מס' 36146 • דצמבר 2026</div>
+        <h1 data-i18n="heroTitle">בינה מלאכותית יוצרת בידי מורים: מה אומרות הראיות הלאומיות?</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
           המחקר המקיף הראשון בארה״ב הבוחן את ההשפעה של אימוץ מוסדי של פלטפורמות AI למורים על הישגי תלמידים במתמטיקה ובשפה.
         </p>
         <p class="hero-authors">
-          מאת: <strong>כריסטופר קמפוס, אריק צ׳ין, ריאן לי וג׳ון סינגלטון</strong>
+          <span data-i18n="authorsLabel">מאת:</span>
+          <strong>Christopher Campos, Eric Chyn, Ryan Lee &amp; John Singleton</strong>
         </p>
         <div class="hero-actions">
-          <a class="btn-primary" href="https://www.nber.org/papers/w36146" target="_blank" rel="noopener noreferrer">
-            לצפייה במאמר המלא באתר NBER ↗
+          <a class="btn-primary" href="https://www.nber.org/papers/w36146" target="_blank" rel="noopener noreferrer" data-i18n="heroCtaPrimary">
+            למאמר המלא באתר NBER ↗
           </a>
-          <a class="btn-secondary" href="#findings">
-            לממצאים המרכזיים ↓
+          <a class="btn-secondary" href="#tldr" data-i18n="heroCtaSecondary">
+            לשורה התחתונה ↓
           </a>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="תקציר נתוני המחקר">
-        <div class="hero-card-label">בשורה התחתונה (שנתיים לאחר האימוץ)</div>
+      <aside class="hero-card">
+        <div class="hero-card-label" data-i18n="heroCardLabel">תמונת מצב (שנתיים לאחר האימוץ)</div>
         <div class="hero-stat-row">
-          <div class="hero-stat-desc">שיפור ממוצע (ג׳–ח׳)<br /><small>סטיית תקן בית-ספרית</small></div>
+          <div class="hero-stat-desc" data-i18n="heroStat1Desc">שיפור ממוצע (ג׳–ח׳)<br /><small>סטיית תקן בית-ספרית</small></div>
           <div class="hero-stat-value teal">+0.066</div>
         </div>
         <div class="hero-stat-row">
-          <div class="hero-stat-desc">חטיבות ביניים (ו׳–ח׳)<br /><small>השפעה כפולה מהממוצע</small></div>
+          <div class="hero-stat-desc" data-i18n="heroStat2Desc">חטיבות ביניים (ו׳–ח׳)<br /><small>אפקט כפול מהממוצע</small></div>
           <div class="hero-stat-value amber">+0.136</div>
         </div>
         <div class="hero-stat-row">
-          <div class="hero-stat-desc">עלות רישיון שנתית<br /><small>חציון לתלמיד (~$55–$60 למורה)</small></div>
+          <div class="hero-stat-desc" data-i18n="heroStat3Desc">חציון עלות רישיון<br /><small>לתלמיד לשנה (~$55–$60 למורה)</small></div>
           <div class="hero-stat-value">&lt;$4</div>
         </div>
       </aside>
@@ -1093,185 +1175,181 @@
   </header>
 
   <main>
-    <!-- Section 1: Scale & Methodology -->
+    <!-- TL;DR Section -->
+    <section id="tldr" class="tldr-section">
+      <div class="container">
+        <div class="tldr-card">
+          <div class="section-kicker" data-i18n="tldrKicker">TL;DR • תקציר מנהלים</div>
+          <h2 class="section-title" style="margin-bottom: 0.25rem;" data-i18n="tldrTitle">שורה תחתונה והמלצות לפעולה</h2>
+
+          <div class="tldr-grid">
+            <div>
+              <div class="tldr-col-title" data-i18n="tldrInsightsHeading">תובנות מרכזיות</div>
+              <ul class="tldr-list">
+                <li><span class="tldr-bullet">1</span><span data-i18n="tldrInsight1"><strong>השפעה גבוהה ביחס לעלות:</strong> רישיון של פחות מ-$4 לתלמיד/שנה משיג שיפור של +0.066 SD בית-ספרי (+0.030 ברמת תלמיד) תוך שנתיים.</span></li>
+                <li><span class="tldr-bullet">2</span><span data-i18n="tldrInsight2"><strong>חטיבות ביניים מרוויחות הכי הרבה:</strong> +0.136 SD בית-ספרי (+0.061 תלמיד) — פי ~2 מהשפעת תוספת תקציב של $1,000 לתלמיד/שנה למשך 4 שנים.</span></li>
+                <li><span class="tldr-bullet">3</span><span data-i18n="tldrInsight3"><strong>הבחנה קריטית:</strong> בניגוד ל-AI לא מבוקר בידי תלמידים שעלול לפגוע בלמידה, AI המכוון למורים מחזק הישגים.</span></li>
+                <li><span class="tldr-bullet">4</span><span data-i18n="tldrInsight4"><strong>המנגנון המניע:</strong> בידול והתאמת חומרי הוראה + פיתוח מקצועי (PD) ועידוד ארגוני הם המפתחות לתוצאות.</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="tldr-col-title amber" data-i18n="tldrActionsHeading">המלצות לפעולה לקובעי מדיניות</div>
+              <div class="tldr-directives">
+                <div class="directive-box">
+                  <div class="directive-tag">01</div>
+                  <h4 data-i18n="dir1Title">תעדוף AI למורים</h4>
+                  <p data-i18n="dir1Text">לקדם אימוץ מוסדי של כלים למורים במקביל למדיניות מבוקרת ואחראית לשימוש תלמידים.</p>
+                </div>
+                <div class="directive-box">
+                  <div class="directive-tag">02</div>
+                  <h4 data-i18n="dir2Title">חבילת הטמעה מלאה</h4>
+                  <p data-i18n="dir2Text">לקשור כל רישיון לפיתוח מקצועי (PD) מובנה, ליווי פדגוגי ועידוד אקטיבי של הנהלה.</p>
+                </div>
+                <div class="directive-box">
+                  <div class="directive-tag">03</div>
+                  <h4 data-i18n="dir3Title">מיקוד בחטיבות ביניים</h4>
+                  <p data-i18n="dir3Text">להתחיל פיילוטים ממוקדים בכיתות ו׳–ח׳, שבהן צורכי ההוראה המותאמת גבוהים במיוחד.</p>
+                </div>
+                <div class="directive-box">
+                  <div class="directive-tag">04</div>
+                  <h4 data-i18n="dir4Title">מדידה מעבר לרישיונות</h4>
+                  <p data-i18n="dir4Text">לעקוב אחר דפוסי שימוש בפועל ותוצאות למידה — לא רק אחר מספר החשבונות שנרכשו.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scale & Methodology -->
     <section id="scale" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">01 &nbsp;•&nbsp; היקף המחקר והמתודולוגיה</div>
-          <h2 class="section-title">מערך נתונים לאומי בקנה מידה חסר תקדים</h2>
-          <p class="section-desc">
+          <div class="section-kicker" data-i18n="scaleKicker">01 • היקף ומתודולוגיה</div>
+          <h2 class="section-title" data-i18n="scaleTitle">מערך נתונים לאומי בקנה מידה רחב</h2>
+          <p class="section-desc" data-i18n="scaleDesc">
             החוקרים קישרו רשומות רכש ציבוריות (GovSpend) לנתוני הישגים ארציים, לסקר מנהלים מקורי ולנתוני שימוש בפועל מפלטפורמה מובילה.
           </p>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card navy">
+          <div class="kpi-card">
             <div class="kpi-number">36</div>
-            <div class="kpi-label">מדינות בארה״ב</div>
-            <div class="kpi-sub">כיסוי לאומי רחב בנתוני מבחני מדינה (24 עם ציוני סולם ישירים + 12 עם ממוצעים משוחזרים)</div>
+            <div class="kpi-label" data-i18n="kpi1Label">מדינות בארה״ב</div>
+            <div class="kpi-sub" data-i18n="kpi1Sub">נתוני מבחני מדינה (ג׳–ח׳) במתמטיקה ובשפה</div>
           </div>
           <div class="kpi-card teal">
             <div class="kpi-number">5,076</div>
-            <div class="kpi-label">מחוזות חינוך</div>
-            <div class="kpi-sub">מתוכם 353 מחוזות עם רכש מוסדי מאומת של פלטפורמות AI למורים</div>
+            <div class="kpi-label" data-i18n="kpi2Label">מחוזות חינוך</div>
+            <div class="kpi-sub" data-i18n="kpi2Sub">מתוכם 353 מחוזות עם אימוץ מוסדי מאומת</div>
           </div>
           <div class="kpi-card amber">
             <div class="kpi-number">28,313</div>
-            <div class="kpi-label">בתי ספר (ג׳–ח׳)</div>
-            <div class="kpi-sub">מעקב לאורך זמן אחר ציוני מתמטיקה ושפה (אנגלית) לפני ואחרי האימוץ</div>
+            <div class="kpi-label" data-i18n="kpi3Label">בתי ספר</div>
+            <div class="kpi-sub" data-i18n="kpi3Sub">מעקב לפני ואחרי האימוץ המוסדי</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-number">337,826</div>
-            <div class="kpi-label">שיחות מורים–AI</div>
-            <div class="kpi-sub">ניתוח עומק של שיחות אמיתיות + סקר מקורי בקרב 1,054 מנהלי בתי ספר</div>
+            <div class="kpi-label" data-i18n="kpi4Label">שיחות מורים–AI</div>
+            <div class="kpi-sub" data-i18n="kpi4Sub">+ סקר מנהלים מקורי (n=1,054 בתי ספר)</div>
           </div>
         </div>
 
         <div class="method-grid">
           <div class="card">
-            <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.5rem;">שיטת האמידה: הפרש-הפרשים מדורג (Staggered DiD)</h3>
-            <p style="font-size: 0.95rem; color: var(--slate-600);">
-              המחקר מנצל את העיתוי השונה שבו מחוזות חינוך רכשו רישיונות מוסדיים לפלטפורמות ייעודיות למורים (<strong>MagicSchool, Diffit, Brisk, SchoolAI</strong>), ומשווה את השינוי בהישגים <em>בתוך בתי ספר</em> לעומת מחוזות השוואה באותה מדינה.
+            <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 0.45rem;" data-i18n="methodTitle">
+              הפרש-הפרשים מדורג (Staggered DiD)
+            </h3>
+            <p style="font-size: 0.94rem; color: var(--text-secondary);" data-i18n="methodBody">
+              המחקר מנצל את עיתוי הרכש השונה של מחוזות חינוך לפלטפורמות ייעודיות למורים (MagicSchool, Diffit, Brisk, SchoolAI), ומשווה שינויים בהישגים בתוך בתי ספר מול מחוזות השוואה באותה מדינה.
             </p>
             <button type="button" class="method-toggle-btn" id="methodToggle" aria-expanded="false">
-              <span>לפירוט על בדיקות המהימנות</span>
+              <span data-i18n="methodBtn">בדיקות מהימנות</span>
               <span id="methodArrow">▾</span>
             </button>
             <div class="method-details" id="methodDetails">
-              <ul style="padding-right: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem;">
-                <li><strong>מגמות מקבילות לפני האימוץ:</strong> לא נמצאו הבדלים סטטיסטיים במגמות ההישגים של בתי הספר לפני הרכש המוסדי.</li>
-                <li><strong>יציבות מול קבוצות השוואה חלופיות:</strong> התוצאות נשמרות גם בהשוואה למחוזות עם הישגי פתיחה דומים, אזורים גאוגרפיים קרובים או מחוזות שאימצו בשלב מאוחר יותר.</li>
-                <li><strong>מבחני פלצבו:</strong> האפקט המוערך לאחר שנתיים עולה על 93% מ-500 הקצאות פלצבו אקראיות.</li>
+              <ul style="padding-inline-start: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                <li data-i18n="rob1">מגמות מקבילות לפני האימוץ: לא נמצאו פערים מובהקים לפני הרכש.</li>
+                <li data-i18n="rob2">קבוצות השוואה חלופיות: התוצאות יציבות גם בהשוואה למחוזות דומים או מאמצים מאוחרים.</li>
+                <li data-i18n="rob3">מבחני פלצבו: האפקט לאחר שנתיים עולה על 93% מ-500 הקצאות אקראיות.</li>
               </ul>
             </div>
           </div>
 
           <div class="callout teal">
-            <div class="callout-title">הבחנה מתודולוגית קריטית</div>
-            <p>
-              <strong>לא מדובר בהשוואה של "AI מול ללא AI",</strong> אלא באימוץ מוסדי מלווה בהדרכה, אישור פרטיות ותמיכה ארגונית — מול שימוש עצמאי ומבוזר של מורים ב-AI חינמי. משום כך, השיפור שנמצא משקף את התוספת השולית של האימוץ המוסדי מעבר לשימוש הקיים בשטח.
+            <div class="callout-title" data-i18n="calloutTitle">הבחנה מתודולוגית חשובה</div>
+            <p data-i18n="calloutBody">
+              אין זו השוואה של "AI מול ללא AI", אלא אימוץ מוסדי מלווה בהדרכה ומדיניות מול שימוש עצמאי ומבוזר של מורים ב-AI חינמי.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Key Findings -->
-    <section id="findings" class="section" style="background: var(--white); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200);">
+    <!-- Achievement Gains -->
+    <section id="findings" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">02 &nbsp;•&nbsp; הממצאים המרכזיים</div>
-          <h2 class="section-title">שיפור מובהק בהישגים — ובעיקר בחטיבות הביניים</h2>
-          <p class="section-desc">
-            העליות בהישגים מצטברות בהדרגה ומגיעות לשיאן שנתיים לאחר האימוץ המוסדי (אביב שלישי לאחר קבלת הגישה).
+          <div class="section-kicker" data-i18n="findingsKicker">02 • הישגי תלמידים</div>
+          <h2 class="section-title" data-i18n="findingsTitle">שיפור מצטבר — ובולט במיוחד בחטיבות הביניים</h2>
+          <p class="section-desc" data-i18n="findingsDesc">
+            העליות בהישגים מתבטאות במתמטיקה ובשפה ומגיעות לשיאן שנתיים לאחר האימוץ המוסדי.
           </p>
         </div>
 
         <div class="controls-bar">
-          <div style="font-size: 0.9rem; font-weight: 700; color: var(--slate-600);">תצוגת מדד:</div>
-          <div class="segmented" role="tablist" aria-label="בחירת סולם מדידה">
-            <button type="button" class="seg-btn active" data-scale="school" role="tab" aria-selected="true">
-              סטיית תקן בית-ספרית (מדד המאמר)
+          <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-secondary);" data-i18n="scaleToggleLabel">סולם מדידה:</div>
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" data-scale="school" role="tab" aria-selected="true" data-i18n="scaleSchool">
+              סטיית תקן בית-ספרית
             </button>
-            <button type="button" class="seg-btn" data-scale="student" role="tab" aria-selected="false">
-              תרגום לרמת התלמיד (ICC=0.20)
+            <button type="button" class="seg-btn" data-scale="student" role="tab" aria-selected="false" data-i18n="scaleStudent">
+              סטיית תקן ברמת התלמיד (×√0.20)
             </button>
           </div>
         </div>
 
         <div class="card" style="background: var(--bg-page);">
-          <div class="chart-list" id="achievementChart">
-            <!-- Populated cleanly via JS -->
-          </div>
-          <div class="footnote">
-            <strong>הערת תרגום:</strong> המאמר מדווח על סטיות תקן ברמת <em>ממוצע בית הספר</em>. ההמרה לרמת התלמיד מבוצעת לפי נוסחת המאמר (הכפלה בשורש 0.20 ≈ 0.447). ההערכה ב״חודשי לימוד״ היא כלל אצבע חיצוני מקובל בכלכלת חינוך (שנת לימודים ≈ 0.25–0.40 SD ברמת התלמיד) ואינה מחושבת ישירות במאמר.
+          <div class="chart-list" id="achievementChart"></div>
+          <div class="footnote" data-i18n="achievementFootnote">
+            הערת תרגום: הנתונים בחודשי לימוד (~1 חודש בממוצע, ~2 חודשים בחטיבת ביניים לאורך שנתיים) הם הערכת אצבע חיצונית מקובלת בכלכלת חינוך ואינם מדווחים ישירות במאמר.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Cost Effectiveness -->
+    <!-- Cost Effectiveness -->
     <section id="cost" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">03 &nbsp;•&nbsp; עלות-תועלת</div>
-          <h2 class="section-title">תשואה חריגה בהשוואה להשקעות חינוך מוכרות</h2>
-          <p class="section-desc">
-            המאמר משווה את אפקט חטיבות הביניים (+0.061 SD ברמת התלמיד) למחקרים קודמים על התערבויות חינוכיות רחבות היקף.
+          <div class="section-kicker" data-i18n="costKicker">03 • עלות-תועלת</div>
+          <h2 class="section-title" data-i18n="costTitle">תשואה גבוהה ביחס לעלות רישיון נמוכה</h2>
+          <p class="section-desc" data-i18n="costDesc">
+            השוואת אפקט חטיבות הביניים (+0.061 SD ברמת התלמיד) להתערבויות חינוכיות מבוססות.
           </p>
         </div>
 
         <div class="cost-hero">
           <div class="cost-badge-card">
-            <div class="cost-badge-eyebrow">חציון עלות הרישיון השנתית</div>
-            <div class="cost-big">&lt; $4</div>
-            <div class="cost-unit">לתלמיד לשנה ($3.71–$3.82)</div>
-            <div class="cost-subbox">
-              בתרגום לעלות למורה (לפי יחס של ~14.7 תלמידים למורה):<br />
-              <strong>כ-$55–$60 למורה לשנה</strong>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #5eead4;" data-i18n="costEyebrow">חציון עלות רישיון שנתית</div>
+            <div class="cost-big">$3.71–3.82</div>
+            <div style="font-size: 0.96rem; color: #cbd5e1;" data-i18n="costUnit">לתלמיד לשנה (חציון)</div>
+            <div class="cost-subbox" data-i18n="costPerTeacher">
+              כ-<strong>$55–$60 למורה לשנה</strong><br />(לפי יחס ממוצע של 14.7 תלמידים למורה)
             </div>
           </div>
 
           <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 800; margin-bottom: 1.15rem;">
-              אפקט AI למורים בחטיבות ביניים לעומת התערבויות אחרות
+            <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 1.1rem;" data-i18n="benchTitle">
+              השוואה להתערבויות מוכרות (חטיבות ביניים = 0.061 SD תלמיד)
             </h3>
-            <div class="bench-list">
-              <div class="bench-item">
-                <div class="bench-top">
-                  <span class="bench-name">AI למורים (חטיבות ביניים, שנתיים)</span>
-                  <span class="bench-ratio">0.061 SD תלמיד</span>
-                </div>
-                <div class="bar-track" style="height: 22px;">
-                  <div class="bar-fill teal" style="width: 100%;"></div>
-                </div>
-              </div>
-
-              <div class="bench-item">
-                <div class="bench-top">
-                  <span class="bench-name">חומרי הוראה מקוונים מוכנים למתמטיקה (Jackson &amp; Makarin)</span>
-                  <span class="bench-ratio amber">דומה מאוד (~0.06 SD)</span>
-                </div>
-                <div class="bar-track" style="height: 22px;">
-                  <div class="bar-fill amber" style="width: 96%;"></div>
-                </div>
-              </div>
-
-              <div class="bench-item">
-                <div class="bench-top">
-                  <span class="bench-name">תוספת תקציב של $1,000 לתלמיד × 4 שנים = $4,000</span>
-                  <span class="bench-ratio">פי ~2 יותר עם AI</span>
-                </div>
-                <div class="bar-track" style="height: 22px;">
-                  <div class="bar-fill slate" style="width: 52%;"></div>
-                </div>
-              </div>
-
-              <div class="bench-item">
-                <div class="bench-top">
-                  <span class="bench-name">מעבר למערכת רישום ושיבוץ מתואמת</span>
-                  <span class="bench-ratio">פי 3+ יותר עם AI</span>
-                </div>
-                <div class="bar-track" style="height: 22px;">
-                  <div class="bar-fill slate" style="width: 31%;"></div>
-                </div>
-              </div>
-
-              <div class="bench-item">
-                <div class="bench-top">
-                  <span class="bench-name">איגרות חוב / השקעות הון לבתי ספר</span>
-                  <span class="bench-ratio">פי 4+ יותר עם AI</span>
-                </div>
-                <div class="bar-track" style="height: 22px;">
-                  <div class="bar-fill slate" style="width: 23%;"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="callout amber" style="margin-top: 1.35rem; padding: 1rem 1.15rem;">
-              <div class="callout-title">סייג חשוב למקבלי החלטות</div>
-              <p style="font-size: 0.87rem;">
-                עלות של פחות מ-$4 לתלמיד משקפת את <strong>רישיון התוכנה בלבד</strong>. היא אינה כוללת עלויות עקיפות של פיתוח מקצועי (PD), הדרכה, שעות רכזים ותמיכה ארגונית — שנלווים לאימוץ המוסדי ועשויים להסביר חלק משמעותי מהצלחתו.
+            <div class="bench-list" id="benchList"></div>
+            <div class="callout amber" style="margin-top: 1.25rem; padding: 0.95rem 1.1rem;">
+              <div class="callout-title" data-i18n="costCaveatTitle">סייג עלויות עקיפות</div>
+              <p style="font-size: 0.86rem;" data-i18n="costCaveatBody">
+                עלות זו משקפת את רישיון התוכנה בלבד ואינה כוללת עלויות עקיפות של פיתוח מקצועי (PD), הדרכה ותמיכה ניהולית.
               </p>
             </div>
           </div>
@@ -1279,174 +1357,45 @@
       </div>
     </section>
 
-    <!-- Section 4: Usage Patterns & Substitution -->
-    <section id="usage" class="section" style="background: var(--white); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200);">
+    <!-- Tabbed Usage, Substitution & Mechanisms -->
+    <section id="usage" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">04 &nbsp;•&nbsp; דפוסי שימוש והחלפה</div>
-          <h2 class="section-title">איך מורים משתמשים ב-AI בפועל?</h2>
-          <p class="section-desc">
-            שילוב של לוגים אמיתיים מ-337,826 שיחות וסקר מנהלים חושף מה קורה בכיתות לפני ואחרי הרכש המחוזי.
-          </p>
+          <div class="section-kicker" data-i18n="usageKicker">04 • שימוש, החלפה ומנגנונים</div>
+          <h2 class="section-title" data-i18n="usageTitle">מה עושים המורים בפועל — ולמה זה עובד?</h2>
         </div>
 
         <div class="tabs-header" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="tab-usage" role="tab" aria-selected="true">
-            תדירות שימוש בפועל (337,826 שיחות)
+          <button type="button" class="tab-btn active" data-tab="tab-logs" role="tab" aria-selected="true" data-i18n="tab1">
+            לוג שיחות (n=337,826)
           </button>
-          <button type="button" class="tab-btn" data-tab="tab-sub" role="tab" aria-selected="false">
-            אפקט ההחלפה (Substitution) במחוזות מאמצים
+          <button type="button" class="tab-btn" data-tab="tab-sub" role="tab" aria-selected="false" data-i18n="tab2">
+            אימוץ והחלפה (Substitution)
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-mech" role="tab" aria-selected="false" data-i18n="tab3">
+            מנגנונים והשפעות רוחב
           </button>
         </div>
 
-        <!-- Tab A: Actual Usage -->
-        <div class="tab-panel active" id="tab-usage">
-          <div class="usage-grid" id="usageGrid">
-            <!-- Populated via JS -->
-          </div>
-          <div class="footnote">
-            <strong>תובנה מפתיעה:</strong> 63.7% מהמורים (42.3% מהשיחות) מציינים במפורש מאפייני תלמידים בשיחה עם ה-AI (כגון לומדי שפה או חינוך מיוחד). כמו כן, לאחר רכש מוסדי, כמות החשבונות הפעילים וכמות החומרים שנוצרים מזנקות ב-<strong>150%–200%</strong> ברבעונים הראשונים.
+        <div class="tab-panel active" id="tab-logs">
+          <div class="usage-grid" id="usageGrid"></div>
+          <div class="footnote" data-i18n="logsFootnote">
+            63.7% מהמורים מציינים מאפייני תלמידים בשיחה (למשל לומדי שפה או חינוך מיוחד), ו-63.4% מהשיחות כוללות עריכה והתאמה חוזרת של הפלט.
           </div>
         </div>
 
-        <!-- Tab B: Substitution -->
         <div class="tab-panel" id="tab-sub">
-          <div class="sub-grid">
-            <div class="sub-row">
-              <div class="sub-head">
-                <span class="sub-name">פלטפורמות ייעודיות למורים (MagicSchool, Diffit, Brisk, SchoolAI)</span>
-                <span class="delta-pill up">+32.3 נק׳ אחוז</span>
-              </div>
-              <div class="sub-bar-pair">
-                <div class="sub-bar-line">
-                  <span>מחוזות השוואה</span>
-                  <div class="bar-track" style="height: 16px;"><div class="bar-fill slate" style="width: 47.3%;"></div></div>
-                  <strong style="text-align: left;">47.3%</strong>
-                </div>
-                <div class="sub-bar-line">
-                  <span>מחוזות מאמצים</span>
-                  <div class="bar-track" style="height: 16px;"><div class="bar-fill teal" style="width: 79.5%;"></div></div>
-                  <strong style="text-align: left;">~79.5%</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="sub-row">
-              <div class="sub-head">
-                <span class="sub-name">ChatGPT (כלי כללי)</span>
-                <span class="delta-pill down">−10.2 נק׳ אחוז</span>
-              </div>
-              <div class="sub-bar-pair">
-                <div class="sub-bar-line">
-                  <span>מחוזות השוואה</span>
-                  <div class="bar-track" style="height: 16px;"><div class="bar-fill slate" style="width: 86.8%;"></div></div>
-                  <strong style="text-align: left;">86.8%</strong>
-                </div>
-                <div class="sub-bar-line">
-                  <span>מחוזות מאמצים</span>
-                  <div class="bar-track" style="height: 16px;"><div class="bar-fill navy" style="width: 76.6%;"></div></div>
-                  <strong style="text-align: left;">~76.6%</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="sub-row">
-              <div class="sub-head">
-                <span class="sub-name">Gemini (כלי כללי)</span>
-                <span class="delta-pill down">−6.5 נק׳ אחוז</span>
-              </div>
-              <div class="sub-bar-pair">
-                <div class="sub-bar-line">
-                  <span>מחוזות השוואה</span>
-                  <div class="bar-track" style="height: 16px;"><div class="bar-fill slate" style="width: 70.1%;"></div></div>
-                  <strong style="text-align: left;">70.1%</strong>
-                </div>
-                <div class="sub-bar-line">
-                  <span>מחוזות מאמצים</span>
-                  <div class="bar-track" style="height: 16px;"><div class="bar-fill navy" style="width: 63.6%;"></div></div>
-                  <strong style="text-align: left;">~63.6%</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
+          <div class="sub-grid" id="subGrid"></div>
           <div class="callout teal" style="margin-top: 1.25rem;">
-            <div class="callout-title">תובנה מרכזית: שילוב ולא נטישה</div>
-            <p>
-              הירידה בשימוש בצ׳אטבוטים כלליים קטנה בהרבה מהזינוק בפלטפורמות הייעודיות. כלומר, <strong>רוב המורים אינם נוטשים את ChatGPT או Gemini</strong>, אלא משלבים את שני הכלים ומעבירים חלק ממשימות ההוראה לפלטפורמה המוסדית המאושרת.
+            <div class="callout-title" data-i18n="subNoteTitle">החלפה חלקית</div>
+            <p data-i18n="subNoteBody">
+              מורים רבים ממשיכים לשלב את שני העולמות: הירידה ב-ChatGPT ו-Gemini קטנה בהרבה מהזינוק בפלטפורמות הייעודיות.
             </p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 5: Mechanisms & Israel Policy Takeaways -->
-    <section id="mechanisms" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">05 &nbsp;•&nbsp; מנגנונים ומשמעות למדיניות</div>
-          <h2 class="section-title">למה זה עובד — ומה ישראל יכולה ללמוד מכך?</h2>
-          <p class="section-desc">
-            הסקר לא מצביע על הבדל גדול בחיסכון בזמן בין מחוזות מאמצים ללא-מאמצים (שניהם מדווחים על חיסכון). ההבדל נמצא <strong>בשינוי ההוראה ובמעטפת הארגונית</strong>.
-          </p>
-        </div>
-
-        <div class="mech-grid">
-          <article class="mech-card">
-            <div class="mech-icon teal">🎯</div>
-            <h3>בידול והוראה מותאמת</h3>
-            <span class="mech-stat">−9.1 נק׳ אחוז ל״ללא שינוי בהוראה״</span>
-            <p>
-              מורים משתמשים בשיחה ישירה עם ה-AI כדי להתאים חומרים לתלמידים מתקשים, לומדי שפה וחינוך מיוחד — יותר מאשר בכפתורים אוטומטיים. מנהלים במחוזות מאמצים מדווחים על יותר הוראה דיפרנציאלית ובקבוצות קטנות.
-            </p>
-          </article>
-
-          <article class="mech-card">
-            <div class="mech-icon amber">🎓</div>
-            <h3>פיתוח מקצועי והכשרה (PD)</h3>
-            <span class="mech-stat">+16.4 נק׳ אחוז בזמינות הכשרות AI</span>
-            <p>
-              מחוזות מאמצים מציעים יותר הכשרות, הדרכות ועידוד אקטיבי. בתי ספר המדווחים על פיתוח מקצועי חזק יותר מציגים עליות גדולות יותר בהישגים — מתאם חיובי בולט (תיאורי, לא סיבתי-טהור).
-            </p>
-          </article>
-
-          <article class="mech-card">
-            <div class="mech-icon navy">👥</div>
-            <h3>שימור מורים</h3>
-            <span class="mech-stat">−1.6 נק׳ אחוז בתחלופה הבית-ספרית</span>
-            <p>
-              מניתוח נתוני כוח אדם ב-8 מדינות עולה כי לאחר הרכש המוסדי תחלופת המורים יורדת בכ-7%–9% ביחס לשיעור התחלופה הקודם — ממצא משלים העולה בקנה אחד עם שיפור אפשרי בתנאי העבודה של המורים.
-            </p>
-          </article>
-        </div>
-
-        <div class="israel-box">
-          <h3><span>🇮🇱</span> משמעות למערכת החינוך בישראל</h3>
-          <div class="takeaway-list">
-            <div class="takeaway-item">
-              <div class="takeaway-num">עיקרון מדיניות 01</div>
-              <h4>להבחין בין AI לתלמידים לבין AI למורים</h4>
-              <p>
-                גם כאשר קיימים חששות מוצדקים מפגיעה במאמץ הקוגניטיבי של תלמידים בשימוש לא מבוקר ב-AI, הראיות מראות כי בינה מלאכותית התומכת במורים משפרת למידה.
-              </p>
-            </div>
-
-            <div class="takeaway-item">
-              <div class="takeaway-num">עיקרון מדיניות 02</div>
-              <h4>לא להסתפק ברכישת רישיונות</h4>
-              <p>
-                הכלי הטכנולוגי לבדו אינו מספיק. כדי לתרגם את הנגישות לשיפור בהישגים, יש לקשור כל הטמעה מוסדית לפיתוח מקצועי ממוקד, ליווי פדגוגי והנחיות שימוש ברורות.
-              </p>
-            </div>
-
-            <div class="takeaway-item">
-              <div class="takeaway-num">שאלה פתוחה לעתיד</div>
-              <h4>פלטפורמות ייעודיות או כלים כלליים?</h4>
-              <p>
-                המחקר אינו שולל את האפשרות שכלים כלליים (כגון Gemini בסביבת Google Workspace) יניבו תועלת דומה — אם ילוו בהכשרה ומדיניות ארגונית חזקה שתגשר על עקומת הלמידה.
-              </p>
-            </div>
-          </div>
+        <div class="tab-panel" id="tab-mech">
+          <div class="mech-grid" id="mechGrid"></div>
         </div>
       </div>
     </section>
@@ -1457,7 +1406,7 @@
     <div class="container footer-inner">
       <div>
         <div style="color: #e2e8f0; font-weight: 700; margin-bottom: 0.25rem;">
-          מקור: Campos, C., Chyn, E., Lee, R., &amp; Singleton, J. (2026)
+          Campos, C., Chyn, E., Lee, R., &amp; Singleton, J. (2026)
         </div>
         <div>
           <em>The Effects of Teacher-Facing Generative AI: National K-12 Evidence</em>. NBER Working Paper No. 36146.
@@ -1467,88 +1416,415 @@
           </a>
         </div>
       </div>
-      <div class="disclaimer-pill">נייר עבודה • טרם עבר ביקורת עמיתים</div>
+      <div class="disclaimer-pill" data-i18n="footerPill">נייר עבודה • טרם עבר ביקורת עמיתים</div>
     </div>
   </footer>
 
+  <!-- About Modal -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeAboutBtn" aria-label="Close">×</button>
+      <h3 id="aboutTitle" data-i18n="modalTitle">אודות האינפוגרפיקה</h3>
+      <p data-i18n="modalCredit">
+        האינפוגרפיקה האינטראקטיבית הוכנה ונערכה על ידי <strong>ד״ר ישי מור</strong> (המכללה האקדמית בית ברל) כשירות עבור קובעי מדיניות ומובילי דעה במערכת החינוך בישראל.
+      </p>
+      <p>
+        <a class="modal-link" href="https://www.beitberl.ac.il/lecturer/yishay-mor/" target="_blank" rel="noopener noreferrer" data-i18n="modalProfileLink">
+          לעמוד המרצה של ד״ר ישי מור באתר בית ברל ↗
+        </a>
+      </p>
+      <p style="font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.85rem; margin-bottom: 0;" data-i18n="modalSourceNote">
+        התוכן מבוסס על נייר העבודה NBER Working Paper No. 36146 (דצמבר 2026). הנתונים להמחשה מדינית ואינם מהווים ייעוץ מחייב.
+      </p>
+    </div>
+  </div>
+
   <script>
-    // Data for Achievement Chart (2 years post-adoption)
-    const achievementData = [
-      {
-        label: 'כלל הכיתות (ג׳–ח׳)',
-        sub: 'משולב מתמטיקה ושפה',
-        schoolSD: 0.066,
-        studentSD: 0.030,
-        months: '~1 חודש לימוד (הערכה חיצונית)',
-        color: 'teal',
-        dividerAfter: false
+    // Full Translations Dictionary (Hebrew, English, Arabic)
+    const i18n = {
+      he: {
+        dir: 'rtl',
+        pageTitle: 'בינה מלאכותית יוצרת בידי מורים | NBER 36146',
+        brand: 'תדריך מדיניות | NBER 36146',
+        themeLight: 'בהיר',
+        themeDark: 'כהה',
+        themePastel: 'פסטל',
+        aboutBtn: 'אודות',
+        heroBadge: 'נייר עבודה NBER מס׳ 36146 • דצמבר 2026',
+        heroTitle: 'בינה מלאכותית יוצרת בידי מורים: מה אומרות הראיות הלאומיות?',
+        heroSubtitle: 'המחקר המקיף הראשון בארה״ב הבוחן את ההשפעה של אימוץ מוסדי של פלטפורמות AI למורים על הישגי תלמידים במתמטיקה ובשפה.',
+        authorsLabel: 'מאת:',
+        heroCtaPrimary: 'למאמר המלא באתר NBER ↗',
+        heroCtaSecondary: 'לשורה התחתונה ↓',
+        heroCardLabel: 'תמונת מצב (שנתיים לאחר האימוץ)',
+        heroStat1Desc: 'שיפור ממוצע (ג׳–ח׳)<br><small>סטיית תקן בית-ספרית</small>',
+        heroStat2Desc: 'חטיבות ביניים (ו׳–ח׳)<br><small>אפקט כפול מהממוצע</small>',
+        heroStat3Desc: 'חציון עלות רישיון<br><small>לתלמיד לשנה (~$55–$60 למורה)</small>',
+        tldrKicker: 'TL;DR • תקציר מנהלים',
+        tldrTitle: 'שורה תחתונה והמלצות לפעולה',
+        tldrInsightsHeading: 'תובנות מרכזיות',
+        tldrInsight1: '<strong>השפעה גבוהה ביחס לעלות:</strong> רישיון של פחות מ-$4 לתלמיד/שנה משיג שיפור של +0.066 SD בית-ספרי (+0.030 ברמת תלמיד) תוך שנתיים.',
+        tldrInsight2: '<strong>חטיבות ביניים מרוויחות הכי הרבה:</strong> +0.136 SD בית-ספרי (+0.061 תלמיד) — פי ~2 מהשפעת תוספת תקציב של $1,000 לתלמיד/שנה למשך 4 שנים.',
+        tldrInsight3: '<strong>הבחנה קריטית:</strong> בניגוד ל-AI לא מבוקר בידי תלמידים שעלול לפגוע בלמידה, AI המכוון למורים מחזק הישגים.',
+        tldrInsight4: '<strong>המנגנון המניע:</strong> בידול והתאמת חומרי הוראה + פיתוח מקצועי (PD) ועידוד ארגוני הם המפתחות לתוצאות.',
+        tldrActionsHeading: 'המלצות לפעולה לקובעי מדיניות',
+        dir1Title: 'תעדוף AI למורים',
+        dir1Text: 'לקדם אימוץ מוסדי של כלים למורים במקביל למדיניות מבוקרת ואחראית לשימוש תלמידים.',
+        dir2Title: 'חבילת הטמעה מלאה',
+        dir2Text: 'לקשור כל רישיון לפיתוח מקצועי (PD) מובנה, ליווי פדגוגי ועידוד אקטיבי של הנהלה.',
+        dir3Title: 'מיקוד בחטיבות ביניים',
+        dir3Text: 'להתחיל פיילוטים ממוקדים בכיתות ו׳–ח׳, שבהן צורכי ההוראה המותאמת גבוהים במיוחד.',
+        dir4Title: 'מדידה מעבר לרישיונות',
+        dir4Text: 'לעקוב אחר דפוסי שימוש בפועל ותוצאות למידה — לא רק אחר מספר החשבונות שנרכשו.',
+        scaleKicker: '01 • היקף ומתודולוגיה',
+        scaleTitle: 'מערך נתונים לאומי בקנה מידה רחב',
+        scaleDesc: 'החוקרים קישרו רשומות רכש ציבוריות (GovSpend) לנתוני הישגים ארציים, לסקר מנהלים מקורי ולנתוני שימוש בפועל מפלטפורמה מובילה.',
+        kpi1Label: 'מדינות בארה״ב',
+        kpi1Sub: 'נתוני מבחני מדינה (ג׳–ח׳) במתמטיקה ובשפה',
+        kpi2Label: 'מחוזות חינוך',
+        kpi2Sub: 'מתוכם 353 מחוזות עם אימוץ מוסדי מאומת',
+        kpi3Label: 'בתי ספר',
+        kpi3Sub: 'מעקב לפני ואחרי האימוץ המוסדי',
+        kpi4Label: 'שיחות מורים–AI',
+        kpi4Sub: '+ סקר מנהלים מקורי (n=1,054 בתי ספר)',
+        methodTitle: 'הפרש-הפרשים מדורג (Staggered DiD)',
+        methodBody: 'המחקר מנצל את עיתוי הרכש השונה של מחוזות חינוך לפלטפורמות ייעודיות למורים (MagicSchool, Diffit, Brisk, SchoolAI), ומשווה שינויים בהישגים בתוך בתי ספר מול מחוזות השוואה באותה מדינה.',
+        methodBtn: 'בדיקות מהימנות',
+        rob1: 'מגמות מקבילות לפני האימוץ: לא נמצאו פערים מובהקים לפני הרכש.',
+        rob2: 'קבוצות השוואה חלופיות: התוצאות יציבות גם בהשוואה למחוזות דומים או מאמצים מאוחרים.',
+        rob3: 'מבחני פלצבו: האפקט לאחר שנתיים עולה על 93% מ-500 הקצאות אקראיות.',
+        calloutTitle: 'הבחנה מתודולוגית חשובה',
+        calloutBody: 'אין זו השוואה של "AI מול ללא AI", אלא אימוץ מוסדי מלווה בהדרכה ומדיניות מול שימוש עצמאי ומבוזר של מורים ב-AI חינמי.',
+        findingsKicker: '02 • הישגי תלמידים',
+        findingsTitle: 'שיפור מצטבר — ובולט במיוחד בחטיבות הביניים',
+        findingsDesc: 'העליות בהישגים מתבטאות במתמטיקה ובשפה ומגיעות לשיאן שנתיים לאחר האימוץ המוסדי.',
+        scaleToggleLabel: 'סולם מדידה:',
+        scaleSchool: 'סטיית תקן בית-ספרית',
+        scaleStudent: 'סטיית תקן ברמת התלמיד (×√0.20)',
+        achievementFootnote: 'הערת תרגום: הנתונים בחודשי לימוד (~1 חודש בממוצע, ~2 חודשים בחטיבת ביניים לאורך שנתיים) הם הערכת אצבע חיצונית מקובלת בכלכלת חינוך ואינם מדווחים ישירות במאמר.',
+        costKicker: '03 • עלות-תועלת',
+        costTitle: 'תשואה גבוהה ביחס לעלות רישיון נמוכה',
+        costDesc: 'השוואת אפקט חטיבות הביניים (+0.061 SD ברמת התלמיד) להתערבויות חינוכיות מבוססות.',
+        costEyebrow: 'חציון עלות רישיון שנתית',
+        costUnit: 'לתלמיד לשנה (חציון)',
+        costPerTeacher: 'כ-<strong>$55–$60 למורה לשנה</strong><br>(לפי יחס ממוצע של 14.7 תלמידים למורה)',
+        benchTitle: 'השוואה להתערבויות מוכרות (חטיבות ביניים = 0.061 SD תלמיד)',
+        costCaveatTitle: 'סייג עלויות עקיפות',
+        costCaveatBody: 'עלות זו משקפת את רישיון התוכנה בלבד ואינה כוללת עלויות עקיפות של פיתוח מקצועי (PD), הדרכה ותמיכה ניהולית.',
+        usageKicker: '04 • שימוש, החלפה ומנגנונים',
+        usageTitle: 'מה עושים המורים בפועל — ולמה זה עובד?',
+        tab1: 'לוג שיחות (n=337,826)',
+        tab2: 'אימוץ והחלפה (Substitution)',
+        tab3: 'מנגנונים והשפעות רוחב',
+        logsFootnote: '63.7% מהמורים מציינים מאפייני תלמידים בשיחה (למשל לומדי שפה או חינוך מיוחד), ו-63.4% מהשיחות כוללות עריכה והתאמה חוזרת של הפלט.',
+        subNoteTitle: 'החלפה חלקית',
+        subNoteBody: 'מורים רבים ממשיכים לשלב את שני העולמות: הירידה ב-ChatGPT ו-Gemini קטנה בהרבה מהזינוק בפלטפורמות הייעודיות.',
+        footerPill: 'נייר עבודה • טרם עבר ביקורת עמיתים',
+        modalTitle: 'אודות האינפוגרפיקה',
+        modalCredit: 'האינפוגרפיקה האינטראקטיבית הוכנה ונערכה על ידי <strong>ד״ר ישי מור</strong> (המכללה האקדמית בית ברל) כשירות עבור קובעי מדיניות ומובילי דעה במערכת החינוך בישראל.',
+        modalProfileLink: 'לעמוד המרצה של ד״ר ישי מור באתר בית ברל ↗',
+        modalSourceNote: 'התוכן מבוסס על נייר העבודה NBER Working Paper No. 36146 (דצמבר 2026). הנתונים להמחשה מדינית ואינם מהווים ייעוץ מחייב.',
+        unitSchool: 'SD בית-ספרי',
+        unitStudent: 'SD תלמיד',
+        teachersLbl: 'מהמורים',
+        convsLbl: 'מהשיחות',
+        compLbl: 'מחוזות השוואה',
+        adoptLbl: 'מחוזות מאמצים',
+        ppUnit: 'נק׳ אחוז',
+        achievements: [
+          { label: 'כלל הכיתות (ג׳–ח׳)', sub: 'משולב מתמטיקה ושפה', schoolSD: 0.066, studentSD: 0.030, months: '~1 חודש לימוד (הערכה)', color: 'teal', div: false },
+          { label: 'מתמטיקה (ג׳–ח׳)', sub: 'שנתיים לאחר האימוץ', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false },
+          { label: 'שפה / אנגלית (ג׳–ח׳)', sub: 'שנתיים לאחר האימוץ', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true },
+          { label: 'חטיבות ביניים (ו׳–ח׳) — משולב', sub: 'אפקט כפול מהממוצע', schoolSD: 0.136, studentSD: 0.061, months: '~2 חודשי לימוד (הערכה)', color: 'amber', div: false },
+          { label: 'חטיבות ביניים — מתמטיקה', sub: 'כיתות ו׳–ח׳', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false },
+          { label: 'חטיבות ביניים — שפה', sub: 'כיתות ו׳–ח׳', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true },
+          { label: 'בתי ספר יסודיים (ג׳–ה׳)', sub: 'משולב מתמטיקה ושפה', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false }
+        ],
+        benchmarks: [
+          { name: 'AI למורים (חטיבות ביניים, שנתיים)', ratio: '0.061 SD תלמיד', pct: 100, color: 'teal' },
+          { name: 'חומרי הוראה מקוונים מוכנים', ratio: 'דומה (~0.06 SD)', pct: 95, color: 'amber' },
+          { name: 'תוספת $1,000/תלמיד/שנה × 4 שנים', ratio: 'פי ~2 עם AI', pct: 52, color: 'slate' },
+          { name: 'מערכת שיבוץ ובחירה מתואמת', ratio: 'פי 3+ עם AI', pct: 31, color: 'slate' },
+          { name: 'איגרות חוב / השקעות הון לבתי ספר', ratio: 'פי 4+ עם AI', pct: 23, color: 'slate' }
+        ],
+        usages: [
+          { title: 'יצירת חומרי הוראה', teachers: 96.7, convs: 92.5 },
+          { title: 'הוראה מותאמת / דיפרנציאלית', teachers: 72.1, convs: 51.6 },
+          { title: 'הערכה ומבחנים', teachers: 58.9, convs: 41.9 },
+          { title: 'התאמה אישית לצרכי תלמיד', teachers: 52.4, convs: 31.0 },
+          { title: 'תכנון שיעורים', teachers: 38.6, convs: 20.6 }
+        ],
+        subs: [
+          { name: 'פלטפורמות ייעודיות (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true },
+          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false },
+          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false }
+        ],
+        mechs: [
+          { title: 'בידול והוראה מותאמת', stat: '+4.9 נק׳ | −9.1 ל״ללא שינוי״', body: 'מורים מתאימים חומרים לצרכי תלמידים באמצעות שיחה ישירה. מנהלים מדווחים על יותר הוראה דיפרנציאלית ובקבוצות קטנות.' },
+          { title: 'פיתוח מקצועי ועידוד הנהלה', stat: '+16.4 נק׳ הכשרות | +13.6 עידוד', body: 'מחוזות מאמצים מספקים יותר הדרכות, פיתוח מקצועי ועידוד אקטיבי לשימוש ב-AI — בתיאום חיובי עם עליות גדולות יותר בהישגים.' },
+          { title: 'ירידה בתחלופת מורים', stat: '−1.6 נק׳ אחוז בתחלופה הבית-ספרית', body: 'ניתוח נתוני כוח אדם ב-8 מדינות מצביע על ירידה של כ-7%–9% בתחלופה היחסית לאחר האימוץ המוסדי.' }
+        ]
       },
-      {
-        label: 'מתמטיקה (ג׳–ח׳)',
-        sub: 'שנתיים לאחר האימוץ',
-        schoolSD: 0.082,
-        studentSD: 0.037,
-        months: '',
-        color: 'navy',
-        dividerAfter: false
+      en: {
+        dir: 'ltr',
+        pageTitle: 'Teacher-Facing Generative AI | NBER 36146',
+        brand: 'Policy Brief | NBER 36146',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        themePastel: 'Pastel',
+        aboutBtn: 'About',
+        heroBadge: 'NBER Working Paper No. 36146 • December 2026',
+        heroTitle: 'Teacher-Facing Generative AI: What Does the National Evidence Show?',
+        heroSubtitle: 'The first nationwide U.S. study examining how school district adoption of teacher-facing AI platforms impacts student achievement in math and ELA.',
+        authorsLabel: 'By:',
+        heroCtaPrimary: 'Read Full Paper on NBER ↗',
+        heroCtaSecondary: 'Jump to TL;DR ↓',
+        heroCardLabel: 'Headline Results (2 Years Post-Adoption)',
+        heroStat1Desc: 'All grades (3–8)<br><small>School-level SD</small>',
+        heroStat2Desc: 'Middle schools (6–8)<br><small>Double the overall gain</small>',
+        heroStat3Desc: 'Median annual license<br><small>Per pupil (~$55–$60/teacher)</small>',
+        tldrKicker: 'TL;DR • Executive Summary',
+        tldrTitle: 'Bottom Line Insights & Action Directives',
+        tldrInsightsHeading: 'Bottom Line Insights',
+        tldrInsight1: '<strong>High impact per dollar:</strong> Vendor licenses under $4/pupil/year yield +0.066 school-level SD (+0.030 student-level SD) after two years.',
+        tldrInsight2: '<strong>Middle schools gain most:</strong> +0.136 school-level SD (+0.061 student-level SD)—nearly 2× spending $1,000/pupil/year for 4 years.',
+        tldrInsight3: '<strong>Crucial distinction:</strong> Unlike unrestricted student-facing AI, teacher-facing AI supports and improves student learning.',
+        tldrInsight4: '<strong>Key mechanisms:</strong> Differentiated instruction plus structured PD and active leadership encouragement drive gains.',
+        tldrActionsHeading: 'Action Directives for Policymakers',
+        dir1Title: 'Prioritize Teacher AI',
+        dir1Text: 'Adopt teacher-facing AI tools alongside thoughtful, guarded policies for student AI use.',
+        dir2Title: 'Bundle with PD & Coaching',
+        dir2Text: 'Pair every platform license with structured professional development, coaching, and leadership support.',
+        dir3Title: 'Focus on Middle Schools',
+        dir3Text: 'Target early rollouts at grades 6–8 where instructional differentiation needs are highest.',
+        dir4Title: 'Track Usage & Outcomes',
+        dir4Text: 'Measure real classroom use and learning outcomes rather than counting purchased licenses.',
+        scaleKicker: '01 • Study Scale & Methodology',
+        scaleTitle: 'Nationwide Evidence Across 36 States',
+        scaleDesc: 'Researchers linked GovSpend procurement records to state achievement data, an original principal survey, and real platform conversation logs.',
+        kpi1Label: 'U.S. States',
+        kpi1Sub: 'Grades 3–8 math & ELA assessments',
+        kpi2Label: 'School Districts',
+        kpi2Sub: '353 verified district-wide adopters',
+        kpi3Label: 'Schools',
+        kpi3Sub: 'Tracked before and after adoption',
+        kpi4Label: 'AI Conversations',
+        kpi4Sub: '+ original principal survey (n=1,054 schools)',
+        methodTitle: 'Staggered Difference-in-Differences',
+        methodBody: 'Exploits variation in district adoption timing of specialized teacher platforms (MagicSchool, Diffit, Brisk, SchoolAI), comparing within-school changes against same-state comparison districts.',
+        methodBtn: 'Robustness Checks',
+        rob1: 'Parallel pre-trends: No statistically significant differences prior to procurement.',
+        rob2: 'Alternative controls: Results hold against baseline-matched, local, and future-adopting districts.',
+        rob3: 'Placebo tests: The 2-year effect exceeds 93% of 500 random placebo assignments.',
+        calloutTitle: 'Key Methodological Nuance',
+        calloutBody: 'This is not "AI vs. no AI." It compares district-wide procurement (plus bundled support) against decentralized, individual teacher use of free AI tools.',
+        findingsKicker: '02 • Achievement Gains',
+        findingsTitle: 'Gradual Gains — Largest in Middle Schools',
+        findingsDesc: 'Improvements emerge in both mathematics and ELA, reaching their peak two years after adoption.',
+        scaleToggleLabel: 'Metric scale:',
+        scaleSchool: 'School-level SD',
+        scaleStudent: 'Student-level SD (×√0.20)',
+        achievementFootnote: 'Note: Approximate schooling months (~1 month overall, ~2 months in middle school over 2 years) are an external rule-of-thumb conversion and are not reported in the paper.',
+        costKicker: '03 • Cost-Effectiveness',
+        costTitle: 'Strong Returns on a Modest License Cost',
+        costDesc: 'Benchmarking the middle school effect (+0.061 student-level SD) against established K–12 interventions.',
+        costEyebrow: 'Median Annual Vendor License',
+        costUnit: 'Per pupil / year (median)',
+        costPerTeacher: '≈ <strong>$55–$60 per teacher / year</strong><br>(at 14.7 students per teacher)',
+        benchTitle: 'Benchmark Comparison (Middle School = 0.061 Student SD)',
+        costCaveatTitle: 'Indirect Cost Caveat',
+        costCaveatBody: 'The under-$4 figure covers only the software vendor license, excluding indirect costs of PD, coaching, and administrative support.',
+        usageKicker: '04 • Usage, Substitution & Mechanisms',
+        usageTitle: 'How Teachers Use AI — And Why It Works',
+        tab1: 'Conversation Logs (n=337,826)',
+        tab2: 'Adoption & Substitution',
+        tab3: 'Mechanisms & Broader Effects',
+        logsFootnote: '63.7% of teachers reference student characteristics (e.g., English learners, special ed), and 63.4% of conversations involve customization/iteration.',
+        subNoteTitle: 'Partial Substitution',
+        subNoteBody: 'Many teachers use both: the modest dip in ChatGPT and Gemini is much smaller than the surge in specialized teacher-facing platforms.',
+        footerPill: 'Working Paper • Not Peer-Reviewed',
+        modalTitle: 'About This Infographic',
+        modalCredit: 'Created and curated by <strong>Dr. Yishay Mor</strong> (Beit Berl College) for policymakers and opinion leaders in the Israeli education system.',
+        modalProfileLink: 'Dr. Yishay Mor’s Profile at Beit Berl College ↗',
+        modalSourceNote: 'Based on NBER Working Paper No. 36146 (December 2026). Presented for policy discussion.',
+        unitSchool: 'School SD',
+        unitStudent: 'Student SD',
+        teachersLbl: 'Of teachers',
+        convsLbl: 'Of chats',
+        compLbl: 'Comparison',
+        adoptLbl: 'Adopting',
+        ppUnit: 'pp',
+        achievements: [
+          { label: 'All Grades (3–8)', sub: 'Combined Math & ELA', schoolSD: 0.066, studentSD: 0.030, months: '~1 mo. learning (approx.)', color: 'teal', div: false },
+          { label: 'Math (3–8)', sub: '2 years post-adoption', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false },
+          { label: 'ELA (3–8)', sub: '2 years post-adoption', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true },
+          { label: 'Middle School (6–8) — All', sub: 'Double the overall gain', schoolSD: 0.136, studentSD: 0.061, months: '~2 mo. learning (approx.)', color: 'amber', div: false },
+          { label: 'Middle School — Math', sub: 'Grades 6–8', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false },
+          { label: 'Middle School — ELA', sub: 'Grades 6–8', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true },
+          { label: 'Elementary (3–5)', sub: 'Combined Math & ELA', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false }
+        ],
+        benchmarks: [
+          { name: 'Teacher AI (Middle School, 2 yrs)', ratio: '0.061 Student SD', pct: 100, color: 'teal' },
+          { name: 'Online ready-made lessons', ratio: 'Comparable (~0.06 SD)', pct: 95, color: 'amber' },
+          { name: '$1,000/pupil/year × 4 years', ratio: '~2× with AI', pct: 52, color: 'slate' },
+          { name: 'Coordinated school choice systems', ratio: '3×+ with AI', pct: 31, color: 'slate' },
+          { name: 'School bond passage', ratio: '4×+ with AI', pct: 23, color: 'slate' }
+        ],
+        usages: [
+          { title: 'Instructional materials', teachers: 96.7, convs: 92.5 },
+          { title: 'Differentiating instruction', teachers: 72.1, convs: 51.6 },
+          { title: 'Assessments', teachers: 58.9, convs: 41.9 },
+          { title: 'Individualized instruction', teachers: 52.4, convs: 31.0 },
+          { title: 'Lesson planning', teachers: 38.6, convs: 20.6 }
+        ],
+        subs: [
+          { name: 'Specialized Platforms (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true },
+          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false },
+          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false }
+        ],
+        mechs: [
+          { title: 'Differentiated Instruction', stat: '+4.9 pp | −9.1 pp "no change"', body: 'Teachers tailor materials via direct conversation. Adopting principals report more differentiation and small-group instruction.' },
+          { title: 'PD & Organizational Support', stat: '+16.4 pp training | +13.6 pp encourag.', body: 'Adopting districts bundle AI with training and active leadership encouragement—positively correlated with larger achievement gains.' },
+          { title: 'Lower Teacher Turnover', stat: '−1.6 pp school-level turnover', body: 'Personnel records across 8 states show a ~7%–9% relative decline in school-level teacher turnover post-adoption.' }
+        ]
       },
-      {
-        label: 'שפה / אנגלית (ג׳–ח׳)',
-        sub: 'שנתיים לאחר האימוץ',
-        schoolSD: 0.052,
-        studentSD: 0.023,
-        months: '',
-        color: 'navy',
-        dividerAfter: true
-      },
-      {
-        label: 'חטיבות ביניים (ו׳–ח׳) — משולב',
-        sub: 'השפעה כפולה מהממוצע הארצי',
-        schoolSD: 0.136,
-        studentSD: 0.061,
-        months: '~2 חודשי לימוד (הערכה חיצונית)',
-        color: 'amber',
-        dividerAfter: false
-      },
-      {
-        label: 'חטיבות ביניים — מתמטיקה',
-        sub: 'כיתות ו׳–ח׳',
-        schoolSD: 0.149,
-        studentSD: 0.067,
-        months: '',
-        color: 'amber',
-        dividerAfter: false
-      },
-      {
-        label: 'חטיבות ביניים — שפה',
-        sub: 'כיתות ו׳–ח׳',
-        schoolSD: 0.115,
-        studentSD: 0.051,
-        months: '',
-        color: 'amber',
-        dividerAfter: true
-      },
-      {
-        label: 'בתי ספר יסודיים (ג׳–ה׳)',
-        sub: 'משולב מתמטיקה ושפה',
-        schoolSD: 0.038,
-        studentSD: 0.017,
-        months: '',
-        color: 'slate',
-        dividerAfter: false
+      ar: {
+        dir: 'rtl',
+        pageTitle: 'الذكاء الاصطناعي التوليدي للمعلمين | NBER 36146',
+        brand: 'موجز سياسات | NBER 36146',
+        themeLight: 'فاتح',
+        themeDark: 'داكن',
+        themePastel: 'باستيل',
+        aboutBtn: 'حول',
+        heroBadge: 'ورقة عمل NBER رقم 36146 • ديسمبر 2026',
+        heroTitle: 'الذكاء الاصطناعي التوليدي للمعلمين: ماذا تقول الأدلة الوطنية؟',
+        heroSubtitle: 'أول دراسة وطنية شاملة في الولايات المتحدة تفحص أثر تبني المناطق التعليمية لمنصات الذكاء الاصطناعي للمعلمين على تحصيل الطلاب.',
+        authorsLabel: 'إعداد:',
+        heroCtaPrimary: 'قراءة الورقة الكاملة في NBER ↗',
+        heroCtaSecondary: 'الخلاصة التنفيذية ↓',
+        heroCardLabel: 'النتائج الرئيسية (بعد عامين من التبني)',
+        heroStat1Desc: 'المعدل العام (الصفوف 3–8)<br><small>انحراف معياري مدرسي</small>',
+        heroStat2Desc: 'المدارس الإعدادية (6–8)<br><small>ضعف الأثر العام</small>',
+        heroStat3Desc: 'وسيط تكلفة الترخيص<br><small>للطالب سنوياً (~$55–$60 للمعلم)</small>',
+        tldrKicker: 'TL;DR • الخلاصة التنفيذية',
+        tldrTitle: 'الخلاصة التنفيذية وتوصيات العمل',
+        tldrInsightsHeading: 'أبرز الرؤى',
+        tldrInsight1: '<strong>أثر مرتفع مقارنة بالتكلفة:</strong> ترخيص بأقل من $4 للطالب سنوياً يحقق +0.066 انحراف معياري مدرسي (+0.030 للطالب) بعد عامين.',
+        tldrInsight2: '<strong>المكاسب الأكبر في الإعدادية:</strong> +0.136 انحراف معياري مدرسي (+0.061 للطالب) — قرابة ضعف أثر إنفاق $1,000/طالب لمدة 4 سنوات.',
+        tldrInsight3: '<strong>تمييز جوهري:</strong> بخلاف استخدام الطلاب غير المقيد، يدعم الذكاء الاصطناعي الموجّه للمعلمين تعلم الطلاب.',
+        tldrInsight4: '<strong>الآليات الأساسية:</strong> التمايز التعليمي مع التطوير المهني (PD) والتشجيع المؤسسي يقودان النتائج.',
+        tldrActionsHeading: 'توصيات العمل لصنّاع السياسات',
+        dir1Title: 'أولوية الذكاء الاصطناعي للمعلمين',
+        dir1Text: 'تعزيز التبني المؤسسي لأدوات المعلمين إلى جانب سياسات منظمة لاستخدام الطلاب.',
+        dir2Title: 'حزمة التطوير المهني',
+        dir2Text: 'ربط كل ترخيص بتدريب منظم ومرافقة تربوية وتشجيع قيادي فعال.',
+        dir3Title: 'التركيز على الإعدادية',
+        dir3Text: 'توجيه الإطلاق المبكر للصفوف 6–8 حيث تزداد الحاجة للتعليم المتمايز.',
+        dir4Title: 'قياس الاستخدام والنتائج',
+        dir4Text: 'تتبع الاستخدام الفعلي ومخرجات التعلم وليس مجرد عدد التراخيص المشتراة.',
+        scaleKicker: '01 • نطاق الدراسة والمنهجية',
+        scaleTitle: 'بيانات وطنية عبر 36 ولاية',
+        scaleDesc: 'ربط الباحثون سجلات المشتريات العامة (GovSpend) ببيانات التحصيل الحكومية، واستبيان للمديرين، وسجلات محادثات حقيقية.',
+        kpi1Label: 'ولاية أمريكية',
+        kpi1Sub: 'اختبارات الرياضيات واللغة (3–8)',
+        kpi2Label: 'منطقة تعليمية',
+        kpi2Sub: 'منها 353 منطقة متبنية بشكل موثق',
+        kpi3Label: 'مدرسة',
+        kpi3Sub: 'متابعة قبل وبعد التبني المؤسسي',
+        kpi4Label: 'محادثة معلم–AI',
+        kpi4Sub: '+ استبيان مديرين (n=1,054 مدرسة)',
+        methodTitle: 'الفروقات المزدوجة المتدرجة (Staggered DiD)',
+        methodBody: 'تستثمر الدراسة تفاوت توقيت شراء المنصات المتخصصة (MagicSchool, Diffit, Brisk, SchoolAI) لمقارنة التغير داخل المدارس بمناطق مقارنة في نفس الولاية.',
+        methodBtn: 'فحوصات المتانة',
+        rob1: 'اتجاهات ما قبل التبني: لا توجد فروق دالة إحصائياً قبل الشراء.',
+        rob2: 'مجموعات مقارنة بديلة: النتائج ثابتة مقارنة بالمناطق المتشابهة والمتبنية لاحقاً.',
+        rob3: 'اختبارات الدواء الوهمي: يتجاوز الأثر 93% من 500 توزيع عشوائي.',
+        calloutTitle: 'ملاحظة منهجية مهمة',
+        calloutBody: 'المقارنة ليست "AI مقابل لا AI"، بل بين التبني المؤسسي المدعوم والاستخدام الفردي غير المنظم للأدوات المجانية.',
+        findingsKicker: '02 • مكاسب التحصيل',
+        findingsTitle: 'تحسن تدريجي — وأعلى في المدارس الإعدادية',
+        findingsDesc: 'تظهر المكاسب في الرياضيات واللغة وتبلغ ذروتها بعد عامين من التبني.',
+        scaleToggleLabel: 'مقياس العرض:',
+        scaleSchool: 'انحراف معياري مدرسي',
+        scaleStudent: 'انحراف معياري للطالب (×√0.20)',
+        achievementFootnote: 'ملاحظة: تقدير أشهر التعلم (~شهر واحد عام، ~شهران في الإعدادية خلال عامين) هو تقريب خارجي شائع ولا يُذكر مباشرة في الورقة.',
+        costKicker: '03 • فعالية التكلفة',
+        costTitle: 'عائد مرتفع مقابل تكلفة ترخيص منخفضة',
+        costDesc: 'مقارنة أثر المرحلة الإعدادية (+0.061 SD للطالب) بتدخلات تعليمية معروفة.',
+        costEyebrow: 'وسيط تكلفة الترخيص السنوية',
+        costUnit: 'للطالب سنوياً (الوسيط)',
+        costPerTeacher: '≈ <strong>$55–$60 للمعلم سنوياً</strong><br>(بمتوسط 14.7 طالباً لكل معلم)',
+        benchTitle: 'المقارنة مع تدخلات معروفة (الإعدادية = 0.061 SD للطالب)',
+        costCaveatTitle: 'تنويه بشأن التكاليف غير المباشرة',
+        costCaveatBody: 'تشمل التكلفة ترخيص البرنامج فقط ولا تشمل تكاليف التطوير المهني (PD) والتوجيه والدعم الإداري.',
+        usageKicker: '04 • الاستخدام والاستبدال والآليات',
+        usageTitle: 'كيف يستخدم المعلمون الذكاء الاصطناعي؟',
+        tab1: 'سجلات المحادثات (n=337,826)',
+        tab2: 'التبني والاستبدال',
+        tab3: 'الآليات والآثار الأوسع',
+        logsFootnote: '63.7% من المعلمين يشيرون لخصائص الطلاب، و63.4% من المحادثات تتضمن تعديلاً وتخصيصاً للمخرجات.',
+        subNoteTitle: 'استبدال جزئي',
+        subNoteBody: 'يواصل كثير من المعلمين استخدام الأداتين معاً؛ الانخفاض في ChatGPT وGemini أصغر بكثير من ارتفاع المنصات المتخصصة.',
+        footerPill: 'ورقة عمل • لم تخضع لتحكيم الأقران',
+        modalTitle: 'حول هذه الإنفوجرافيك',
+        modalCredit: 'أُعدّت هذه الإنفوجرافيك التفاعلية بواسطة <strong>د. يشاي مور</strong> (كلية بيت بيرل) لصنّاع السياسات وقادة الرأي في جهاز التعليم.',
+        modalProfileLink: 'صفحة د. يشاي مور في كلية بيت بيرل ↗',
+        modalSourceNote: 'تستند إلى ورقة عمل NBER رقم 36146 (ديسمبر 2026) لأغراض النقاش العام.',
+        unitSchool: 'SD مدرسي',
+        unitStudent: 'SD طالب',
+        teachersLbl: 'من المعلمين',
+        convsLbl: 'من المحادثات',
+        compLbl: 'المقارنة',
+        adoptLbl: 'المتبنية',
+        ppUnit: 'نقطة مئوية',
+        achievements: [
+          { label: 'جميع الصفوف (3–8)', sub: 'رياضيات ولغة مجتمعة', schoolSD: 0.066, studentSD: 0.030, months: '~شهر تعلم (تقدير)', color: 'teal', div: false },
+          { label: 'الرياضيات (3–8)', sub: 'بعد عامين', schoolSD: 0.082, studentSD: 0.037, months: '', color: 'navy', div: false },
+          { label: 'اللغة / الإنجليزية (3–8)', sub: 'بعد عامين', schoolSD: 0.052, studentSD: 0.023, months: '', color: 'navy', div: true },
+          { label: 'الإعدادية (6–8) — عام', sub: 'ضعف الأثر العام', schoolSD: 0.136, studentSD: 0.061, months: '~شهران تعلم (تقدير)', color: 'amber', div: false },
+          { label: 'الإعدادية — رياضيات', sub: 'الصفوف 6–8', schoolSD: 0.149, studentSD: 0.067, months: '', color: 'amber', div: false },
+          { label: 'الإعدادية — لغة', sub: 'الصفوف 6–8', schoolSD: 0.115, studentSD: 0.051, months: '', color: 'amber', div: true },
+          { label: 'الابتدائية (3–5)', sub: 'رياضيات ولغة مجتمعة', schoolSD: 0.038, studentSD: 0.017, months: '', color: 'slate', div: false }
+        ],
+        benchmarks: [
+          { name: 'AI للمعلمين (إعدادية، عامان)', ratio: '0.061 SD طالب', pct: 100, color: 'teal' },
+          { name: 'دروس إلكترونية جاهزة', ratio: 'مماثل (~0.06 SD)', pct: 95, color: 'amber' },
+          { name: '$1,000/طالب/سنة × 4 سنوات', ratio: 'قرابة الضعف', pct: 52, color: 'slate' },
+          { name: 'أنظمة اختيار المدارس المنسقة', ratio: '3×+ مع AI', pct: 31, color: 'slate' },
+          { name: 'سندات وتمويل المباني المدرسية', ratio: '4×+ مع AI', pct: 23, color: 'slate' }
+        ],
+        usages: [
+          { title: 'إنتاج مواد تعليمية', teachers: 96.7, convs: 92.5 },
+          { title: 'التعليم المتمايز', teachers: 72.1, convs: 51.6 },
+          { title: 'التقييم والاختبارات', teachers: 58.9, convs: 41.9 },
+          { title: 'التعليم الفردي المخصص', teachers: 52.4, convs: 31.0 },
+          { title: 'تخطيط الدروس', teachers: 38.6, convs: 20.6 }
+        ],
+        subs: [
+          { name: 'المنصات المتخصصة (MagicSchool, Diffit, Brisk, SchoolAI)', base: 47.3, treat: 79.5, delta: '+32.3', up: true },
+          { name: 'ChatGPT', base: 86.8, treat: 76.6, delta: '−10.2', up: false },
+          { name: 'Gemini', base: 70.1, treat: 63.6, delta: '−6.5', up: false }
+        ],
+        mechs: [
+          { title: 'التعليم المتمايز', stat: '+4.9 نقطة | −9.1 "لا تغيير"', body: 'يكيف المعلمون المواد عبر المحادثة المباشرة، وتُبلّغ الإدارات عن زيادة التعليم في مجموعات صغيرة.' },
+          { title: 'التطوير المهني والدعم', stat: '+16.4 نقطة تدريب | +13.6 تشجيع', body: 'تربط المناطق المتبنية المنصات بالتدريب والتشجيع القيادي، وهو ما يرتبط إيجابياً بمكاسب أكبر.' },
+          { title: 'انخفاض تسرب المعلمين', stat: '−1.6 نقطة مئوية في الدوران', body: 'تُظهر سجلات 8 ولايات انخفاضاً نسبياً بنحو 7%–9% في دوران المعلمين بعد التبني.' }
+        ]
       }
-    ];
+    };
 
-    function renderAchievementChart(mode) {
-      const container = document.getElementById('achievementChart');
-      const maxVal = mode === 'school' ? 0.16 : 0.072;
+    let currentLang = 'he';
+    let currentScale = 'school';
 
-      container.innerHTML = achievementData.map(item => {
-        const val = mode === 'school' ? item.schoolSD : item.studentSD;
+    function renderDynamicCharts() {
+      const t = i18n[currentLang];
+
+      // Achievement Chart
+      const maxVal = currentScale === 'school' ? 0.16 : 0.072;
+      document.getElementById('achievementChart').innerHTML = t.achievements.map(item => {
+        const val = currentScale === 'school' ? item.schoolSD : item.studentSD;
         const pct = Math.min(100, (val / maxVal) * 100);
-        const unitLabel = mode === 'school' ? 'SD בית-ספרי' : 'SD תלמיד';
-        const subText = mode === 'student' && item.months ? item.months : unitLabel;
-
+        const subText = currentScale === 'student' && item.months ? item.months : (currentScale === 'school' ? t.unitSchool : t.unitStudent);
         return `
           <div class="chart-row">
             <div class="chart-label">
@@ -1563,80 +1839,154 @@
               <small>${subText}</small>
             </div>
           </div>
-          ${item.dividerAfter ? '<div class="chart-divider"></div>' : ''}
+          ${item.div ? '<div class="chart-divider"></div>' : ''}
         `;
       }).join('');
-    }
 
-    // Data for Actual Platform Usage (337,826 conversations)
-    const usageData = [
-      { title: 'יצירת חומרי הוראה', teachers: 96.7, convs: 92.5 },
-      { title: 'עריכה והתאמה איטרטיבית של הפלט', teachers: 75.2, convs: 63.4 },
-      { title: 'הוראה מותאמת ודיפרנציאלית', teachers: 72.1, convs: 51.6 },
-      { title: 'הערכה ומבחנים', teachers: 58.9, convs: 41.9 },
-      { title: 'התאמה אישית לצרכי תלמיד / קבוצה', teachers: 52.4, convs: 31.0 },
-      { title: 'תכנון שיעורים', teachers: 38.6, convs: 20.6 }
-    ];
-
-    function renderUsageGrid() {
-      const grid = document.getElementById('usageGrid');
-      grid.innerHTML = usageData.map(item => `
-        <div class="usage-item">
-          <div class="usage-item-title">${item.title}</div>
-          <div class="mini-bar-row">
-            <span>מהמורים</span>
-            <div class="mini-track"><div class="mini-fill teal" style="width: ${item.teachers}%;"></div></div>
-            <strong style="text-align: left;">${item.teachers}%</strong>
+      // Benchmarks
+      document.getElementById('benchList').innerHTML = t.benchmarks.map(b => `
+        <div>
+          <div class="bench-top">
+            <span class="bench-name">${b.name}</span>
+            <span class="bench-ratio ${b.color === 'amber' ? 'amber' : ''}">${b.ratio}</span>
           </div>
-          <div class="mini-bar-row">
-            <span>מהשיחות</span>
-            <div class="mini-track"><div class="mini-fill navy" style="width: ${item.convs}%;"></div></div>
-            <strong style="text-align: left;">${item.convs}%</strong>
+          <div class="bar-track" style="height: 20px;">
+            <div class="bar-fill ${b.color}" style="width: ${b.pct}%;"></div>
           </div>
         </div>
       `).join('');
+
+      // Usage Logs
+      document.getElementById('usageGrid').innerHTML = t.usages.map(u => `
+        <div class="usage-item">
+          <div class="usage-item-title">${u.title}</div>
+          <div class="mini-bar-row">
+            <span>${t.teachersLbl}</span>
+            <div class="mini-track"><div class="mini-fill teal" style="width: ${u.teachers}%;"></div></div>
+            <strong style="text-align: end;">${u.teachers}%</strong>
+          </div>
+          <div class="mini-bar-row">
+            <span>${t.convsLbl}</span>
+            <div class="mini-track"><div class="mini-fill navy" style="width: ${u.convs}%;"></div></div>
+            <strong style="text-align: end;">${u.convs}%</strong>
+          </div>
+        </div>
+      `).join('');
+
+      // Substitution
+      document.getElementById('subGrid').innerHTML = t.subs.map(s => `
+        <div class="sub-row">
+          <div class="sub-head">
+            <span class="sub-name">${s.name}</span>
+            <span class="delta-pill ${s.up ? 'up' : 'down'}">${s.delta} ${t.ppUnit}</span>
+          </div>
+          <div class="sub-bar-line">
+            <span>${t.compLbl}</span>
+            <div class="bar-track" style="height: 15px;"><div class="bar-fill slate" style="width: ${s.base}%;"></div></div>
+            <strong style="text-align: end;">${s.base}%</strong>
+          </div>
+          <div class="sub-bar-line">
+            <span>${t.adoptLbl}</span>
+            <div class="bar-track" style="height: 15px;"><div class="bar-fill ${s.up ? 'teal' : 'navy'}" style="width: ${s.treat}%;"></div></div>
+            <strong style="text-align: end;">~${s.treat}%</strong>
+          </div>
+        </div>
+      `).join('');
+
+      // Mechanisms
+      document.getElementById('mechGrid').innerHTML = t.mechs.map(m => `
+        <article class="mech-card">
+          <h3>${m.title}</h3>
+          <span class="mech-stat">${m.stat}</span>
+          <p>${m.body}</p>
+        </article>
+      `).join('');
     }
 
-    // Toggle Achievement Scale
-    document.querySelectorAll('.seg-btn').forEach(btn => {
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      renderDynamicCharts();
+    }
+
+    // Language buttons
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Theme buttons
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.seg-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        renderAchievementChart(btn.dataset.scale);
+        const theme = btn.dataset.themeBtn;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b === btn));
       });
     });
 
-    // Usage Tabs
+    // Achievement scale toggle
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentScale = btn.dataset.scale;
+        document.querySelectorAll('.seg-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active);
+        });
+        renderDynamicCharts();
+      });
+    });
+
+    // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn);
         });
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.getElementById(btn.dataset.tab).classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
       });
     });
 
-    // Methodology Details Accordion
+    // Methodology accordion
     const methodToggle = document.getElementById('methodToggle');
     const methodDetails = document.getElementById('methodDetails');
     const methodArrow = document.getElementById('methodArrow');
     methodToggle.addEventListener('click', () => {
-      const isOpen = methodDetails.classList.toggle('open');
-      methodToggle.setAttribute('aria-expanded', isOpen);
-      methodArrow.textContent = isOpen ? '▴' : '▾';
+      const open = methodDetails.classList.toggle('open');
+      methodToggle.setAttribute('aria-expanded', open);
+      methodArrow.textContent = open ? '▴' : '▾';
     });
 
-    // Initial Render
-    renderAchievementChart('school');
-    renderUsageGrid();
+    // About modal
+    const aboutModal = document.getElementById('aboutModal');
+    const openAboutBtn = document.getElementById('openAboutBtn');
+    const closeAboutBtn = document.getElementById('closeAboutBtn');
+    openAboutBtn.addEventListener('click', () => aboutModal.classList.add('open'));
+    closeAboutBtn.addEventListener('click', () => aboutModal.classList.remove('open'));
+    aboutModal.addEventListener('click', e => {
+      if (e.target === aboutModal) aboutModal.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') aboutModal.classList.remove('open');
+    });
+
+    // Initial render
+    applyLanguage('he');
   </script>
 </body>
 </html>
