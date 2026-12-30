@@ -542,6 +542,82 @@
         }
         .toast.open { display: flex; }
 
+        /* 3-Second Contextual Hover Help Popup */
+        .help-popup {
+            position: fixed;
+            z-index: 95;
+            max-width: 310px;
+            min-width: 220px;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--brand-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            padding: 10px 12px;
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(4px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .help-popup.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .help-popup-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .help-popup-title {
+            font-weight: 800;
+            font-size: 12.5px;
+            color: var(--brand);
+        }
+        .help-popup-close {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .help-popup-close:hover { background: var(--bg-muted); color: var(--text-main); }
+        .help-popup-body { color: var(--text-secondary); margin: 0; }
+        .help-popup-tip {
+            margin-top: 6px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: var(--brand-soft);
+            color: var(--brand);
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .help-popup-arrow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--brand-border);
+            transform: rotate(45deg);
+        }
+        .help-popup.pos-bottom .help-popup-arrow {
+            top: -6px;
+            border-bottom: none;
+            border-right: none;
+        }
+        .help-popup.pos-top .help-popup-arrow {
+            bottom: -6px;
+            border-top: none;
+            border-left: none;
+        }
+
         .hidden { display: none !important; }
 
         /* =====================================================================
@@ -549,7 +625,7 @@
            ===================================================================== */
         @media print {
             body { background: #fff !important; color: #000 !important; }
-            .app-header, .no-print, .toast, .modal-backdrop, #errorBanner, #rosterHintBanner { display: none !important; }
+            .app-header, .no-print, .toast, .help-popup, .modal-backdrop, #errorBanner, #rosterHintBanner { display: none !important; }
             .app-main { padding: 0 !important; max-width: 100% !important; }
             .tab-panel { display: none !important; }
             #tab-students { display: flex !important; }
@@ -580,12 +656,12 @@
                 <span id="dataSourceBadge" class="pill pill-amber" data-i18n="badgeDemo">נתוני דמה</span>
                 <span id="gradebookBadge" class="pill pill-emerald" data-i18n="badgeGrades">+ ציונים</span>
 
-                <label class="btn btn-primary" for="csvFileInput" title="Upload Moodle Logs CSV">
+                <label class="btn btn-primary" for="csvFileInput" data-help-key="upload_logs">
                     <span>📄</span><span data-i18n="uploadLogs">לוגים (CSV)</span>
                     <input id="csvFileInput" type="file" accept=".csv,.xlsx,.xls" class="hidden">
                 </label>
 
-                <label class="btn btn-emerald" for="gradebookFileInput" title="Upload Moodle Gradebook CSV">
+                <label class="btn btn-emerald" for="gradebookFileInput" data-help-key="upload_grades">
                     <span>🎓</span><span data-i18n="uploadGrades">ציונים</span>
                     <input id="gradebookFileInput" type="file" accept=".csv,.xlsx,.xls" class="hidden">
                 </label>
@@ -608,12 +684,12 @@
 
             <!-- Right/End: Utility Controls -->
             <div class="header-group">
-                <button id="anonToggleBtn" class="btn btn-subtle" onclick="toggleAnonymize()" title="Anonymize student names">
+                <button id="anonToggleBtn" class="btn btn-subtle" onclick="toggleAnonymize()" data-help-key="anonymize_toggle">
                     <span>🕵️</span><span data-i18n="btnAnon">אנונימי</span>
                 </button>
 
                 <div class="dropdown-wrap">
-                    <button id="exportAnonBtn" class="btn btn-subtle" onclick="toggleExportMenu(event)" title="Export Anonymized CSV">
+                    <button id="exportAnonBtn" class="btn btn-subtle" onclick="toggleExportMenu(event)" data-help-key="export_anon">
                         <span>⬇️</span><span data-i18n="btnExportAnon">ייצוא אנונימי</span>
                     </button>
                     <div id="exportAnonMenu" class="dropdown-menu">
@@ -628,16 +704,16 @@
 
                 <div class="divider-v"></div>
 
-                <select id="langSelect" class="select" style="padding: 4px 6px; font-weight: 700;" onchange="setLanguage(this.value)" title="Language">
+                <select id="langSelect" class="select" style="padding: 4px 6px; font-weight: 700;" onchange="setLanguage(this.value)" data-help-key="lang_toggle">
                     <option value="he">עב</option>
                     <option value="ar">عر</option>
                     <option value="en">EN</option>
                 </select>
 
-                <button id="themeToggleBtn" class="btn btn-subtle btn-icon" onclick="toggleTheme()" title="Light / Dark Theme">🌙</button>
-                <button id="densityToggleBtn" class="btn btn-subtle btn-icon" onclick="toggleDensity()" title="Compact / Comfortable Density">⇅</button>
-                <button class="btn btn-subtle btn-icon" onclick="openModal('rosterModal')" title="Manage Roster">👥</button>
-                <button class="btn btn-brand-soft" onclick="openModal('aboutModal')"><span>❓</span><span data-i18n="btnAbout">אודות</span></button>
+                <button id="themeToggleBtn" class="btn btn-subtle btn-icon" onclick="toggleTheme()" data-help-key="theme_toggle">🌙</button>
+                <button id="densityToggleBtn" class="btn btn-subtle btn-icon" onclick="toggleDensity()" data-help-key="density_toggle">⇅</button>
+                <button class="btn btn-subtle btn-icon" onclick="openModal('rosterModal')" data-help-key="manage_roster">👥</button>
+                <button class="btn btn-brand-soft" onclick="openModal('aboutModal')" data-help-key="about_btn"><span>❓</span><span data-i18n="btnAbout">אודות</span></button>
             </div>
         </div>
     </header>
@@ -693,7 +769,7 @@
                         <h3 class="section-title" data-i18n="heatmapTitle">מפת חום פעילות שבועית (סטודנטים × שבועות)</h3>
                         <p class="section-sub" data-i18n="heatmapSub">מאפשרת לזהות במבט אחד נשירה או ירידה הדרגתית בפעילות לאורך הסמסטר</p>
                     </div>
-                    <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-muted);">
+                    <div data-help-key="heatmap_legend" style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-muted); cursor:help;">
                         <span data-i18n="hmLow">נמוך</span>
                         <span class="hm-cell hm-0">0</span>
                         <span class="hm-cell hm-1">1+</span>
@@ -748,7 +824,7 @@
 
             <!-- Collapsible Risk Settings & Persisted Custom Due Dates -->
             <div class="card card-flush">
-                <button onclick="toggleRiskSettings()" style="width:100%; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:12.5px;">
+                <button onclick="toggleRiskSettings()" data-help-key="risk_settings_btn" style="width:100%; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:12.5px;">
                     <span>⚙️ <span data-i18n="riskSettingsTitle">הגדרות רגישות ותאריכי יעד (נשמר אוטומטית בדפדפן לקורס זה)</span></span>
                     <span id="riskSettingsArrow">▼</span>
                 </button>
@@ -1108,12 +1184,27 @@
                         </p>
                     </div>
                 </div>
+
+                <div class="card" style="background:var(--bg-subtle); font-size:12px; color:var(--text-secondary);" data-i18n="hoverHelpNote">
+                    💡 <strong>טיפ עזרה מהירה:</strong> ריחוף עם העכבר למשך <strong>3 שניות</strong> על כפתורי ההעלאה, תגי הסטטוס, כרטיסי המדדים או גורמי הסיכון יפתח חלונית הסבר מפורטת.
+                </div>
             </div>
             <div class="modal-foot">
                 <span style="font-size:11px; color:var(--text-muted);" data-i18n="clientSideNote">100% עיבוד מקומי בדפדפן • ללא שרת חיצוני</span>
                 <button class="btn btn-primary" onclick="closeModal('aboutModal')" data-i18n="btnClose">סגור</button>
             </div>
         </div>
+    </div>
+
+    <!-- 3-Second Contextual Hover Help Popup -->
+    <div id="helpPopup" class="help-popup pos-bottom" role="tooltip" aria-hidden="true">
+        <div id="helpPopupArrow" class="help-popup-arrow"></div>
+        <div class="help-popup-head">
+            <span id="helpPopupTitle" class="help-popup-title"></span>
+            <button class="help-popup-close" onclick="hideHelpPopup()" aria-label="Close">×</button>
+        </div>
+        <p id="helpPopupBody" class="help-popup-body"></p>
+        <div id="helpPopupTip" class="help-popup-tip hidden"></div>
     </div>
 
     <!-- Toast Notification -->
@@ -1166,6 +1257,7 @@
                 aboutPromptTitle: 'הפרומפט שיצר את האפליקציה:', copyPrompt: 'העתק פרומפט', copied: 'הועתק! ✓',
                 guideLogsTitle: '1. ייצוא יומני מעקב (Logs CSV)', guideLogsBody: 'ב-Moodle: דוחות ← יומני מעקב (Logs) ← "קבלת יומני מעקב אלו" ← הורדת טבלה כ-CSV ← העלאה או גרירה למסך.',
                 guideGradesTitle: '2. ייצוא גיליון ציונים (Gradebook CSV)', guideGradesBody: 'ב-Moodle: ציונים (Grades) ← ייצוא (Export) ← קובץ טקסט מופרד בפסיקים (CSV) ← העלאה דרך "ציונים".',
+                hoverHelpNote: '💡 <strong>טיפ עזרה מהירה:</strong> ריחוף עם העכבר למשך <strong>3 שניות</strong> על כפתורי ההעלאה, תגי הסטטוס, כרטיסי המדדים או גורמי הסיכון יפתח חלונית הסבר מפורטת.',
                 clientSideNote: '100% עיבוד מקומי בדפדפן • ללא שרת חיצוני',
                 pseudoPrefix: 'סטודנט',
                 ghostLabel: '👻 רוח רפאים (מנותק)', lurkerLabel: '👀 צופה שקט (ללא הגשות)', activeLabel: '✓ פעיל',
@@ -1216,6 +1308,7 @@
                 aboutPromptTitle: 'Original Creation Prompt:', copyPrompt: 'Copy Prompt', copied: 'Copied! ✓',
                 guideLogsTitle: '1. Export Moodle Logs CSV', guideLogsBody: 'In Moodle: Reports → Logs → "Get these logs" → Download table data as CSV → Upload or drag-and-drop.',
                 guideGradesTitle: '2. Export Moodle Gradebook CSV', guideGradesBody: 'In Moodle: Grades → Export → Plain text file (CSV) → Upload via "Grades".',
+                hoverHelpNote: '💡 <strong>Quick Help Tip:</strong> Hover for <strong>3 seconds</strong> over upload buttons, KPI cards, status badges, or risk factors to open a contextual help popup.',
                 clientSideNote: '100% Client-Side Processing • Zero External Servers',
                 pseudoPrefix: 'Student',
                 ghostLabel: '👻 Ghost (Disengaged)', lurkerLabel: '👀 Passive Lurker', activeLabel: '✓ Active',
@@ -1266,6 +1359,7 @@
                 aboutPromptTitle: 'الأمر النصي (Prompt) الذي أنشأ التطبيق:', copyPrompt: 'نسخ الأمر', copied: 'تم النسخ! ✓',
                 guideLogsTitle: '1. تصدير السجلات (Logs CSV)', guideLogsBody: 'في Moodle: التقارير ← السجلات ← الحصول على السجلات ← تنزيل كـ CSV.',
                 guideGradesTitle: '2. تصدير العلامات (Gradebook CSV)', guideGradesBody: 'في Moodle: العلامات ← تصدير ← ملف نصي (CSV) ← رفع عبر زر "العلامات".',
+                hoverHelpNote: '💡 <strong>تلميح مساعدة سريعة:</strong> مرّر المؤشر لمدة <strong>3 ثوانٍ</strong> فوق أزرار الرفع أو شارات الحالة أو عوامل الخطر لفتح نافذة شرح تفصيلية.',
                 clientSideNote: 'معالجة محلية 100% في المتصفح • بدون خادم خارجي',
                 pseudoPrefix: 'طالب',
                 ghostLabel: '👻 منقطع تماماً', lurkerLabel: '👀 مراقب صامت (بلا تسليم)', activeLabel: '✓ نشط',
@@ -1278,6 +1372,156 @@
 
         let currentLang = 'he';
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.he[key] || key; }
+
+        /* =====================================================================
+           1B. TRILINGUAL 3-SECOND HOVER HELP DICTIONARY
+           ===================================================================== */
+        const HELP_POPUPS = {
+            he: {
+                upload_logs: { title: 'העלאת יומני מעקב (Logs CSV)', body: 'טעינת קובץ יומני מעקב שיוצא מ-Moodle (דוחות ← יומני מעקב ← הורדה כ-CSV). העיבוד מתבצע מקומית בדפדפן בלבד.', tip: 'ניתן גם לגרור את הקובץ ישירות למסך.' },
+                upload_grades: { title: 'העלאת גיליון ציונים (Gradebook CSV)', body: 'טעינת קובץ ציונים מ-Moodle (ציונים ← ייצוא ← CSV). המערכת מצליבה אוטומטית שמות סטודנטים ומטלות להצגת ציונים ומגמות.', tip: 'תומך בשם מלא או בעמודות שם פרטי/משפחה נפרדות.' },
+                export_anon: { title: 'ייצוא קובצי CSV אנונימיים', body: 'מוריד עותק אנונימי של הלוגים ו/או גיליון הציונים (מחליף שמות, מיילים, כתובות IP ומזהי משתמש בכינויים עקביים).', tip: 'אידיאלי להדגמת הדשבורד בסדנאות ללא חשיפת פרטים אישיים.' },
+                anonymize_toggle: { title: 'מצב אנונימי חי', body: 'מסתיר מיד את שמות הסטודנטים האמיתיים בכל הגרפים, הטבלאות והודעות הפנייה ומחליף אותם בכינויים (סטודנט 01, 02...).', tip: 'לחץ שוב כדי להחזיר את השמות האמיתיים.' },
+                manage_roster: { title: 'ניהול רשימת משתתפים', body: 'מאפשר להסיר או לכלול ידנית סטודנטים, מתרגלים, מרצים או סטודנטים שפרשו מהקורס.', tip: 'שימושי במיוחד כשקובץ הלוגים מסונן לפי תאריכים.' },
+                lang_toggle: { title: 'החלפת שפה (עב / عر / EN)', body: 'מעביר את כל הממשק, התגים וחלוניות העזרה בין עברית, ערבית ואנגלית עם התאמת כיוון RTL/LTR.' },
+                theme_toggle: { title: 'מצב בהיר / כהה', body: 'מחליף בין ערכת צבעים בהירה לערכת צבעים כהה לנוחות קריאה.' },
+                density_toggle: { title: 'צפיפות תצוגה', body: 'עובר בין תצוגה מרווחת לתצוגה צפופה (קומפקטית) להצגת יותר שורות על מסכים קטנים.' },
+                about_btn: { title: 'אודות ומדריך שימוש', body: 'פרטי המפתחים, הוראות ייצוא שלב-אחר-שלב מ-Moodle, והפרומפט המקורי שיצר את האפליקציה.' },
+                kpi_at_risk: { title: 'סטודנטים בסיכון', body: 'מציג כמה סטודנטים נמצאים בסיכון גבוה או בינוני, כולל פילוח בין צופים שקטים (👀) לרוחות רפאים (👻).', tip: 'לחץ למעבר ישיר ללשונית "בסיכון".' },
+                kpi_blog_posts: { title: 'פרסום פוסטים בבלוג', body: 'סך הפוסטים שפורסמו ביומן הלמידה/בלוג הקורס ושיעור הסטודנטים שפרסמו לפחות פוסט אחד.', tip: 'לחץ למעבר לניתוח הבלוג.' },
+                kpi_blog_comments: { title: 'תגובות בבלוג', body: 'סך התגובות שכתבו סטודנטים על פוסטים של עמיתים בבלוג.', tip: 'לחץ לסינון הסטודנטים שהגיבו.' },
+                kpi_forum_posts: { title: 'פתיחת דיונים בפורום', body: 'סך הדיונים החדשים שפתחו סטודנטים בקבוצות הדיון של הקורס.', tip: 'לחץ למעבר למטריצת הפורומים.' },
+                kpi_forum_replies: { title: 'תגובות בפורום', body: 'סך התגובות שכתבו סטודנטים בדיונים קיימים — מדד מרכזי לאינטראקציית עמיתים.' },
+                kpi_assignments: { title: 'הגשת מטלות והגשות חוזרות', body: 'סך ההגשות הייחודיות בכל המטלות הפעילות, ובסוגריים מספר ההגשות החוזרות (↻).', tip: 'לחץ לסינון הגשות חוזרות.' },
+                kpi_grading_status: { title: 'מצב בדיקה וציונים', body: 'כמה הגשות כבר נבדקו וקיבלו ציון מתוך כלל ההגשות, ממוצע הכיתה (אם נטען Gradebook) ומספר ההגשות הממתינות לבדיקה (⏳).', tip: 'לחץ לסינון הממתינים לבדיקה.' },
+                heatmap_legend: { title: 'מקרא מפת חום שבועית', body: 'כל משבצת מייצגת את מספר הפעולות שביצע הסטודנט באותו שבוע. צבע כהה יותר מעיד על פעילות גבוהה יותר; 0 מעיד על היעדר פעילות.' },
+                reciprocity_zero: { title: 'ללא תגובה נכנסת (0 תגובות)', body: 'הסטודנט פרסם פוסט או פתח דיון אך אף עמית טרם הגיב לו. מסייע לזהות סטודנטים מבודדים חברתית.' },
+                reciprocity_replied: { title: 'התקבלה אינטראקציה עמיתים', body: 'תרומת הסטודנט בפורום או בבלוג זכתה לתגובות מעמיתים.' },
+                status_graded: { title: 'נבדק וניתן ציון (✓)', body: 'תועד אירוע מתן ציון על ידי המרצה. אם נטען גיליון ציונים, מוצג גם הציון המספרי.' },
+                status_pending: { title: 'ממתין לבדיקה (⏳)', body: 'הסטודנט הגיש את המטלה, אך טרם תועד אירוע בדיקה ומתן ציון ביומן.' },
+                status_regrade: { title: 'הוגש מחדש לאחר בדיקה (↻⏳)', body: 'הסטודנט עדכן או הגיש שוב את המטלה לאחר שהמרצה כבר בדק אותה — דורש בדיקה חוזרת.' },
+                status_missing: { title: 'טרם הוגש (✗)', body: 'לא תועדה הגשה או ציון עבור מטלה זו.' },
+                badge_resub: { title: 'הגשות חוזרות (↻)', body: 'מציין כמה פעמים הסטודנט הגיש או עדכן קובץ/טקסט במטלה זו.' },
+                badge_feedback: { title: 'צפייה במשוב (👁)', body: 'מציין שהסטודנט פתח וקרא את המשוב שכתב המרצה וכמה פעמים צפה בו.' },
+                badge_late: { title: 'הגשה באיחור (⏰)', body: 'המטלה הוגשה לאחר תאריך היעד המותאם אישית או לאחר חציון הכיתה + ימי החסד.' },
+                badge_ontime: { title: 'הוגש בזמן (✓)', body: 'המטלה הוגשה לפני תאריך היעד שנקבע.' },
+                risk_high: { title: 'סיכון גבוה (45–100)', body: 'ציון סיכון משוקלל של 45 ומעלה או זיהוי כ"רוח רפאים". מומלץ ליצור קשר אישי בהקדם.' },
+                risk_med: { title: 'סיכון בינוני (20–44)', body: 'ציון סיכון בין 20 ל-44 או זיהוי כ"צופה שקט". מומלץ מעקב ותזכורת תומכת.' },
+                risk_ok: { title: 'תקין (0–19)', body: 'השתתפות ועמידה בזמנים תקינות ללא אינדיקטורים חריגים.' },
+                rf_ghost: { title: '👻 רוח רפאים (מנותק)', body: '0 כניסות לקורס או ניתוק ממושך ללא צפיות אחרונות וללא הגשות — חשש לנשירה או היעדרות.' },
+                rf_lurker: { title: '👀 צופה שקט (Lurker)', body: 'נכנס וצופה תכופות בחומרים ובמטלות אך עם 0 הגשות. לרוב מעיד על קושי, חסם או חרדה — דורש פנייה תומכת.' },
+                rf_missing: { title: 'חוסרים בהגשות', body: 'הסטודנט לא הגיש 2 מטלות פעילות או יותר.' },
+                rf_late: { title: 'איחורים בהגשה', body: 'הסטודנט הגיש מטלה אחת או יותר לאחר תאריך היעד (או חציון הכיתה + ימי חסד).' },
+                rf_grade_drop: { title: 'ירידה חדה בציונים', body: 'זוהתה מגמת ירידה משמעותית בציונים בין מטלות עוקבות מעבר לסף שהוגדר.' },
+                rf_low_grade: { title: 'ממוצע ציונים נמוך', body: 'ממוצע הציונים של הסטודנט נמוך מסף המעקב שהוגדר בהגדרות הסיכון.' },
+                rf_no_peer: { title: 'חוסר מעורבות חברתית', body: '0 פוסטים בבלוג, 0 דיונים ו-0 תגובות בפורומים.' },
+                rf_unread_fb: { title: 'משוב שלא נקרא', body: 'הסטודנט קיבל ציון ומשוב ב-2 מטלות או יותר אך טרם פתח לצפות בהם.' },
+                rf_unenrolled: { title: 'סטודנט שפרש (Unenrolled)', body: 'תועד אירוע הסרה מהקורס ביומן. מוסתר אוטומטית מהתראות הסיכון.' },
+                outreach_btn: { title: 'העתקת הודעת פנייה אישית', body: 'מייצר ומעתיק ללוח הודעת בדיקת דופק מותאמת אישית לפי הפרופיל (צופה שקט, רוח רפאים או פערים במטלות).' },
+                risk_settings_btn: { title: 'הגדרות רגישות ותאריכי יעד', body: 'מאפשר לכוונן ספי סיכון ולהגדיר תאריכי יעד מדויקים לכל מטלה. נשמר אוטומטית בדפדפן (ללא מידע אישי).' }
+            },
+            en: {
+                upload_logs: { title: 'Upload Moodle Logs CSV', body: 'Load a Moodle Logs export (Reports → Logs → Download as CSV). Processed 100% locally in your browser.', tip: 'You can also drag & drop the file anywhere on the page.' },
+                upload_grades: { title: 'Upload Moodle Gradebook CSV', body: 'Load a Moodle Gradebook export (Grades → Export → CSV). Automatically matches students and assignments to display numeric grades and trends.', tip: 'Supports both single-column and split First/Last name headers.' },
+                export_anon: { title: 'Export Anonymized CSVs', body: 'Downloads consistently anonymized Logs and/or Gradebook CSV files (strips real names, emails, IPs, and user IDs).', tip: 'Ideal for live workshop demos without exposing student PII.' },
+                anonymize_toggle: { title: 'Live Anonymize Mode', body: 'Instantly masks real student names across all charts, tables, and outreach messages into pseudonyms (Student 01, 02...).', tip: 'Click again to restore real names.' },
+                manage_roster: { title: 'Manage Roster', body: 'Manually include or exclude students, TAs, lecturers, or dropped/unenrolled users.', tip: 'Especially useful when uploading date-filtered logs.' },
+                lang_toggle: { title: 'Language Switcher (HE / AR / EN)', body: 'Switches the entire UI, labels, and help popups between Hebrew, Arabic, and English with automatic RTL/LTR layout.' },
+                theme_toggle: { title: 'Light / Dark Theme', body: 'Toggles between Light and Dark color schemes.' },
+                density_toggle: { title: 'Display Density', body: 'Switches between Comfortable and Compact padding to fit more rows on smaller screens.' },
+                about_btn: { title: 'About & User Guide', body: 'Credits, step-by-step Moodle CSV export instructions, and the original prompt that created this app.' },
+                kpi_at_risk: { title: 'At-Risk Students', body: 'Shows High and Medium risk counts, breaking down Passive Lurkers (👀) vs. Ghosts (👻).', tip: 'Click to jump directly to the At-Risk tab.' },
+                kpi_blog_posts: { title: 'Blog Posts', body: 'Total posts published in the course blog and the percentage of students who posted at least once.', tip: 'Click to open the Blog view.' },
+                kpi_blog_comments: { title: 'Blog Comments', body: 'Total peer comments written on course blog posts.', tip: 'Click to filter students who commented.' },
+                kpi_forum_posts: { title: 'Forum Discussions', body: 'Total new discussion threads started by students.', tip: 'Click to open the Forums matrix.' },
+                kpi_forum_replies: { title: 'Forum Replies', body: 'Total replies written in existing threads — a key indicator of peer interaction.' },
+                kpi_assignments: { title: 'Assignments & Resubmissions', body: 'Total unique submissions across active assignments, plus resubmission count (↻).', tip: 'Click to filter resubmissions.' },
+                kpi_grading_status: { title: 'Grading Status & Grades', body: 'Graded vs. total submissions, class average (if Gradebook is loaded), and pending grading count (⏳).', tip: 'Click to filter submissions pending grading.' },
+                heatmap_legend: { title: 'Weekly Heatmap Legend', body: 'Each cell shows total logged actions for that student in a given week. Darker green = higher activity; 0 = inactive week.' },
+                reciprocity_zero: { title: '0 Replies Received', body: 'Student posted a discussion or blog entry that received zero peer replies — helps spot isolated learners.' },
+                reciprocity_replied: { title: 'Peer Interaction Received', body: 'Student contributions received replies or comments from peers.' },
+                status_graded: { title: 'Graded (✓)', body: 'Lecturer grading event logged. Shows numeric score when Gradebook CSV is loaded.' },
+                status_pending: { title: 'Pending Grading (⏳)', body: 'Submitted by student, awaiting lecturer grading.' },
+                status_regrade: { title: 'Resubmitted After Grading (↻⏳)', body: 'Student updated/resubmitted after the last grading event — needs re-review.' },
+                status_missing: { title: 'Not Submitted (✗)', body: 'No submission or grade recorded for this assignment.' },
+                badge_resub: { title: 'Resubmission Count (↻)', body: 'Number of submission or file-update events logged for this assignment.' },
+                badge_feedback: { title: 'Feedback Viewed (👁)', body: 'Student opened and viewed the lecturer feedback (with view count).' },
+                badge_late: { title: 'Late Submission (⏰)', body: 'Submitted past the custom due date or class median + grace days.' },
+                badge_ontime: { title: 'On-Time Submission (✓)', body: 'Submitted on or before the due date.' },
+                risk_high: { title: 'High Risk (45–100)', body: 'Weighted risk score ≥ 45 or classified as Ghost. Prompt personal outreach recommended.' },
+                risk_med: { title: 'Medium Risk (20–44)', body: 'Weighted risk score 20–44 or classified as Passive Lurker. Supportive check-in recommended.' },
+                risk_ok: { title: 'On Track (0–19)', body: 'Healthy engagement and submission timeliness with no major risk flags.' },
+                rf_ghost: { title: '👻 Ghost (Disengaged)', body: '0 logins or prolonged inactivity with 0 recent views and 0 submissions — likely absent or dropped.' },
+                rf_lurker: { title: '👀 Passive Lurker', body: 'Frequently views course/assignments but has 0 submissions — often stuck or anxious; warrants supportive outreach.' },
+                rf_missing: { title: 'Missing Assignments', body: 'Student is missing 2 or more active assignments.' },
+                rf_late: { title: 'Late Submissions', body: 'One or more assignments submitted past the due date.' },
+                rf_grade_drop: { title: 'Grade Drop', body: 'Significant downward trend across consecutive assignment grades exceeding the threshold.' },
+                rf_low_grade: { title: 'Low Grade Average', body: 'Student average grade is below the configured minimum threshold.' },
+                rf_no_peer: { title: 'Low Peer Interaction', body: '0 blog posts, 0 forum discussions, and 0 forum replies.' },
+                rf_unread_fb: { title: 'Unread Feedback', body: 'Student has 2+ graded assignments whose feedback was never opened.' },
+                rf_unenrolled: { title: 'Unenrolled Student', body: 'Unenrollment event detected in logs. Automatically excluded from risk alerts.' },
+                outreach_btn: { title: 'Copy Tailored Outreach', body: 'Generates and copies a personalized check-in message tailored to Ghost, Lurker, or missing-work profiles.' },
+                risk_settings_btn: { title: 'Risk Sensitivity & Due Dates', body: 'Customize risk thresholds and per-assignment due dates. Saved locally in your browser per course (zero PII).' }
+            },
+            ar: {
+                upload_logs: { title: 'رفع ملف السجلات (Logs CSV)', body: 'تحميل ملف سجلات Moodle (التقارير ← السجلات ← تنزيل كـ CSV). تتم المعالجة محلياً بالكامل.', tip: 'يمكنك أيضاً سحب الملف وإفلاته مباشرة هنا.' },
+                upload_grades: { title: 'رفع دفتر العلامات (Gradebook CSV)', body: 'تحميل ملف العلامات من Moodle (العلامات ← تصدير ← CSV) لدمج العلامات الرقمية تلقائياً.' },
+                export_anon: { title: 'تصدير ملفات CSV مجهولة', body: 'تنزيل نسخة مجهولة الهوية من السجلات أو العلامات (إزالة الأسماء والبريد وعناوين IP) للعروض التوضيحية الآمنة.' },
+                anonymize_toggle: { title: 'وضع إخفاء الهوية المباشر', body: 'يستبدل أسماء الطلاب الحقيقية بأسماء مستعارة في جميع الجداول والرسوم البيانية فوراً.' },
+                manage_roster: { title: 'إدارة القائمة', body: 'تضمين أو استبعاد الطلاب أو الطاقم أو المنسحبين يدوياً.' },
+                lang_toggle: { title: 'تبديل اللغة', body: 'التبديل بين العبرية والعربية والإنجليزية مع ضبط اتجاه الصفحة تلقائياً.' },
+                theme_toggle: { title: 'الوضع الفاتح / الداكن', body: 'التبديل بين المظهر الفاتح والمظلم.' },
+                density_toggle: { title: 'كثافة العرض', body: 'التبديل بين العرض المريح والمضغوط.' },
+                about_btn: { title: 'حول التطبيق والدليل', body: 'معلومات التطوير، خطوات التصدير من Moodle، والأمر النصي الأصلي.' },
+                kpi_at_risk: { title: 'طلاب في خطر', body: 'عدد الطلاب ذوي الخطر المرتفع والمتوسط مع التمييز بين المنقطعين (👻) والمراقبين الصامتين (👀).' },
+                kpi_blog_posts: { title: 'منشورات المدونة', body: 'إجمالي المنشورات ونسبة الطلاب المشاركين في المدونة.' },
+                kpi_blog_comments: { title: 'تعليقات المدونة', body: 'إجمالي التعليقات التي كتبها الطلاب على منشورات زملائهم.' },
+                kpi_forum_posts: { title: 'مناقشات المنتدى', body: 'إجمالي المناقشات الجديدة التي فتحها الطلاب.' },
+                kpi_forum_replies: { title: 'ردود المنتدى', body: 'إجمالي الردود على مناقشات الزملاء.' },
+                kpi_assignments: { title: 'تسليم الواجبات', body: 'إجمالي التسليمات الفريدة وعدد إعادات التسليم (↻).' },
+                kpi_grading_status: { title: 'حالة التقييم والعلامات', body: 'عدد الواجبات المقيّمة ومتوسط العلامات والواجبات بانتظار التقييم (⏳).' },
+                heatmap_legend: { title: 'مفتاح خريطة الحرارة', body: 'كل خلية تمثل عدد الأنشطة الأسبوعية للطالب. اللون الأغمق يعني نشاطاً أعلى.' },
+                reciprocity_zero: { title: 'بدون ردود (0)', body: 'نشر الطالب موضوعاً لم يتلقَّ أي رد من الزملاء بعد.' },
+                reciprocity_replied: { title: 'تلقى تفاعلاً', body: 'حصلت مشاركة الطالب على ردود من الزملاء.' },
+                status_graded: { title: 'تم التقييم (✓)', body: 'تم تسجيل تقييم المحاضر، وتظهر العلامة الرقمية عند رفع دفتر العلامات.' },
+                status_pending: { title: 'بانتظار التقييم (⏳)', body: 'سلّم الطالب الواجب وبانتظار تقييم المحاضر.' },
+                status_regrade: { title: 'أُعيد تسليمه بعد التقييم (↻⏳)', body: 'قام الطالب بتحديث التسليم بعد التقييم الأخير ويحتاج لإعادة مراجعة.' },
+                status_missing: { title: 'لم يسلّم (✗)', body: 'لا يوجد تسليم مسجل لهذا الواجب.' },
+                badge_resub: { title: 'إعادة التسليم (↻)', body: 'عدد محاولات التسليم أو التحديث لهذا الواجب.' },
+                badge_feedback: { title: 'مشاهدة الملاحظات (👁)', body: 'فتح الطالب ملاحظات المحاضر وقرأها.' },
+                badge_late: { title: 'تسليم متأخر (⏰)', body: 'تم التسليم بعد الموعد المحدد أو وسيط الصف + أيام السماح.' },
+                badge_ontime: { title: 'في الوقت المحدد (✓)', body: 'تم التسليم قبل الموعد النهائي.' },
+                risk_high: { title: 'خطر مرتفع (45–100)', body: 'مؤشر خطر مرتفع أو انقطاع تام. يُنصح بالتواصل الفوري.' },
+                risk_med: { title: 'خطر متوسط (20–44)', body: 'مؤشر خطر متوسط أو مراقب صامت. يُنصح بمتابعة داعمة.' },
+                risk_ok: { title: 'سليم (0–19)', body: 'مشاركة والتزام طبيعيان دون مؤشرات خطر.' },
+                rf_ghost: { title: '👻 منقطع تماماً', body: '0 دخول أو انقطاع طويل بلا مشاهدات أو تسليمات.' },
+                rf_lurker: { title: '👀 مراقب صامت', body: 'يشاهد المواد باستمرار لكنه لم يسلّم أي واجب — قد يواجه صعوبة ويحتاج دعماً.' },
+                rf_missing: { title: 'واجبات مفقودة', body: 'لم يسلّم الطالب واجبين نشطين أو أكثر.' },
+                rf_late: { title: 'تأخير في التسليم', body: 'تسليم واجب واحد أو أكثر بعد الموعد النهائي.' },
+                rf_grade_drop: { title: 'انخفاض العلامات', body: 'تراجع ملحوظ في العلامات عبر الواجبات المتتالية.' },
+                rf_low_grade: { title: 'متوسط علامات منخفض', body: 'متوسط الطالب أقل من الحد الأدنى المحدد.' },
+                rf_no_peer: { title: 'تفاعل اجتماعي منخفض', body: '0 منشورات ومداخلات وردود.' },
+                rf_unread_fb: { title: 'ملاحظات غير مقروءة', body: 'لم يفتح الطالب ملاحظات المحاضر في واجبين مقيّمين أو أكثر.' },
+                rf_unenrolled: { title: 'طالب منسحب', body: 'تم رصد إزالة الطالب من المساق ويُستبعد تلقائياً من تنبيهات الخطر.' },
+                outreach_btn: { title: 'نسخ رسالة متابعة', body: 'ينشئ وينسخ رسالة متابعة شخصية مخصصة لحالة الطالب.' },
+                risk_settings_btn: { title: 'إعدادات الحساسية والمواعيد', body: 'تخصيص حدود الخطر وتواريخ التسليم (تُحفظ محلياً دون بيانات شخصية).' }
+            }
+        };
+
+        function getHelpEntry(key) {
+            return (HELP_POPUPS[currentLang] && HELP_POPUPS[currentLang][key]) || HELP_POPUPS.he[key] || null;
+        }
+        function riskFactorHelpKey(type) {
+            const map = { ghost: 'rf_ghost', lurker: 'rf_lurker', inactivity: 'rf_ghost', missing: 'rf_missing', late: 'rf_late', grade_drop: 'rf_grade_drop', low_grade: 'rf_low_grade', social: 'rf_no_peer', feedback: 'rf_unread_fb' };
+            return map[type] || 'risk_med';
+        }
+        function subStatusHelpKey(status) {
+            const map = { graded: 'status_graded', pending: 'status_pending', resub_pending: 'status_regrade', missing: 'status_missing' };
+            return map[status] || 'status_missing';
+        }
+        function riskLevelHelpKey(level) {
+            return level === 'high' ? 'risk_high' : (level === 'medium' ? 'risk_med' : 'risk_ok');
+        }
 
         /* =====================================================================
            2. DEMO DATASET (ZERO REAL PII — "קורס כיפוף בננות מתקדם")
@@ -1322,23 +1566,14 @@
                     { name: 'נועה קוונדיש', status: 'enrolled', totalEvents: 138, recentViews: 12, courseTotalGrade: 91, lastSeen: '07/11/2026 19:10', weeklyActivity: [10, 12, 10, 7], blogPosts: 3, blogComments: 0, blogCommentsReceived: 0, blogViews: 8, blogPostDates: ['20/10/2026', '25/10/2026', '02/11/2026'], blogCommentDates: [], forumDiscussions: 3, forumReplies: 2, forumRepliesReceived: 1, forumsDetail: { forum_1: { discussions: 1, replies: 1, repliesReceived: 1 }, forum_2: { discussions: 1, replies: 1, repliesReceived: 0 }, forum_4: { discussions: 1, replies: 0, repliesReceived: 0 } }, assignmentsDetail: { assign_1: { count: 1, updates: 1, lastDate: '20/10/2026 21:30', graded: true, gradedDate: '23/10/2026 22:38', grade: 92, feedbackViewed: 1 }, assign_2: { count: 1, updates: 1, lastDate: '25/10/2026 22:00', graded: true, gradedDate: '28/10/2026 18:25', grade: 90, feedbackViewed: 1 }, assign_3: { count: 1, updates: 1, lastDate: '02/11/2026 17:00', graded: true, gradedDate: '04/11/2026 10:40', grade: 91, feedbackViewed: 1 }, assign_4: { count: 1, updates: 1, lastDate: '07/11/2026 19:00', graded: false, gradedDate: '', grade: null, feedbackViewed: 0 } } },
                     { name: 'רוני צהוב', status: 'enrolled', totalEvents: 126, recentViews: 10, courseTotalGrade: 87, lastSeen: '06/11/2026 14:20', weeklyActivity: [9, 10, 8, 6], blogPosts: 2, blogComments: 1, blogCommentsReceived: 1, blogViews: 7, blogPostDates: ['22/10/2026', '31/10/2026'], blogCommentDates: ['02/11/2026'], forumDiscussions: 3, forumReplies: 1, forumRepliesReceived: 1, forumsDetail: { forum_1: { discussions: 1, replies: 0, repliesReceived: 1 }, forum_2: { discussions: 1, replies: 1, repliesReceived: 0 }, forum_3: { discussions: 1, replies: 0, repliesReceived: 0 } }, assignmentsDetail: { assign_1: { count: 3, updates: 3, lastDate: '21/10/2026 20:25', graded: true, gradedDate: '23/10/2026 22:33', grade: 88, feedbackViewed: 3 }, assign_2: { count: 1, updates: 1, lastDate: '26/10/2026 20:15', graded: true, gradedDate: '28/10/2026 18:30', grade: 86, feedbackViewed: 1 }, assign_3: { count: 1, updates: 1, lastDate: '02/11/2026 11:30', graded: false, gradedDate: '', grade: null, feedbackViewed: 0 }, assign_4: { count: 1, updates: 1, lastDate: '06/11/2026 14:10', graded: false, gradedDate: '', grade: null, feedbackViewed: 0 } } },
                     { name: 'אלון טרופי', status: 'enrolled', totalEvents: 112, recentViews: 9, courseTotalGrade: 85, lastSeen: '05/11/2026 22:00', weeklyActivity: [8, 9, 7, 5], blogPosts: 2, blogComments: 0, blogCommentsReceived: 0, blogViews: 6, blogPostDates: ['20/10/2026', '31/10/2026'], blogCommentDates: [], forumDiscussions: 2, forumReplies: 2, forumRepliesReceived: 1, forumsDetail: { forum_1: { discussions: 1, replies: 0, repliesReceived: 0 }, forum_3: { discussions: 1, replies: 2, repliesReceived: 1 } }, assignmentsDetail: { assign_1: { count: 1, updates: 1, lastDate: '21/10/2026 19:10', graded: true, gradedDate: '23/10/2026 22:40', grade: 85, feedbackViewed: 1 }, assign_2: { count: 2, updates: 2, lastDate: '29/10/2026 20:40', graded: true, gradedDate: '28/10/2026 19:00', grade: 84, feedbackViewed: 1 }, assign_3: { count: 1, updates: 1, lastDate: '02/11/2026 21:10', graded: true, gradedDate: '04/11/2026 11:00', grade: 86, feedbackViewed: 1 } } },
-                    // Sharp Grade Drop (94 -> 78 -> 58)
                     { name: 'עמית מוזה', status: 'enrolled', totalEvents: 92, recentViews: 8, courseTotalGrade: 77, lastSeen: '05/11/2026 12:40', weeklyActivity: [10, 8, 5, 3], blogPosts: 2, blogComments: 0, blogCommentsReceived: 0, blogViews: 4, blogPostDates: ['22/10/2026', '05/11/2026'], blogCommentDates: [], forumDiscussions: 2, forumReplies: 1, forumRepliesReceived: 0, forumsDetail: { forum_2: { discussions: 1, replies: 1, repliesReceived: 0 }, forum_4: { discussions: 1, replies: 0, repliesReceived: 0 } }, assignmentsDetail: { assign_1: { count: 1, updates: 1, lastDate: '21/10/2026 18:00', graded: true, gradedDate: '23/10/2026 22:45', grade: 94, feedbackViewed: 1 }, assign_2: { count: 1, updates: 1, lastDate: '26/10/2026 16:50', graded: true, gradedDate: '28/10/2026 18:40', grade: 78, feedbackViewed: 0 }, assign_3: { count: 1, updates: 1, lastDate: '02/11/2026 12:35', graded: true, gradedDate: '04/11/2026 11:15', grade: 58, feedbackViewed: 0 } } },
-                    // Chronic Late Submitter & Ignores Feedback
                     { name: 'גיא פלנטיין', status: 'enrolled', totalEvents: 86, recentViews: 11, courseTotalGrade: 74, lastSeen: '08/11/2026 08:15', weeklyActivity: [5, 6, 6, 5], blogPosts: 1, blogComments: 0, blogCommentsReceived: 0, blogViews: 5, blogPostDates: ['25/10/2026'], blogCommentDates: [], forumDiscussions: 2, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: { forum_1: { discussions: 1, replies: 0, repliesReceived: 0 }, forum_3: { discussions: 1, replies: 0, repliesReceived: 0 } }, assignmentsDetail: { assign_1: { count: 1, updates: 1, lastDate: '27/10/2026 20:30', graded: true, gradedDate: '29/10/2026 10:00', grade: 76, feedbackViewed: 0 }, assign_2: { count: 1, updates: 1, lastDate: '02/11/2026 19:10', graded: true, gradedDate: '04/11/2026 11:30', grade: 72, feedbackViewed: 0 }, assign_3: { count: 1, updates: 1, lastDate: '08/11/2026 08:10', graded: false, gradedDate: '', grade: null, feedbackViewed: 0 } } },
-                    // Medium Risk (Missing 2 assignments)
                     { name: 'שירה שייק', status: 'enrolled', totalEvents: 96, recentViews: 8, courseTotalGrade: 84, lastSeen: '06/11/2026 16:05', weeklyActivity: [9, 8, 4, 3], blogPosts: 3, blogComments: 0, blogCommentsReceived: 1, blogViews: 7, blogPostDates: ['20/10/2026', '25/10/2026', '06/11/2026'], blogCommentDates: [], forumDiscussions: 2, forumReplies: 1, forumRepliesReceived: 1, forumsDetail: { forum_1: { discussions: 1, replies: 0, repliesReceived: 0 }, forum_2: { discussions: 1, replies: 1, repliesReceived: 1 } }, assignmentsDetail: { assign_1: { count: 1, updates: 1, lastDate: '21/10/2026 18:20', graded: true, gradedDate: '23/10/2026 22:50', grade: 86, feedbackViewed: 1 }, assign_2: { count: 1, updates: 1, lastDate: '26/10/2026 17:30', graded: true, gradedDate: '28/10/2026 18:50', grade: 82, feedbackViewed: 0 } } },
-                    // Passive Lurker #1 (High views, logs in often, 0 submissions!)
                     { name: 'מאיה סמודי', status: 'enrolled', totalEvents: 78, recentViews: 22, courseTotalGrade: null, lastSeen: '08/11/2026 07:45', weeklyActivity: [7, 9, 8, 10], blogPosts: 0, blogComments: 0, blogCommentsReceived: 0, blogViews: 16, blogPostDates: [], blogCommentDates: [], forumDiscussions: 0, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: {}, assignmentsDetail: {} },
-                    // Passive Lurker #2 (Views everything, 0 submissions)
                     { name: 'תמר דקל', status: 'enrolled', totalEvents: 64, recentViews: 15, courseTotalGrade: null, lastSeen: '07/11/2026 21:00', weeklyActivity: [6, 7, 5, 6], blogPosts: 0, blogComments: 0, blogCommentsReceived: 0, blogViews: 11, blogPostDates: [], blogCommentDates: [], forumDiscussions: 1, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: { forum_3: { discussions: 1, replies: 0, repliesReceived: 0 } }, assignmentsDetail: {} },
-                    // High Risk (Low grade 62, 9 days inactive)
                     { name: 'עידו פרי', status: 'enrolled', totalEvents: 48, recentViews: 0, courseTotalGrade: 62, lastSeen: '30/10/2026 17:20', weeklyActivity: [8, 5, 0, 0], blogPosts: 1, blogComments: 0, blogCommentsReceived: 0, blogViews: 3, blogPostDates: ['24/10/2026'], blogCommentDates: [], forumDiscussions: 1, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: { forum_1: { discussions: 1, replies: 0, repliesReceived: 0 } }, assignmentsDetail: { assign_1: { count: 1, updates: 1, lastDate: '26/10/2026 18:45', graded: true, gradedDate: '28/10/2026 22:42', grade: 62, feedbackViewed: 0 } } },
-                    // Ghost #1 (Disengaged > 14 days, 0 recent views)
                     { name: 'אורי קופיקו', status: 'enrolled', totalEvents: 12, recentViews: 0, courseTotalGrade: null, lastSeen: '22/10/2026 16:00', weeklyActivity: [4, 0, 0, 0], blogPosts: 0, blogComments: 0, blogCommentsReceived: 0, blogViews: 1, blogPostDates: [], blogCommentDates: [], forumDiscussions: 0, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: {}, assignmentsDetail: {} },
-                    // Ghost #2 (0 Logins ever)
                     { name: 'ליבי ג׳ונגל', status: 'enrolled', totalEvents: 0, recentViews: 0, courseTotalGrade: null, lastSeen: '—', weeklyActivity: [0, 0, 0, 0], blogPosts: 0, blogComments: 0, blogCommentsReceived: 0, blogViews: 0, blogPostDates: [], blogCommentDates: [], forumDiscussions: 0, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: {}, assignmentsDetail: {} },
-                    // Unenrolled / Dropped Student (Excluded from Risk by default)
                     { name: 'אדם פורש (נשר)', status: 'unenrolled', totalEvents: 14, recentViews: 0, courseTotalGrade: null, lastSeen: '21/10/2026 10:00', weeklyActivity: [5, 0, 0, 0], blogPosts: 0, blogComments: 0, blogCommentsReceived: 0, blogViews: 2, blogPostDates: [], blogCommentDates: [], forumDiscussions: 0, forumReplies: 0, forumRepliesReceived: 0, forumsDetail: {}, assignmentsDetail: {} }
                 ],
                 excludedStaff: ['פרופ׳ בננה ציפורה', 'גדי מלכה', 'ראשים מכלול', '-']
@@ -2275,37 +2510,37 @@
             const avgG = grades.length ? Math.round(grades.reduce((a, b) => a + b, 0) / grades.length) : null;
 
             document.getElementById('overviewKpiGrid').innerHTML = `
-                <div class="card live-card" style="background:var(--rose-soft); border-color:var(--rose-border);" onclick="navToRisk('high')">
+                <div class="card live-card" data-help-key="kpi_at_risk" style="background:var(--rose-soft); border-color:var(--rose-border);" onclick="navToRisk('high')">
                     <div class="kpi-label" style="color:var(--rose);">🚨 ${t('tabRisk')}</div>
                     <div class="kpi-val" style="color:var(--rose);">${highRisk.length} <span style="font-size:12px; color:var(--amber);">(+${medRisk.length})</span></div>
                     <div class="kpi-sub">${entries.filter(e => e.risk.archetype === 'lurker').length} 👀 | ${entries.filter(e => e.risk.archetype === 'ghost').length} 👻</div>
                 </div>
-                <div class="card live-card" onclick="navToBlog('all')">
+                <div class="card live-card" data-help-key="kpi_blog_posts" onclick="navToBlog('all')">
                     <div class="kpi-label">📝 ${t('colPosts')}</div>
                     <div class="kpi-val">${blogP}</div>
                     <div class="kpi-sub">${blogPA}/${entries.length} (${pct(blogPA)}%)</div>
                 </div>
-                <div class="card live-card" onclick="navToBlog('commenters')">
+                <div class="card live-card" data-help-key="kpi_blog_comments" onclick="navToBlog('commenters')">
                     <div class="kpi-label">💬 ${t('colCommentsOut')}</div>
                     <div class="kpi-val">${blogC}</div>
                     <div class="kpi-sub">${blogCA}/${entries.length} (${pct(blogCA)}%)</div>
                 </div>
-                <div class="card live-card" onclick="navToForum('all')">
+                <div class="card live-card" data-help-key="kpi_forum_posts" onclick="navToForum('all')">
                     <div class="kpi-label">🗣️ ${t('colDisc')}</div>
                     <div class="kpi-val">${forumD}</div>
                     <div class="kpi-sub">${forumDA}/${entries.length} (${pct(forumDA)}%)</div>
                 </div>
-                <div class="card live-card" onclick="navToForum('all')">
+                <div class="card live-card" data-help-key="kpi_forum_replies" onclick="navToForum('all')">
                     <div class="kpi-label">↩️ ${t('colRep')}</div>
                     <div class="kpi-val">${forumR}</div>
                     <div class="kpi-sub">${forumRA}/${entries.length} (${pct(forumRA)}%)</div>
                 </div>
-                <div class="card live-card" onclick="navToAssign(null, 'resub')">
+                <div class="card live-card" data-help-key="kpi_assignments" onclick="navToAssign(null, 'resub')">
                     <div class="kpi-label">✅ ${t('tabAssign')}</div>
                     <div class="kpi-val">${subU} <span style="font-size:11px; color:var(--purple);">(${resub} ↻)</span></div>
                     <div class="kpi-sub">${subA}/${entries.length} (${pct(subA)}%)</div>
                 </div>
-                <div class="card live-card" style="background:var(--emerald-soft); border-color:var(--emerald-border);" onclick="navToAssign(null, 'pending')">
+                <div class="card live-card" data-help-key="kpi_grading_status" style="background:var(--emerald-soft); border-color:var(--emerald-border);" onclick="navToAssign(null, 'pending')">
                     <div class="kpi-label" style="color:var(--emerald);">🎓 ${t('colGrade')}</div>
                     <div class="kpi-val">${graded}/${subU} ${avgG != null ? `<span style="font-size:13px; color:var(--brand);">| ${avgG}</span>` : ''}</div>
                     <div class="kpi-sub">${pending} ⏳</div>
@@ -2389,7 +2624,7 @@
                         const val = (s.weeklyActivity && s.weeklyActivity[i]) || 0;
                         return `<td class="text-center"><span class="hm-cell ${hmClass(val)}">${val}</span></td>`;
                     }).join('')}
-                    <td class="text-center"><span class="pill ${r.archetype === 'ghost' ? 'pill-rose' : (r.archetype === 'lurker' ? 'pill-amber' : 'pill-emerald')}">${r.archetype === 'ghost' ? t('ghostLabel') : (r.archetype === 'lurker' ? t('lurkerLabel') : t('activeLabel'))}</span></td>
+                    <td class="text-center"><span data-help-key="${r.archetype === 'ghost' ? 'rf_ghost' : (r.archetype === 'lurker' ? 'rf_lurker' : 'risk_ok')}" class="pill ${r.archetype === 'ghost' ? 'pill-rose' : (r.archetype === 'lurker' ? 'pill-amber' : 'pill-emerald')}">${r.archetype === 'ghost' ? t('ghostLabel') : (r.archetype === 'lurker' ? t('lurkerLabel') : t('activeLabel'))}</span></td>
                 </tr>
             `).join('');
         }
@@ -2440,16 +2675,16 @@
             document.getElementById('masterTableBody').innerHTML = entries.map(({ student: s, metrics: m, risk: r }) => `
                 <tr>
                     <td><button class="link-btn" onclick="openStudentProfile('${s.name}')">${displayName(s.name)}</button></td>
-                    <td class="text-center"><button class="pill live-pill ${r.pill}" onclick="navToRisk('${r.level}')">${r.levelLabel} (${r.score})</button></td>
+                    <td class="text-center"><button data-help-key="${riskLevelHelpKey(r.level)}" class="pill live-pill ${r.pill}" onclick="navToRisk('${r.level}')">${r.levelLabel} (${r.score})</button></td>
                     <td class="text-center" style="cursor:pointer;" onclick="navToBlog()">${s.blogPosts} / ${s.blogComments}</td>
                     <td class="text-center" style="cursor:pointer;" onclick="navToForum()">${s.forumDiscussions} / ${s.forumReplies}</td>
                     ${assigns.map(a => {
                         const sub = s.assignmentsDetail[a.id];
                         const st = getSubStatus(sub);
                         const late = getLateDays(sub, dueMap[a.id]);
-                        if (st.status === 'missing') return `<td class="text-center" style="color:var(--text-muted); cursor:pointer;" onclick="navToAssign('${a.id}','missing')">—</td>`;
+                        if (st.status === 'missing') return `<td class="text-center" data-help-key="status_missing" style="color:var(--text-muted); cursor:pointer;" onclick="navToAssign('${a.id}','missing')">—</td>`;
                         return `<td class="text-center" style="cursor:pointer;" onclick="navToAssign('${a.id}')">
-                            <span class="pill live-pill ${st.pill}">
+                            <span data-help-key="${subStatusHelpKey(st.status)}" class="pill live-pill ${st.pill}">
                                 ${st.label} ${sub.grade != null ? sub.grade : ''}
                                 ${late > 0 ? '⏰' : ''}
                                 ${st.isResub ? `↻${Math.max(sub.count || 1, sub.updates || 1)}` : ''}
@@ -2528,19 +2763,19 @@
             const lurkers = entries.filter(e => e.risk.archetype === 'lurker').length;
 
             document.getElementById('riskKpiGrid').innerHTML = `
-                <div class="card live-card" style="background:var(--rose-soft); border-color:var(--rose-border);" onclick="setRiskLevelFilter('high')">
+                <div class="card live-card" data-help-key="risk_high" style="background:var(--rose-soft); border-color:var(--rose-border);" onclick="setRiskLevelFilter('high')">
                     <div class="kpi-label" style="color:var(--rose);">🚨 ${t('riskHigh')}</div>
                     <div class="kpi-val" style="color:var(--rose);">${hi}</div>
                 </div>
-                <div class="card live-card" style="background:var(--amber-soft); border-color:var(--amber-border);" onclick="setRiskLevelFilter('medium')">
+                <div class="card live-card" data-help-key="risk_med" style="background:var(--amber-soft); border-color:var(--amber-border);" onclick="setRiskLevelFilter('medium')">
                     <div class="kpi-label" style="color:var(--amber);">⚠️ ${t('riskMed')}</div>
                     <div class="kpi-val" style="color:var(--amber);">${med}</div>
                 </div>
-                <div class="card live-card" onclick="setRiskFactorFilter('ghost')">
+                <div class="card live-card" data-help-key="rf_ghost" onclick="setRiskFactorFilter('ghost')">
                     <div class="kpi-label">${t('ghostLabel')}</div>
                     <div class="kpi-val">${ghosts}</div>
                 </div>
-                <div class="card live-card" onclick="setRiskFactorFilter('lurker')">
+                <div class="card live-card" data-help-key="rf_lurker" onclick="setRiskFactorFilter('lurker')">
                     <div class="kpi-label">${t('lurkerLabel')}</div>
                     <div class="kpi-val">${lurkers}</div>
                 </div>
@@ -2577,12 +2812,12 @@
             document.getElementById('riskTableBody').innerHTML = entries.map(({ student: s, risk: r }) => `
                 <tr>
                     <td><button class="link-btn" onclick="openStudentProfile('${s.name}')">${displayName(s.name)}</button></td>
-                    <td class="text-center"><span class="pill ${r.archetype === 'ghost' ? 'pill-rose' : (r.archetype === 'lurker' ? 'pill-amber' : 'pill-emerald')}">${r.archetype === 'ghost' ? t('ghostLabel') : (r.archetype === 'lurker' ? t('lurkerLabel') : t('activeLabel'))}</span></td>
-                    <td class="text-center"><span class="pill ${r.pill}">${r.levelLabel} (${r.score})</span></td>
-                    <td>${r.factors.map(f => `<span class="pill live-pill ${f.severity === 'high' ? 'pill-rose' : (f.severity === 'medium' ? 'pill-amber' : 'pill-muted')}" style="margin:2px;" onclick="setRiskFactorFilter('${f.type}')">${f.label}</span>`).join('') || '✓'}</td>
+                    <td class="text-center"><span data-help-key="${r.archetype === 'ghost' ? 'rf_ghost' : (r.archetype === 'lurker' ? 'rf_lurker' : 'risk_ok')}" class="pill ${r.archetype === 'ghost' ? 'pill-rose' : (r.archetype === 'lurker' ? 'pill-amber' : 'pill-emerald')}">${r.archetype === 'ghost' ? t('ghostLabel') : (r.archetype === 'lurker' ? t('lurkerLabel') : t('activeLabel'))}</span></td>
+                    <td class="text-center"><span data-help-key="${riskLevelHelpKey(r.level)}" class="pill ${r.pill}">${r.levelLabel} (${r.score})</span></td>
+                    <td>${r.factors.map(f => `<span data-help-key="${riskFactorHelpKey(f.type)}" class="pill live-pill ${f.severity === 'high' ? 'pill-rose' : (f.severity === 'medium' ? 'pill-amber' : 'pill-muted')}" style="margin:2px;" onclick="setRiskFactorFilter('${f.type}')">${f.label}</span>`).join('') || '✓'}</td>
                     <td class="text-center text-mono">${r.traj.length ? r.traj.join(' → ') : '—'}</td>
                     <td class="text-center text-mono">${s.lastSeen.split(' ')[0]}</td>
-                    <td class="text-center"><button class="btn btn-brand-soft" onclick="copyOutreach('${s.name}')">✉️ ${t('outreachBtn')}</button></td>
+                    <td class="text-center"><button data-help-key="outreach_btn" class="btn btn-brand-soft" onclick="copyOutreach('${s.name}')">✉️ ${t('outreachBtn')}</button></td>
                 </tr>
             `).join('');
         }
@@ -2714,13 +2949,13 @@
                 return `
                     <tr>
                         <td><button class="link-btn" onclick="openStudentProfile('${s.name}')">${displayName(s.name)}</button></td>
-                        <td><span class="pill ${st.pill}">${st.label} ${st.fullLabel}</span></td>
-                        <td class="text-center">${st.status === 'missing' ? '—' : (late > 0 ? `<span class="pill pill-rose">+${late}d</span>` : '<span class="pill pill-emerald">✓</span>')}</td>
-                        <td class="text-center">${cnt > 1 ? `<span class="pill pill-purple">↻ ${cnt}</span>` : (cnt || '—')}</td>
+                        <td><span data-help-key="${subStatusHelpKey(st.status)}" class="pill ${st.pill}">${st.label} ${st.fullLabel}</span></td>
+                        <td class="text-center">${st.status === 'missing' ? '—' : (late > 0 ? `<span data-help-key="badge_late" class="pill pill-rose">+${late}d</span>` : '<span data-help-key="badge_ontime" class="pill pill-emerald">✓</span>')}</td>
+                        <td class="text-center">${cnt > 1 ? `<span data-help-key="badge_resub" class="pill pill-purple">↻ ${cnt}</span>` : (cnt || '—')}</td>
                         <td class="text-center" style="font-weight:800;">${sub?.grade ?? '—'}</td>
                         <td class="text-mono">${sub?.lastDate || '—'}</td>
                         <td class="text-mono">${sub?.gradedDate || '—'}</td>
-                        <td class="text-center">${sub?.feedbackViewed ? `<span class="pill pill-brand">👁 ${sub.feedbackViewed}</span>` : '—'}</td>
+                        <td class="text-center">${sub?.feedbackViewed ? `<span data-help-key="badge_feedback" class="pill pill-brand">👁 ${sub.feedbackViewed}</span>` : '—'}</td>
                     </tr>
                 `;
             }).join('');
@@ -2785,7 +3020,7 @@
                             if (!fd || (!fd.discussions && !fd.replies)) return `<td class="text-center" style="color:var(--text-muted);">—</td>`;
                             return `<td class="text-center"><span class="pill pill-brand">${fd.discussions}D / ${fd.replies}R</span></td>`;
                         }).join('')}
-                        <td class="text-center">${isIso ? `<span class="pill pill-amber">0 replies in</span>` : '✓'}</td>
+                        <td class="text-center">${isIso ? `<span data-help-key="reciprocity_zero" class="pill pill-amber">0 replies in</span>` : '<span data-help-key="reciprocity_replied">✓</span>'}</td>
                     </tr>
                 `;
             }).join('');
@@ -2843,7 +3078,7 @@
                     <td><button class="link-btn" onclick="openStudentProfile('${s.name}')">${displayName(s.name)}</button></td>
                     <td class="text-center" style="font-weight:700;">${s.blogPosts}</td>
                     <td class="text-center">${s.blogComments}</td>
-                    <td class="text-center">${s.blogPosts > 0 && (s.blogCommentsReceived || 0) === 0 ? `<span class="pill pill-amber">0</span>` : (s.blogCommentsReceived || 0)}</td>
+                    <td class="text-center">${s.blogPosts > 0 && (s.blogCommentsReceived || 0) === 0 ? `<span data-help-key="reciprocity_zero" class="pill pill-amber">0</span>` : `<span data-help-key="reciprocity_replied">${s.blogCommentsReceived || 0}</span>`}</td>
                     <td class="text-center">${s.blogViews || 0}</td>
                     <td class="text-mono">${(s.blogPostDates || []).join(', ') || '—'}</td>
                 </tr>
@@ -2976,7 +3211,7 @@
                         <span style="display:flex; align-items:center; gap:8px; font-weight:700;">
                             <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRosterUser('${s.name}', this.checked)">
                             <span>${displayName(s.name)}</span>
-                            ${s.status === 'unenrolled' ? `<span class="pill pill-rose">Unenrolled</span>` : ''}
+                            ${s.status === 'unenrolled' ? `<span data-help-key="rf_unenrolled" class="pill pill-rose">Unenrolled</span>` : ''}
                         </span>
                         <span style="font-size:11px; color:var(--text-muted);">${s.totalEvents} events</span>
                     </label>
@@ -3011,6 +3246,98 @@
             document.getElementById('copyPromptLabel').textContent = t('copied');
             setTimeout(() => document.getElementById('copyPromptLabel').textContent = t('copyPrompt'), 2200);
         }
+
+        /* =====================================================================
+           9B. 3-SECOND HOVER CONTEXTUAL HELP POPUP ENGINE
+           ===================================================================== */
+        const HOVER_HELP_DELAY = 3000;
+        let hoverOpenTimer = null;
+        let hoverCloseTimer = null;
+        let activeHelpTarget = null;
+        const helpPopupEl = document.getElementById('helpPopup');
+
+        function positionHelpPopup(targetEl) {
+            const rect = targetEl.getBoundingClientRect();
+            const popRect = helpPopupEl.getBoundingClientRect();
+            const pad = 10;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const placeTop = spaceBelow < popRect.height + 16 && rect.top > popRect.height + 16;
+
+            helpPopupEl.classList.toggle('pos-top', placeTop);
+            helpPopupEl.classList.toggle('pos-bottom', !placeTop);
+
+            const top = placeTop ? (rect.top - popRect.height - 10) : (rect.bottom + 10);
+            let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+            left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+
+            helpPopupEl.style.top = `${Math.max(pad, top)}px`;
+            helpPopupEl.style.left = `${left}px`;
+
+            const arrow = document.getElementById('helpPopupArrow');
+            const arrowLeft = Math.max(14, Math.min(popRect.width - 24, (rect.left + rect.width / 2) - left - 5));
+            arrow.style.left = `${arrowLeft}px`;
+        }
+
+        function showHelpPopup(targetEl) {
+            const key = targetEl.getAttribute('data-help-key');
+            const entry = getHelpEntry(key);
+            if (!entry) return;
+            document.getElementById('helpPopupTitle').textContent = entry.title;
+            document.getElementById('helpPopupBody').textContent = entry.body;
+            const tipEl = document.getElementById('helpPopupTip');
+            if (entry.tip) {
+                tipEl.textContent = '💡 ' + entry.tip;
+                tipEl.classList.remove('hidden');
+            } else {
+                tipEl.classList.add('hidden');
+            }
+            helpPopupEl.classList.add('open');
+            helpPopupEl.setAttribute('aria-hidden', 'false');
+            positionHelpPopup(targetEl);
+        }
+
+        function hideHelpPopup() {
+            clearTimeout(hoverOpenTimer);
+            clearTimeout(hoverCloseTimer);
+            activeHelpTarget = null;
+            helpPopupEl.classList.remove('open');
+            helpPopupEl.setAttribute('aria-hidden', 'true');
+        }
+
+        document.addEventListener('mouseover', (e) => {
+            if (helpPopupEl.contains(e.target)) {
+                clearTimeout(hoverCloseTimer);
+                return;
+            }
+            const target = e.target.closest('[data-help-key]');
+            if (!target) return;
+            if (target === activeHelpTarget) {
+                clearTimeout(hoverCloseTimer);
+                return;
+            }
+            clearTimeout(hoverOpenTimer);
+            clearTimeout(hoverCloseTimer);
+            activeHelpTarget = target;
+            hoverOpenTimer = setTimeout(() => {
+                if (activeHelpTarget === target && document.body.contains(target)) {
+                    showHelpPopup(target);
+                }
+            }, HOVER_HELP_DELAY);
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            const fromTarget = e.target.closest('[data-help-key]');
+            const fromPopup = helpPopupEl.contains(e.target);
+            if (!fromTarget && !fromPopup) return;
+            const toEl = e.relatedTarget;
+            if (toEl && (helpPopupEl.contains(toEl) || (activeHelpTarget && activeHelpTarget.contains(toEl)))) return;
+            clearTimeout(hoverOpenTimer);
+            hoverCloseTimer = setTimeout(hideHelpPopup, 250);
+        });
+
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideHelpPopup(); });
+        window.addEventListener('scroll', hideHelpPopup, true);
+        window.addEventListener('resize', hideHelpPopup);
 
         // File inputs & Drag-and-Drop
         document.getElementById('csvFileInput').addEventListener('change', e => { if (e.target.files[0]) handleFileUpload(e.target.files[0], 'logs'); e.target.value = ''; });
