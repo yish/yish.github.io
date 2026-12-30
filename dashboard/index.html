@@ -1827,20 +1827,30 @@
         }
 
         function processMoodleLogs(rows, filename) {
-            const chrono = [...rows].reverse();
+            const chrono = [...rows].sort((a, b) => {
+                const ta = parseMoodleDate(a['זמן'] || a['Time'] || '');
+                const tb = parseMoodleDate(b['זמן'] || b['Time'] || '');
+                return ta - tb;
+            });
             const enrollmentStatus = new Map();
+            const lastUnenrollTs = new Map();
+            const lastActorTs = new Map();
             const staff = new Set(['ראשים מכלול', 'גדי מלכה', '-']);
             const allActors = new Set();
             let courseName = '';
 
             chrono.forEach(r => {
+                const ts = parseMoodleDate(r['זמן'] || r['Time'] || '');
                 const actor = normalizeName(r['שם מלא'] || r['User full name'] || '');
                 const affected = normalizeName(r['משתמש מושפע'] || r['Affected user'] || '');
                 const ctx = (r['הארוע מתייחס ל:'] || r['Event context'] || '').trim();
                 const ev = (r['שם האירוע'] || r['Event name'] || '').trim();
                 const desc = (r['תיאור'] || r['Description'] || '').trim();
 
-                if (actor && actor !== '-') allActors.add(actor);
+                if (actor && actor !== '-') {
+                    allActors.add(actor);
+                    if (ts > (lastActorTs.get(actor) || 0)) lastActorTs.set(actor, ts);
+                }
                 if (!courseName && (/viewed the course/i.test(desc) || ev === 'קורס נצפה') && /^(קורס|Course):/i.test(ctx)) {
                     courseName = ctx.replace(/^(קורס|Course):\s*/i, '').trim();
                 }
@@ -1851,13 +1861,23 @@
                     if (actor) staff.add(actor);
                 }
 
-                // Role assignment & unenrollment tracked chronologically (latest state wins)
-                if (/assigned the role with id '[134]'/i.test(desc) && affected) {
+                // Role assignment & unenrollment tracked chronologically by timestamp (latest state wins)
+                if (/\bassigned the role with id '[134]'/i.test(desc) && affected) {
                     staff.add(affected);
-                } else if (/assigned the role with id '5'/i.test(desc) && affected && affected !== '-') {
+                } else if ((/\bassigned the role with id '5'/i.test(desc) || /\benrolled the user/i.test(desc)) && affected && affected !== '-') {
                     enrollmentStatus.set(affected, 'enrolled');
-                } else if (/unenrolled the user/i.test(desc) || ev === 'המשתמש הוסר מהקורס' || ev === 'המשתמש הוסר משיוך לתפקיד בקורס') {
-                    if (affected && affected !== '-') enrollmentStatus.set(affected, 'unenrolled');
+                } else if (/\bunenrolled the user/i.test(desc) || ev === 'המשתמש הוסר מהקורס' || ev === 'המשתמש הוסר משיוך לתפקיד בקורס') {
+                    if (affected && affected !== '-') {
+                        enrollmentStatus.set(affected, 'unenrolled');
+                        lastUnenrollTs.set(affected, ts);
+                    }
+                }
+            });
+
+            // Safeguard: if a student was active in the course AFTER their last unenrollment, keep them enrolled
+            enrollmentStatus.forEach((st, name) => {
+                if (st === 'unenrolled' && (lastActorTs.get(name) || 0) > (lastUnenrollTs.get(name) || 0)) {
+                    enrollmentStatus.set(name, 'enrolled');
                 }
             });
 
@@ -2962,7 +2982,7 @@
                     </label>
                 `;
             }).join('');
-            document.getElementById('rosterSummaryCount').textContent = `${getFilteredStudents().length} / ${appState.students.length}`;
+            document.getElementById('rosterSummaryCount').textContent = `${getFilteredStudents().length} / ${appState.students.length} (v4)`;
         }
 
         function toggleRosterUser(name, include) {
