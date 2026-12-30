@@ -1801,6 +1801,7 @@
             Papa.parse(file, {
                 header: true,
                 skipEmptyLines: true,
+                transformHeader: h => h.replace(/^\uFEFF/, '').trim(),
                 complete: (res) => {
                     if (!res.data || !res.data.length || !res.meta || !res.meta.fields || res.meta.fields.length < 3) {
                         showErrorBanner(t('errBadCsv'));
