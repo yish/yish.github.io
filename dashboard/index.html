@@ -1826,13 +1826,13 @@
         }
 
         function processMoodleLogs(rows, filename) {
-            const enrolled = new Set();
-            const unenrolled = new Set();
+            const chrono = [...rows].reverse();
+            const enrollmentStatus = new Map();
             const staff = new Set(['ראשים מכלול', 'גדי מלכה', '-']);
             const allActors = new Set();
             let courseName = '';
 
-            rows.forEach(r => {
+            chrono.forEach(r => {
                 const actor = normalizeName(r['שם מלא'] || r['User full name'] || '');
                 const affected = normalizeName(r['משתמש מושפע'] || r['Affected user'] || '');
                 const ctx = (r['הארוע מתייחס ל:'] || r['Event context'] || '').trim();
@@ -1850,24 +1850,26 @@
                     if (actor) staff.add(actor);
                 }
 
-                // Role assignment & unenrollment via English description
-                if (/assigned the role with id '5'/i.test(desc) && affected && affected !== '-') enrolled.add(affected);
-                if (/assigned the role with id '[134]'/i.test(desc) && affected) staff.add(affected);
-                if (/unenrolled the user/i.test(desc) || ev === 'המשתמש הוסר מהקורס') {
-                    if (affected && affected !== '-') unenrolled.add(affected);
+                // Role assignment & unenrollment tracked chronologically (latest state wins)
+                if (/assigned the role with id '[134]'/i.test(desc) && affected) {
+                    staff.add(affected);
+                } else if (/assigned the role with id '5'/i.test(desc) && affected && affected !== '-') {
+                    enrollmentStatus.set(affected, 'enrolled');
+                } else if (/unenrolled the user/i.test(desc) || ev === 'המשתמש הוסר מהקורס' || ev === 'המשתמש הוסר משיוך לתפקיד בקורס') {
+                    if (affected && affected !== '-') enrollmentStatus.set(affected, 'unenrolled');
                 }
             });
 
-            const inferredRoster = enrolled.size === 0;
+            const inferredRoster = enrollmentStatus.size === 0;
             const rosterNames = inferredRoster
                 ? Array.from(allActors).filter(u => !staff.has(u))
-                : Array.from(new Set([...enrolled, ...unenrolled])).filter(u => !staff.has(u));
+                : Array.from(enrollmentStatus.keys()).filter(u => !staff.has(u));
 
             const studentsMap = new Map();
             rosterNames.forEach(name => {
                 studentsMap.set(name, {
                     name,
-                    status: unenrolled.has(name) ? 'unenrolled' : 'enrolled',
+                    status: enrollmentStatus.get(name) === 'unenrolled' ? 'unenrolled' : 'enrolled',
                     totalEvents: 0, recentViews: 0, courseTotalGrade: null, lastSeen: '—',
                     weeklyActivity: [],
                     blogPosts: 0, blogComments: 0, blogCommentsReceived: 0, blogViews: 0,
@@ -1912,7 +1914,6 @@
                 return forumsMap.get(ctx);
             };
 
-            const chrono = [...rows].reverse();
             let latestTimeStr = '';
             chrono.forEach(r => {
                 const ts = parseMoodleDate(r['זמן'] || r['Time'] || '');
